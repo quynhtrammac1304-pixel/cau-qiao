@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cầu · 桥 — Học Trung Việt</title>
+<meta name="description" content="Học tiếng Trung cho người Việt và tiếng Việt cho người Trung, từ phát âm đến giao tiếp sơ cấp.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+SC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="sr" href="#main">Bỏ qua điều hướng</a>
+<header class="gnav">
+  <div class="wrap">
+    <a class="brand" href="#home">Cầu <span class="han">桥</span></a>
+    <div class="seg" role="group" aria-label="Chế độ học" id="modeSeg">
+      <button data-mode="zh" aria-pressed="true">Học tiếng Trung</button>
+      <button data-mode="vi" aria-pressed="false">学越南语</button>
+    </div>
+    <span class="spacer"></span>
+    <label class="toggle-en" title="English"><input type="checkbox" id="enToggle"><span>+ English</span></label>
+    <select id="uiLang" aria-label="Ngôn ngữ giao diện">
+      <option value="vi">VI</option>
+      <option value="zh">中文</option>
+      <option value="en">EN</option>
+    </select>
+  </div>
+</header>
+<nav class="snav" aria-label="Mục"><div class="wrap" id="snav"></div></nav>
+<main id="main"><div class="page wrap"><p class="muted">Đang tải…</p></div></main>
+<footer><div class="wrap"><span id="footL">Cầu · 桥: học Trung ⇄ Việt sơ cấp. Dùng nội bộ.</span><span id="footR">Nét chữ Hán: Make Me a Hanzi (Arphic PL). Pinyin: pinyin-pro.</span></div></footer>
+<nav class="tabbar" id="tabbar" aria-label="Tab"></nav>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="lessons.js"></script>
+<script src="vendor/pinyin-pro.js"></script>
+<script src="vendor/hanzi-writer.min.js"></script>
+<script src="hanzi-data.js"></script>
+<script src="radicals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
