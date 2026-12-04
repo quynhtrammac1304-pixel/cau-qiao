@@ -1,0 +1,1425 @@
+{
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 60000) / 864e5); };
+const dayLabel = n => { const d = new Date(n * 864e5); return d.getUTCDate() + '/' + (d.getUTCMonth() + 1); };
+const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+const clean = s => s.toLowerCase().replace(/[\s，。！？、,.!?…「」"'“”]/g, '');
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  slow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M12 16l-3-4"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>',
+  loop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+};
+
+/* ---------- state ---------- */
+const KEY = 'cau-qiao-v1';
+const S = Object.assign({ mode: 'zh', ui: 'vi', uiManual: false, en: false, rate: 1, xp: 0, streak: 0, last: 0, log: {}, srs: {}, lv: 'all', songs: [], seen: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const addXP = n => {
+  const d = today();
+  if (S.last !== d) { S.streak = S.last === d - 1 ? S.streak + 1 : 1; S.last = d; }
+  S.xp += n; S.log[d] = (S.log[d] || 0) + n; save(); paintXP();
+};
+
+/* ---------- i18n: key: [vi, zh, en] ---------- */
+const L = {
+  home: ['Tổng quan', '首页', 'Home'], sounds: ['Phát âm', '发音', 'Sounds'], words: ['Từ vựng', '词汇', 'Words'], practice: ['Luyện tập', '练习', 'Practice'],
+  talk: ['Giao tiếp', '会话', 'Conversation'], shadow: ['Shadowing', '跟读', 'Shadowing'], sing: ['Học hát', '学唱歌', 'Sing along'], lessons: ['Giáo trình', '课程', 'Lessons'], progress: ['Tiến độ', '进度', 'Progress'],
+  streak: ['ngày liên tiếp', '天连续', 'day streak'],
+  heroZh: ['Tiếng Trung, bắt đầu từ âm đầu tiên.', '从第一个音开始学中文。', 'Chinese, from the very first sound.'],
+  heroVi: ['Tiếng Việt, bắt đầu từ âm đầu tiên.', '越南语，从第一个音开始。', 'Vietnamese, from the very first sound.'],
+  leadZh: ['Pinyin, bốn thanh điệu và 200 từ sơ cấp (HSK 1–3), có khẩu hình miệng cho từng âm. Khoảng 60% từ đã có sẵn trong đầu bạn dưới dạng Hán-Việt.', '拼音、四个声调和 200 个初级词（HSK 1–3），每个音都有口型演示。', 'Pinyin, four tones and 200 beginner words (HSK 1–3), with a mouth animation for every sound.'],
+  leadVi: ['29 chữ cái, 6 thanh điệu và 200 từ sơ cấp, có khẩu hình miệng cho từng âm.', '29 个字母、6 个声调和 200 个初级词，每个音都有口型演示。大部分汉越词你一听就懂。', '29 letters, six tones and 200 beginner words, with a mouth animation for every sound.'],
+  start: ['Bắt đầu với phát âm', '从发音开始', 'Start with sounds'], cont: ['Ôn thẻ hôm nay', '复习今天的卡片', 'Review today\'s cards'],
+  wotd: ['Từ của hôm nay', '今日一词', 'Word of the day'],
+  fWords: ['từ sơ cấp', '个初级词', 'beginner words'], fDue: ['thẻ đến hạn ôn', '张卡待复习', 'cards due'], fLearned: ['từ đã thuộc', '个已掌握', 'words learned'],
+  modsT: ['Mỗi ngày một ít, theo đúng thứ tự.', '每天一点，按顺序学。', 'A little every day, in the right order.'],
+  mSounds: ['Bảng âm có hoạt ảnh môi và lưỡi. Nhấn vào âm nào nghe âm đó.', '带嘴唇和舌位动画的音表，点击即可听音。', 'Sound charts with lip and tongue animation.'],
+  mWords: ['Ba cấp sơ cấp, tách theo chủ đề, có nét chữ và Hán-Việt.', '三个初级，按主题分类，带笔顺和汉越音。', 'Three beginner levels by topic.'],
+  mPractice: ['11 dạng bài: thẻ nhớ, nối từ, nghe, thanh điệu, tìm lỗi, viết…', '11 种练习：卡片、连线、听力、声调、找错、书写……', '11 exercise types.'],
+  mTalk: ['24 tình huống đời sống: khám bệnh, ngân hàng, thuê nhà, phỏng vấn… có nhập vai.', '24 个生活场景：看病、银行、租房、面试……可角色扮演。', '24 everyday situations with role play.'],
+  mLessons: ['13 bài từ đầu đến HSK 3: từ vựng, mẫu câu, ngữ pháp, hội thoại.', '13 课，从零到 HSK 3：词汇、句型、语法、会话。', '13 lessons up to HSK 3.'],
+  lessonsP: ['Học theo thứ tự. Mỗi bài có từ vựng, mẫu câu, ngữ pháp, rồi áp dụng vào hội thoại và luyện tập.', '按顺序学习。每课包括词汇、句型、语法，再用到会话和练习中。', 'Study in order: words, phrases, grammar, then use them.'],
+  viCourseSoon: ['Giáo trình tiếng Việt cho người Trung đang được soạn. Trong lúc chờ, bạn học từ vựng và giao tiếp.', '面向中国人的越南语课程正在编写中，先从词汇和会话开始吧。', 'The Vietnamese course is being written.'],
+  wordsN: ['từ', '词', 'words'], grammarN: ['điểm ngữ pháp', '个语法点', 'grammar points'], lsWords: ['Từ vựng', '生词', 'Words'], lsPhrases: ['Mẫu câu thường gặp', '常用句', 'Key phrases'], lsGrammar: ['Ngữ pháp', '语法', 'Grammar'], lsApply: ['Áp dụng', '运用', 'Use it'], lsPractice: ['Luyện tập bài này', '本课练习', 'Practise this lesson'], markDone: ['Đánh dấu đã học xong', '标记为已学完', 'Mark as done'], lessonDone: ['Đã học xong', '已学完', 'Done'],
+  mShadow: ['Nghe, nhại theo, ghi âm và so với bản gốc ở tốc độ chậm.', '慢速跟读、录音并与原音对比。', 'Listen, repeat, record and compare.'],
+  mKara: ['Dán link YouTube, TikTok… hoặc một đoạn lời; học hát từng đoạn 60 giây.', '粘贴链接或一段歌词，按 60 秒片段学唱。', 'Paste a link or lyrics and learn 60 seconds at a time.'],
+  open: ['Mở', '打开', 'Open'],
+  bridgeT: ['Cầu Hán-Việt', '汉越词之桥', 'The Sino-Vietnamese bridge'],
+  bridgeP: ['Hai ngôn ngữ dùng chung hàng nghìn từ gốc Hán. Nghe âm Hán-Việt là đoán được nghĩa.', '越南语里有大量汉越词，听音就能猜出意思。', 'Thousands of shared Sino words: hear the reading, guess the meaning.'],
+  ffT: ['Cẩn thận "bạn giả"', '小心"假朋友"', 'Watch out for false friends'],
+  ffLooks: ['Tưởng là', '看起来像', 'Looks like'], ffReal: ['Thật ra là', '其实是', 'Actually'],
+  initials: ['Thanh mẫu', '声母', 'Initials'], finals: ['Vận mẫu', '韵母', 'Finals'], tones: ['Thanh điệu', '声调', 'Tones'], tips: ['Lỗi hay gặp', '常见错误', 'Common mistakes'],
+  alphabet: ['Chữ cái', '字母', 'Alphabet'], clusters: ['Phụ âm ghép', '复合辅音', 'Consonant clusters'],
+  soundsZhP: ['Nhấn vào một âm để nghe và xem khẩu hình. Nút chậm đọc ở tốc độ 0.6x.', '点击一个音，听发音并看口型。', 'Tap a sound to hear it and see the mouth.'],
+  soundsViP: ['点击字母听发音，并观察嘴唇和舌头的位置。慢速按钮以 0.6 倍速朗读。', '点击字母听发音，并观察嘴唇和舌头的位置。慢速按钮以 0.6 倍速朗读。', 'Tap a letter to hear it and watch the lips and tongue.'],
+  front: ['Môi (nhìn thẳng)', '正面口型', 'Lips (front)'], side: ['Mặt cắt môi, răng, lưỡi', '侧面剖视', 'Side cut'], real: ['Người thật', '真人', 'Real speaker'],
+  lbLips: ['Môi', '唇', 'Lips'], lbTeeth: ['Răng', '齿', 'Teeth'], lbRidge: ['Lợi', '齿龈', 'Ridge'], lbHard: ['Ngạc cứng', '硬腭', 'Hard palate'], lbSoft: ['Ngạc mềm', '软腭', 'Soft palate'], lbTongue: ['Lưỡi', '舌', 'Tongue'], lbNose: ['Khoang mũi', '鼻腔', 'Nasal cavity'],
+  showLabels: ['Hiện tên bộ phận', '显示部位名称', 'Show labels'], nasalHint: ['Ngạc mềm hạ xuống, hơi thoát ra đằng mũi.', '软腭下降，气流从鼻腔出来。', 'Soft palate lowers, air flows through the nose.'],
+  listen: ['Nghe', '听', 'Listen'], slow: ['Chậm', '慢速', 'Slow'],
+  recTone: ['Ghi giọng và so đường thanh', '录音对比声调曲线', 'Record and compare the tone curve'],
+  recHint: ['Nhấn ghi, đọc một âm trong 2 giây. Đường xanh là giọng bạn, đường xám là thanh chuẩn.', '点击录音，2 秒内读一个音。蓝线是你的声音，灰线是标准声调。', 'Record one syllable within 2 seconds. Blue is you, grey is the target.'],
+  search: ['Tìm từ, hoặc gõ "bộ:口" để lọc theo bộ thủ…', '搜索词语，或输入"部:口"按部首筛选…', 'Search, or type "rad:口" to filter by radical…'], all: ['Tất cả', '全部', 'All'], level: ['Sơ cấp', '初级', 'Level'],
+  noWords: ['Không có từ nào khớp.', '没有匹配的词。', 'No words match.'],
+  hv: ['Hán-Việt', '汉越', 'Sino-Viet'], radicals: ['Bộ thủ và cấu tạo chữ', '部首与结构', 'Radicals and structure'], radical: ['bộ', '部首', 'radical'], structure: ['Cấu tạo', '结构', 'Structure'], reading: ['Phiên âm', '读音', 'Reading'], meaning: ['Nghĩa', '意思', 'Meaning'], example: ['Ví dụ', '例句', 'Example'],
+  strokes: ['Xem nét', '看笔顺', 'Strokes'], writeIt: ['Viết thử', '练习书写', 'Write it'], addCard: ['Thêm vào thẻ ôn', '加入复习卡', 'Add to cards'], added: ['Đã thêm vào thẻ ôn', '已加入复习', 'Added to cards'],
+  practiceP: ['Chọn cấp độ rồi chọn dạng bài. Mỗi lượt 8 câu, mỗi câu đúng +10 XP.', '选择级别和练习类型。每轮 8 题，答对一题 +10 XP。', 'Pick a level and an exercise. 8 questions a round, +10 XP each.'],
+  exFlash: ['Thẻ nhớ thông minh', '智能记忆卡', 'Smart flashcards'], exFlashP: ['Ôn đúng lúc sắp quên (lặp lại ngắt quãng).', '在快忘记时复习（间隔重复）。', 'Spaced repetition.'],
+  exMatch: ['Nối từ', '连线配对', 'Matching'], exMatchP: ['Nối từ với nghĩa, 5 cặp mỗi lượt.', '把词和意思连起来。', 'Pair words with meanings.'],
+  exListen: ['Nghe và chọn', '听音选词', 'Listen and choose'], exListenP: ['Nghe giọng đọc, chọn từ đúng.', '听发音，选出正确的词。', 'Hear it, pick it.'],
+  exTone: ['Nhận diện thanh điệu', '辨别声调', 'Tone check'], exToneP: ['Nghe một chữ, chọn thanh đúng.', '听一个字，选出正确声调。', 'Hear a syllable, pick its tone.'],
+  exToneV: ['Gắn dấu', '标声调', 'Add the tone marks'], exToneVP: ['Nghe từ, chọn cách viết có dấu đúng.', '听词语，选出声调符号正确的写法。', 'Pick the correctly marked spelling.'],
+  exPic: ['Gọi tên qua hình', '看图说词', 'Name the picture'], exPicP: ['Nhìn hình, chọn tên đồ vật.', '看图片，选出名称。', 'See it, name it.'],
+  exCloze: ['Điền từ', '填空', 'Fill the gap'], exClozeP: ['Chọn từ còn thiếu trong câu.', '选出句子中缺少的词。', 'Choose the missing word.'],
+  exOrder: ['Sắp xếp câu', '排列句子', 'Build the sentence'], exOrderP: ['Chạm theo thứ tự để ghép câu.', '按顺序点击组成句子。', 'Tap words in order.'],
+  exError: ['Tìm lỗi sai', '找错误', 'Spot the mistake'], exErrorP: ['Chạm vào chữ đặt sai và xem giải thích.', '点出错误的词并看解释。', 'Tap the wrong word.'],
+  exWrite: ['Viết chữ Hán', '写汉字', 'Write the character'], exWriteP: ['Viết theo thứ tự nét, có gợi ý khi sai.', '按笔顺书写，写错会提示。', 'Stroke-order writing.'],
+  exType: ['Gõ có dấu', '打越南语', 'Type it'], exTypeP: ['Nhìn nghĩa, gõ từ tiếng Việt có dấu.', '看意思，输入带声调的越南语。', 'Type the Vietnamese word.'],
+  exSpeed: ['Thử thách 60 giây', '60 秒挑战', '60-second sprint'], exSpeedP: ['Đọc hiểu cụm từ và câu ngắn, trả lời càng nhiều càng tốt.', '快速理解短语和短句，尽可能多答题。', 'Read phrases and short sentences fast.'],
+  exSpeak: ['Luyện nói', '口语练习', 'Say it'], exSpeakP: ['Đọc to cụm từ hoặc câu, máy nghe và chỉ ra chữ nào chưa rõ.', '大声读短语或句子，系统识别并标出没读准的字。', 'Say a phrase or sentence, see what was missed.'],
+  q: ['Câu', '第', 'Q'], back: ['Quay lại', '返回', 'Back'], next: ['Tiếp', '下一题', 'Next'], check: ['Kiểm tra', '检查', 'Check'], again: ['Làm lại', '再来一次', 'Again'], finish: ['Xong', '完成', 'Done'],
+  right: ['Chính xác!', '正确！', 'Correct!'], wrong: ['Chưa đúng. Đáp án:', '不对。答案：', 'Not quite. Answer:'],
+  chooseMeaning: ['Chọn nghĩa đúng', '选出正确意思', 'Choose the meaning'], chooseWord: ['Chọn từ bạn nghe được', '选出你听到的词', 'Choose what you hear'],
+  whichTone: ['Đây là thanh mấy?', '这是第几声？', 'Which tone?'], whichSpell: ['Viết thế nào cho đúng?', '哪个写法正确？', 'Which spelling?'],
+  whatIs: ['Đây là gì?', '这是什么？', 'What is this?'], fill: ['Điền vào chỗ trống', '填空', 'Fill the gap'], build: ['Ghép thành câu có nghĩa:', '组成句子：', 'Build the sentence:'],
+  findErr: ['Chữ nào đặt sai?', '哪个词错了？', 'Which word is wrong?'], writeChar: ['Viết chữ có nghĩa', '写出意思是', 'Write the character for'],
+  typeWord: ['Gõ từ tiếng Việt có nghĩa', '输入越南语：', 'Type the Vietnamese for'],
+  sayWord: ['Đọc to câu này', '大声读出这句话', 'Say this aloud'],
+  forgot: ['Quên', '忘了', 'Forgot'], good: ['Nhớ', '记得', 'Got it'], easy: ['Dễ', '很简单', 'Easy'], tapFlip: ['Chạm để lật thẻ', '点击翻卡', 'Tap to flip'],
+  noDue: ['Không còn thẻ đến hạn. Thêm từ mới hoặc quay lại vào ngày mai.', '没有待复习的卡片。明天再来吧。', 'Nothing due. Come back tomorrow.'],
+  score: ['điểm', '分', 'points'], earned: ['Bạn nhận được', '你获得了', 'You earned'],
+  timeLeft: ['giây', '秒', 's'],
+  talkP: ['Chọn tình huống. Nhấn vào câu để nghe, hoặc nhập vai: phần của bạn bị che, đến lượt thì nói rồi mở ra so.', '选择场景。点击句子听发音，或角色扮演：轮到你时先说，再揭开对照。', 'Pick a situation, tap lines, or role-play.'],
+  playAll: ['Nghe cả bài', '播放全部', 'Play all'], roleA: ['Nhập vai A', '扮演 A', 'Play A'], roleB: ['Nhập vai B', '扮演 B', 'Play B'], stopBtn: ['Dừng', '停止', 'Stop'],
+  yourTurn: ['Đến lượt bạn. Nói câu này, rồi nhấn "Mở".', '轮到你了。说完后点"揭开"。', 'Your turn. Say it, then reveal.'], reveal: ['Mở', '揭开', 'Reveal'],
+  culture: ['Ghi chú văn hóa', '文化小贴士', 'Culture note'], vocabIn: ['Từ đã học có trong bài', '本课出现的已学词', 'Words from your list'],
+  shadowLongP: ['Nghe cả đoạn tự sự, câu chuyện hay podcast ở tốc độ chậm. Sau mỗi câu máy dừng lại để bạn đọc theo, rảnh tay khi đang làm việc khác.', '慢速收听整段自述、故事或播客。每句后自动停顿，留时间跟读，适合边做事边练。', 'Listen to whole stories and podcasts slowly; it pauses after each sentence for you to repeat.'],
+  shLong: ['Đoạn dài', '长段落', 'Long passages'], shShort: ['Câu ngắn', '短句', 'Short lines'], sentences: ['câu', '句', 'sentences'], translation: ['Bản dịch', '翻译', 'Translation'],
+  gapNone: ['Nghe liền', '不停顿', 'No pause'], gap1: ['Dừng ×1', '停顿 ×1', 'Pause ×1'], gap15: ['Dừng ×1.5', '停顿 ×1.5', 'Pause ×1.5'], gap2: ['Dừng ×2', '停顿 ×2', 'Pause ×2'],
+  yourTurnShort: ['đến lượt bạn đọc', '轮到你读', 'your turn'], passDone: ['Xong cả đoạn. +15 XP', '整段完成 +15 XP', 'Passage done. +15 XP'],
+  shadowP: ['Chọn một câu. Nghe, nhại theo ngay sau giọng đọc, rồi ghi âm để so.', '选一句。听，紧跟着读，再录音对比。', 'Pick a line, shadow it, record and compare.'],
+  repeat: ['Lặp', '重复', 'Repeat'], hideText: ['Ẩn chữ', '隐藏文字', 'Hide text'], record: ['Ghi âm', '录音', 'Record'], yours: ['Giọng bạn', '你的录音', 'Yours'],
+  heard: ['Máy nghe được', '系统听到', 'Heard'], match: ['khớp', '匹配', 'match'],
+  karaP: ['Tải lên một đoạn nhạc dưới 1 phút và dán lời. Chữ Hán tự có pinyin. Nhấn vào dòng để lặp lại dòng đó.', '上传一分钟内的音乐片段并粘贴歌词，自动标注拼音。点击某一行可循环播放。', 'Upload a clip under a minute and paste lyrics.'],
+  sample: ['Bài mẫu (giọng đọc máy)', '示例（机器朗读）', 'Sample (machine voice)'],
+  newSong: ['Thêm bài hát', '添加歌曲', 'Add a song'], songName: ['Tên bài', '歌名', 'Title'], audioFile: ['File âm thanh (mp3, m4a, wav)', '音频文件', 'Audio file'],
+  lyrics: ['Lời bài hát', '歌词', 'Lyrics'],
+  singP: ['Dán link YouTube, TikTok, Spotify… hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm nhạc và lời, lưu vào kho chung để người sau tìm là có.', '粘贴 YouTube、抖音/TikTok、Spotify 等链接，或输入歌名、粘贴一段歌词。网站会自动找歌和歌词，并存入公共曲库。', 'Paste a link, a title or a few lines of lyrics; the site finds the song and lyrics and saves it to the shared library.'],
+  singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'],
+  lineHelp: ['Chạm một dòng để nghe và lặp lại dòng đó. Nút cờ đặt đoạn 60 giây bắt đầu từ dòng ấy. Lời chạy sớm hay muộn thì chỉnh ±0.5s.', '点击一行可循环播放；旗子按钮把 60 秒片段设为从该行开始；歌词快慢可用 ±0.5s 调整。', 'Tap a line to loop it; the flag sets the 60-second part to start there; use ±0.5s if lyrics drift.'],
+  setStart: ['Bắt đầu đoạn học từ dòng này', '从这一行开始', 'Start the part here'], startSet: ['Đã đặt điểm bắt đầu', '已设置起点', 'Start point set'],
+  library: ['Kho bài hát chung', '公共曲库', 'Shared library'], libSearch: ['Tìm trong kho…', '在曲库中搜索…', 'Search the library…'], onDevice: ['trên máy', '本机', 'on device'],
+  libOff: ['Kho chung chưa bật trên máy chủ (thiếu cấu hình Supabase).', '服务器尚未开启公共曲库（缺少 Supabase 配置）。', 'Shared library is off on the server.'],
+  uploadOwn: ['Tải file nhạc của bạn lên', '上传自己的音乐文件', 'Upload your own file'],
+  needServer: ['Phần tìm bài chỉ chạy khi web được đăng trên máy chủ (xem hướng dẫn README).', '搜歌功能需要部署到服务器后才能使用（见 README）。', 'Search needs the site running on its server (see README).'],
+  searching: ['Đang tìm nhạc và lời…', '正在查找歌曲和歌词…', 'Searching…'], preparing: ['Đang tách cụm từ và dịch lời…', '正在分词并翻译歌词…', 'Preparing lyrics…'],
+  inLibrary: ['Đã có trong kho', '曲库里已有', 'Already in the library'], pickVideo: ['Chọn bản nhạc', '选择音乐', 'Pick the track'], pickLyrics: ['Chọn lời bài hát', '选择歌词', 'Pick the lyrics'],
+  synced: ['có mốc thời gian', '带时间轴', 'synced'], plainOnly: ['chỉ có lời', '无时间轴', 'plain'], noLyrics: ['Không tìm thấy lời. Bạn có thể dán lời vào mục tải file.', '没找到歌词。', 'No lyrics found.'],
+  noVideo: ['Không tìm thấy video.', '没找到视频。', 'No video found.'], ytOff: ['Máy chủ chưa có khóa YouTube API.', '服务器缺少 YouTube API 密钥。', 'YouTube API key missing.'],
+  source: ['Nguồn', '来源', 'Source'], learnIt: ['Học bài này', '学这首歌', 'Learn this song'], savedShared: ['Đã lưu vào kho chung', '已存入公共曲库', 'Saved to the shared library'],
+  ytFail: ['Không tải được trình phát YouTube.', '无法加载 YouTube 播放器。', 'YouTube player failed to load.'], loadFail: ['Không mở được bài này.', '无法打开这首歌。', 'Could not open this song.'], bgFile: ['Ảnh nền (tùy chọn)', '背景图片（可选）', 'Background image (optional)'], more: ['Thêm', '更多', 'More'],
+  lyricsHelp: ['Mỗi dòng một câu: [00:12.5] 我=tôi / 来不及=không kịp | bản dịch cả câu. Cụm từ tách bằng " / ", nghĩa sau dấu "=". Bỏ trống nghĩa thì máy tự tra trong từ điển. Chưa có mốc thời gian thì gõ lời rồi dùng "Bấm nhịp".', '每行一句：[00:12.5] xin chào=你好 / tôi=我 | 整句翻译。词组用 " / " 分开，"=" 后写意思。没有时间轴就只写歌词，再用"打拍子"。', 'One line each: [00:12.5] lyric | translation.'],
+  startAt: ['Bắt đầu từ giây', '从第几秒开始', 'Start at second'], saveSong: ['Lưu bài', '保存', 'Save'],
+  tapTime: ['Bấm nhịp', '打拍子', 'Tap timing'], tapHelp: ['Nhạc phát, mỗi lần một dòng bắt đầu thì nhấn "Dòng tiếp", phím cách, hoặc chạm vào khung hát trên điện thoại.', '音乐播放时，每句开始按"下一句"或空格键。', 'Press Next line or Space as each line starts.'],
+  nextLine: ['Dòng tiếp', '下一句', 'Next line'],
+  modeFull: ['Đủ chữ', '完整', 'Full'], modeNoPy: ['Ẩn pinyin', '隐藏拼音', 'Hide pinyin'], modeNoTr: ['Ẩn dịch', '隐藏翻译', 'Hide translation'], modeMem: ['Hát thuộc lòng', '背唱', 'From memory'],
+  mySongs: ['Bài của bạn', '你的歌曲', 'Your songs'], needAudio: ['Chọn lại file âm thanh của bài này để phát.', '请重新选择这首歌的音频文件。', 'Re-select this song\'s audio file.'],
+  hot: ['Câu hot trên mạng', '网络热词', 'Trending phrases'],
+  progressP: ['Lưu ngay trên trình duyệt này.', '只保存在这个浏览器里。', 'Saved in this browser only.'],
+  xpTotal: ['XP tổng', '总 XP', 'Total XP'], due: ['Thẻ đến hạn', '待复习', 'Due cards'], learned: ['Từ đã thuộc', '已掌握', 'Learned'],
+  last7: ['XP trong 7 ngày', '近 7 天 XP', 'XP over 7 days'], byLevel: ['Theo cấp độ', '各级进度', 'By level'], reset: ['Xóa tiến độ', '清除进度', 'Reset progress'],
+  resetQ: ['Nhấn lần nữa để xóa hết tiến độ.', '再点一次确认清除。', 'Tap again to confirm.'],
+  noTTS: ['Trình duyệt này không có giọng đọc.', '此浏览器不支持语音朗读。', 'No speech voices in this browser.'],
+  noVoice: ['Máy chưa có giọng đọc cho ngôn ngữ này. Hãy cài giọng trong cài đặt hệ thống hoặc dùng Chrome / Edge.', '设备没有该语言的语音，请在系统设置中安装或使用 Chrome / Edge。', 'No voice for this language on this device.'],
+  noMic: ['Không mở được micro ở đây. Hãy mở file index.html trực tiếp bằng Chrome để dùng ghi âm.', '这里无法使用麦克风。请用 Chrome 直接打开 index.html。', 'Microphone is blocked here. Open index.html directly in Chrome.'],
+  noSR: ['Trình duyệt chưa hỗ trợ nhận diện giọng nói. Dùng Chrome hoặc Edge.', '浏览器不支持语音识别，请用 Chrome 或 Edge。', 'Speech recognition needs Chrome or Edge.'],
+  listening: ['Đang nghe…', '正在听…', 'Listening…'],
+  foot: ['Cầu · 桥: học Trung ⇄ Việt sơ cấp. Tiến độ lưu trên trình duyệt này.', '桥 · Cầu：中越双向初级学习。进度保存在本浏览器。', 'Cầu · 桥: beginner Chinese ⇄ Vietnamese.'],
+  topic: { greet: ['Chào hỏi', '问候', 'Greetings'], people: ['Con người', '人物', 'People'], family: ['Gia đình', '家庭', 'Family'], num: ['Số đếm', '数字', 'Numbers'], shop: ['Mua sắm', '购物', 'Shopping'], food: ['Ăn uống', '饮食', 'Food'], place: ['Địa điểm', '地点', 'Places'], time: ['Thời gian', '时间', 'Time'], thing: ['Đồ vật', '事物', 'Things'], verb: ['Động từ', '动词', 'Verbs'], adj: ['Tính từ', '形容词', 'Adjectives'], q: ['Từ để hỏi', '疑问词', 'Questions'] },
+  shapeHint: {
+    lips: ['Hai môi khép lại rồi bật ra.', '双唇闭合后打开。', 'Lips close, then release.'],
+    f: ['Răng trên chạm nhẹ môi dưới, hơi thoát ra qua khe.', '上齿轻触下唇，气流从缝中出来。', 'Top teeth on lower lip.'],
+    tip: ['Đầu lưỡi chạm lợi trên, ngay sau răng cửa.', '舌尖抵住上齿龈。', 'Tongue tip on the ridge behind the teeth.'],
+    back: ['Cuống lưỡi nâng lên chạm ngạc mềm.', '舌根抬起抵住软腭。', 'Back of tongue up to the soft palate.'],
+    flat: ['Mặt lưỡi áp gần ngạc cứng, đầu lưỡi hạ sau răng dưới, mép hơi cười.', '舌面贴近硬腭，舌尖抵下齿，嘴角微笑。', 'Tongue blade near the hard palate, smile slightly.'],
+    retro: ['Đầu lưỡi cong lên, chạm phía sau lợi trên. Không chạm răng.', '舌尖上翘，抵住硬腭前部。', 'Curl the tongue tip up behind the ridge.'],
+    dental: ['Đầu lưỡi chạm mặt sau răng cửa trên, miệng dẹt.', '舌尖抵住上齿背，嘴型扁平。', 'Tongue tip against the upper teeth.'],
+    open: ['Mở miệng to, lưỡi nằm thấp.', '嘴张大，舌头放低。', 'Mouth wide open, tongue low.'],
+    round: ['Môi tròn vừa, lưỡi lùi về sau.', '嘴唇圆，舌头后缩。', 'Rounded lips, tongue back.'],
+    mid: ['Miệng mở vừa, môi tự nhiên.', '嘴半开，唇形自然。', 'Half open, relaxed lips.'],
+    spread: ['Môi kéo dẹt sang hai bên như cười, lưỡi nâng cao phía trước.', '嘴角向两边展开，舌头前部抬高。', 'Spread lips, tongue high and front.'],
+    u: ['Môi chu tròn nhỏ, lưỡi lùi và nâng cao phía sau.', '双唇撮圆向前，舌头后部抬高。', 'Small rounded lips, tongue high and back.'],
+    yu: ['Môi tròn như "u" nhưng lưỡi đặt như "i".', '唇形像 u，舌位像 i。', 'Lips of u, tongue of i.'],
+    rest: ['Thả lỏng.', '放松。', 'Relaxed.'],
+    m: ['Hai môi khép, hơi thoát ra đằng mũi.', '双唇闭合，气流从鼻腔出来。', 'Lips closed, air through the nose.'],
+    n: ['Đầu lưỡi chạm lợi trên, hơi thoát ra đằng mũi.', '舌尖抵上齿龈，气流从鼻腔出来。', 'Tongue tip on the ridge, air through the nose.'],
+    ng: ['Cuống lưỡi chạm ngạc mềm, hơi thoát ra đằng mũi.', '舌根抵软腭，气流从鼻腔出来。', 'Back of tongue on the soft palate, air through the nose.'],
+  },
+};
+const UI = () => ({ vi: 0, zh: 1, en: 2 }[S.ui] ?? 0);
+const t = k => (L[k] || [k])[UI()] ?? L[k][0];
+const tt = (group, k) => (L[group][k] || [k])[UI()];
+
+/* ---------- vocab ---------- */
+const V = VOCAB_RAW.trim().split('\n').map(l => { const [zh, py, vi, en, hv, lv, topic, pic] = l.split('|'); return { id: zh, zh, py, vi, en, hv, lv: +lv, topic, pic }; });
+const isZh = () => S.mode === 'zh';
+const LANG = () => isZh() ? 'zh-CN' : 'vi-VN';
+const wText = w => isZh() ? w.zh : w.vi;
+const gloss = w => isZh() ? (S.ui === 'en' ? w.en : w.vi) : (S.ui === 'en' ? w.en : w.zh);
+const showEn = () => S.en && S.ui !== 'en';
+const levelPool = () => LP || (S.lv === 'all' ? V : V.filter(w => w.lv === +S.lv));
+
+/* ---------- text rendering ---------- */
+const pyAll = s => { try { return pinyinPro.pinyin(s, { type: 'all', toneSandhi: true }); } catch { return [...s].map(c => ({ origin: c, pinyin: '', num: 0, isZh: false })); } };
+const ruby = s => pyAll(s).map(o => o.isZh ? `<ruby class="c${o.num || 5}">${esc(o.origin)}<rt>${esc(o.pinyin)}</rt></ruby>` : esc(o.origin)).join('');
+const colorHan = s => pyAll(s).map(o => o.isZh ? `<span class="c${o.num || 5}">${esc(o.origin)}</span>` : esc(o.origin)).join('');
+const colorPy = s => pyAll(s).filter(o => o.isZh).map(o => `<span class="c${o.num || 5}">${esc(o.pinyin)}</span>`).join(' ');
+const viTone = syl => { const d = syl.normalize('NFD'); return d.includes('̀') ? 4 : d.includes('́') ? 1 : d.includes('̉') ? 3 : d.includes('̃') ? 2 : d.includes('̣') ? 6 : 0; };
+const colorVi = s => s.split(/(\s+)/).map(p => /\s/.test(p) ? p : `<span class="c${viTone(p)}">${esc(p)}</span>`).join('');
+const big = w => isZh() ? `<span class="han">${colorHan(w.zh)}</span>` : colorVi(w.vi);
+const reading = w => isZh() ? colorPy(w.zh) : `<span class="han">${esc(w.zh)}</span> · ${esc(w.py)}`;
+
+/* ---------- merge extra dialogues (pinyin generated) ---------- */
+const pyLine = zh => pyAll(zh).map(o => o.isZh ? o.pinyin : o.origin).join(' ').replace(/\s+([，。！？、：；,.!?:;"“”])/g, '$1').replace(/\s+/g, ' ').trim();
+(window.DIALOGUES_MORE || []).forEach(d => DIALOGUES.push({ ...d, lines: d.lines.map(([w, zh, vi, en]) => [w, zh, pyLine(zh), vi, en]) }));
+
+/* ---------- speech: Azure voice with viseme timing when the server has it, browser voice otherwise ---------- */
+const API = { ok: false, tts: false, translate: false, youtube: false, library: false };
+const apiReady = fetch('/api/health').then(r => r.ok ? r.json() : {}).then(j => Object.assign(API, j)).catch(() => {});
+let voices = [];
+const loadVoices = () => { try { voices = speechSynthesis.getVoices(); } catch {} };
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const voiceFor = lang => voices.find(v => v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
+const warned = {};
+const ttsCache = new Map();
+let curAudio = null, speakToken = null;
+async function ttsFetch(text, lang, rate) {
+  const key = `${lang}|${rate}|${text}`;
+  if (ttsCache.has(key)) return ttsCache.get(key);
+  const p = fetch('/api/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang, rate }) })
+    .then(r => { if (!r.ok) throw new Error('tts ' + r.status); return r.json(); })
+    .then(j => { const bin = atob(j.audio); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); j.url = URL.createObjectURL(new Blob([u8], { type: j.mime })); return j; });
+  ttsCache.set(key, p); p.catch(() => ttsCache.delete(key));
+  if (ttsCache.size > 300) ttsCache.delete(ttsCache.keys().next().value);
+  return p;
+}
+/* opt: lang, rate, onend, onstart(info), mouth (controller), seq (shapes, fallback), syl (shapes per syllable, for boundary re-sync) */
+function speak(text, opt = {}) {
+  const lang = opt.lang || LANG(); const rate = opt.rate || S.rate;
+  stopSpeak(); const token = speakToken = Symbol();
+  const browser = () => {
+    if (token !== speakToken) return;
+    if (!('speechSynthesis' in window)) { toast(t('noTTS')); opt.onend?.(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; const v = voiceFor(lang); if (v) u.voice = v; else if (!warned[lang] && voices.length) { warned[lang] = 1; toast(t('noVoice')); }
+    u.rate = rate * (lang.startsWith('zh') ? .9 : 1);
+    const per = (lang.startsWith('zh') ? 300 : 340) / rate;
+    u.onstart = () => { opt.onstart?.({ ms: null }); if (opt.mouth && opt.seq) opt.mouth.say(opt.seq, per); };
+    u.onboundary = e => { if (!opt.mouth || !opt.syl || e.name !== 'word') return; const before = text.slice(0, e.charIndex); const i = lang.startsWith('zh') ? [...before].filter(c => /[一-鿿]/.test(c)).length : before.split(/\s+/).filter(Boolean).length; if (i > 0) opt.mouth.say(opt.syl.slice(i).flat(), per); };
+    u.onend = () => opt.onend?.(); u.onerror = () => opt.onend?.();
+    speechSynthesis.speak(u);
+  };
+  const server = () => ttsFetch(text, lang, rate).then(j => {
+    if (token !== speakToken) return;
+    const a = new Audio(j.url); curAudio = a;
+    a.onplay = () => { opt.onstart?.(j, a); if (opt.mouth) j.visemes?.length ? opt.mouth.follow(a, j.visemes, opt.seq?.[0]) : opt.seq && opt.mouth.say(opt.seq, (j.ms || 1000) / Math.max(1, opt.seq.length)); };
+    a.onended = () => { if (curAudio === a) curAudio = null; opt.onend?.(); };
+    a.onerror = () => browser();
+    a.play().catch(() => browser());
+  }).catch(browser);
+  apiReady.then(() => API.tts ? server() : browser());
+}
+const stopSpeak = () => { speakToken = null; try { speechSynthesis.cancel(); } catch {} if (curAudio) { curAudio.pause(); curAudio = null; } };
+/* speak and animate a mouth for a word or phrase */
+const syllShapes = (text, py) => isZhText(text) ? (py || pyAll(text).filter(o => o.isZh).map(o => o.pinyin).join(' ')).split(/\s+/).filter(Boolean).map(s => zhShapes(s)) : text.split(/\s+/).filter(Boolean).map(w => viShapes(w));
+const isZhText = s => /[一-鿿]/.test(s);
+/* optional real-speaker clips: public/media/mouth/<zh|vi>-<sound>.mp4 */
+const realCache = {};
+const realVideo = key => realCache[key] ??= fetch(`media/mouth/${encodeURIComponent(key)}.mp4`, { method: 'HEAD' }).then(r => r.ok && /video/.test(r.headers.get('content-type') || '') ? `media/mouth/${encodeURIComponent(key)}.mp4` : null).catch(() => null);
+function speakMouth(text, m, opt = {}) { const syl = syllShapes(text, opt.py); speak(text, { ...opt, lang: opt.lang || (isZhText(text) ? 'zh-CN' : 'vi-VN'), mouth: m, syl, seq: syl.flat() }); }
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 3200); }
+
+/* ---------- mouth viewer: front view of the lips and a sagittal cut of lips, teeth, palate and tongue ---------- */
+const T0 = { tip: [66, 86], mid: [110, 74], bk: [150, 78] };
+const SH = {
+  rest: { ow: .6, oh: .04, rd: 0, th: 0, j: 0, ...T0 },
+  lips: { ow: .55, oh: 0, rd: .1, th: 0, j: 0, ...T0 },
+  m: { ow: .55, oh: 0, rd: .05, th: 0, j: 0, nas: 1, ...T0 },
+  f: { ow: .62, oh: .12, rd: 0, th: 1, j: .1, f: 1, ...T0 },
+  tip: { ow: .6, oh: .25, rd: 0, th: .6, j: .25, tip: [67, 66], mid: [104, 76], bk: [150, 80] },
+  n: { ow: .6, oh: .22, rd: 0, th: .6, j: .2, nas: 1, tip: [67, 66], mid: [104, 76], bk: [150, 80] },
+  back: { ow: .6, oh: .35, rd: 0, th: .4, j: .35, tip: [66, 90], mid: [110, 72], bk: [152, 60] },
+  ng: { ow: .6, oh: .3, rd: 0, th: .4, j: .3, nas: 1, tip: [66, 90], mid: [110, 72], bk: [152, 60] },
+  flat: { ow: .84, oh: .16, rd: 0, th: 1, j: .15, tip: [63, 88], mid: [98, 58], bk: [148, 74] },
+  retro: { ow: .5, oh: .22, rd: .3, th: .7, j: .2, tip: [80, 59], mid: [112, 76], bk: [150, 80] },
+  dental: { ow: .8, oh: .1, rd: 0, th: 1, j: .08, tt: 1, tip: [61, 74], mid: [102, 76], bk: [150, 80] },
+  open: { ow: .72, oh: 1, rd: 0, th: .5, j: 1, tip: [66, 94], mid: [110, 86], bk: [150, 84] },
+  round: { ow: .4, oh: .58, rd: .9, th: .2, j: .55, tip: [66, 90], mid: [108, 80], bk: [148, 66] },
+  mid: { ow: .62, oh: .42, rd: 0, th: .4, j: .4, tip: [66, 88], mid: [110, 72], bk: [148, 70] },
+  spread: { ow: .94, oh: .14, rd: 0, th: 1, j: .12, tip: [64, 86], mid: [100, 58], bk: [146, 70] },
+  u: { ow: .28, oh: .2, rd: 1, th: 0, j: .2, tip: [66, 90], mid: [110, 76], bk: [146, 60] },
+  yu: { ow: .26, oh: .15, rd: 1, th: 0, j: .15, tip: [64, 86], mid: [100, 59], bk: [146, 70] },
+};
+/* Azure viseme id → mouth shape */
+const VIS = { 0: 'rest', 1: 'mid', 2: 'open', 3: 'round', 4: 'mid', 5: 'retro', 6: 'spread', 7: 'u', 8: 'round', 9: 'open', 10: 'round', 11: 'open', 12: 'back', 13: 'retro', 14: 'tip', 15: 'dental', 16: 'flat', 17: 'dental', 18: 'f', 19: 'tip', 20: 'back', 21: 'lips' };
+const NUM = ['ow', 'oh', 'rd', 'th', 'j', 'f', 'nas', 'tt'];
+const lerp = (a, b, k) => a + (b - a) * k;
+const mixShape = (a, b, k) => { const o = {}; for (const n of NUM) o[n] = lerp(a[n] || 0, b[n] || 0, k); for (const n of ['tip', 'mid', 'bk']) o[n] = [lerp(a[n][0], b[n][0], k), lerp(a[n][1], b[n][1], k)]; return o; };
+function catmull(pts) { let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2; d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; } return d; }
+let mouthUid = 0;
+function mouth(host, opts = {}) {
+  const u = 'm' + (++mouthUid);
+  const teeth = (cls, n, x0, w) => Array.from({ length: n }, (_, i) => `<rect class="${cls}" x="${x0 + i * w}" width="${w - 1}" rx="2.4" fill="url(#${u}th)"/>`).join('');
+  host.innerHTML = `<figure class="mfront"><svg viewBox="0 0 240 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="${u}sk" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#f7dcc9"/><stop offset=".7" stop-color="#eec5aa"/><stop offset="1" stop-color="#dcae92"/></radialGradient>
+        <linearGradient id="${u}lu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b85661"/><stop offset="1" stop-color="#9c3d49"/></linearGradient>
+        <linearGradient id="${u}ll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8444f"/><stop offset=".45" stop-color="#cf6d77"/><stop offset="1" stop-color="#b9535e"/></linearGradient>
+        <radialGradient id="${u}in" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#4a141d"/><stop offset="1" stop-color="#1e0609"/></radialGradient>
+        <linearGradient id="${u}th" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#e6ddd0"/></linearGradient>
+        <radialGradient id="${u}tg" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#f19aa0"/><stop offset="1" stop-color="#c25660"/></radialGradient>
+        <clipPath id="${u}cp"><path class="ip"/></clipPath>
+      </defs>
+      <rect width="240" height="200" fill="url(#${u}sk)"/>
+      <path d="M92 6 Q104 22 120 20 Q136 22 148 6" fill="none" stroke="#c99a80" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="106" cy="12" rx="7" ry="3.4" fill="#a8735c" opacity=".55"/><ellipse cx="134" cy="12" rx="7" ry="3.4" fill="#a8735c" opacity=".55"/>
+      <path d="M115 24 Q114 40 113 56 M125 24 Q126 40 127 56" stroke="#d9ab90" stroke-width="2" fill="none" opacity=".8"/>
+      <g clip-path="url(#${u}cp)"><path class="ip2" fill="url(#${u}in)"/><ellipse class="tg" fill="url(#${u}tg)"/><path class="tgl" stroke="#b04a55" stroke-width="1" fill="none" opacity=".5"/>${teeth('ut', 8, 88, 8)}${teeth('lt', 8, 89, 7.8)}<ellipse class="tt2" fill="url(#${u}tg)"/></g>
+      <path class="seam" stroke="#7a2a33" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <path class="lu" fill="url(#${u}lu)"/><path class="ll" fill="url(#${u}ll)"/>
+      <path class="hl" fill="#fff" opacity=".22"/>
+      <g class="ft">${teeth('ft2', 6, 96, 8)}</g>
+      <path class="chin" stroke="#cf9f84" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+    </svg><figcaption></figcaption></figure>
+    <figure class="mside"><svg viewBox="0 0 240 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="${u}s2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3d2bd"/><stop offset="1" stop-color="#e4b89c"/></linearGradient>
+        <radialGradient id="${u}tg2" cx="40%" cy="25%" r="85%"><stop offset="0" stop-color="#f4a6ac"/><stop offset="1" stop-color="#c55c66"/></radialGradient>
+        <marker id="${u}ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2997ff"/></marker>
+      </defs>
+      <path d="M74 0 Q66 22 44 36 Q34 42 40 48 Q48 53 56 55 L64 60 L240 58 L240 0Z" fill="url(#${u}s2)"/>
+      <rect x="186" y="56" width="54" height="144" fill="url(#${u}s2)"/>
+      <path d="M58 52 Q70 38 100 35 Q150 32 186 40 L186 56 Q160 50 132 50 Q100 50 66 62Z" fill="#f6d3cd" stroke="#e0a9a4" stroke-width="1"/>
+      <path class="cav" fill="#4a1720"/>
+      <g class="jaw"><path d="M58 84 Q46 88 47 98 Q52 106 56 110 Q44 124 52 138 Q66 152 94 152 L130 200 L176 200 L176 128 L150 112 L70 104Z" fill="url(#${u}s2)"/><path class="cavlo" fill="#4a1720"/><path class="ll2" fill="#c45f6a"/><path d="M58 87 Q61 84 65 87 L65 101 L58 101Z" fill="#fffaf2" stroke="#cbb9a6" stroke-width=".8"/><path d="M52 134 Q70 146 96 146" fill="none" stroke="#efe2d0" stroke-width="4" opacity=".7"/></g>
+      <path d="M64 62 Q90 52 130 50 Q146 51 152 54" fill="none" stroke="#efe2d0" stroke-width="4.5" stroke-linecap="round"/>
+      <path class="vel" fill="none" stroke="#d6747e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M187 56 Q190 130 188 200" fill="none" stroke="#c97f88" stroke-width="3"/>
+      <path class="st" fill="url(#${u}tg2)" stroke="#a9464f" stroke-width="1.2"/>
+      <path d="M174 150 Q182 136 176 124" fill="none" stroke="#d6747e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M59 60 L66 60 Q67 72 61 84 Q56 82 57 72Z" fill="#fffaf2" stroke="#cbb9a6" stroke-width=".8"/>
+      <path class="lu2" fill="#bd5661"/>
+      <path class="flow" fill="none" stroke="#2997ff" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#${u}ar)" opacity="0"/>
+      <g class="lab" font-size="8" font-family="system-ui,sans-serif" opacity="0">
+        <text x="4" y="74" fill="#1d1d1f">${esc(t('lbLips'))}</text><text x="40" y="118" fill="#1d1d1f">${esc(t('lbTeeth'))}</text>
+        <text x="70" y="72" fill="#fff">${esc(t('lbRidge'))}</text><text x="96" y="62" fill="#fff">${esc(t('lbHard'))}</text><text x="158" y="76" fill="#fff">${esc(t('lbSoft'))}</text>
+        <text x="112" y="100" fill="#5a1a22">${esc(t('lbTongue'))}</text><text x="104" y="45" fill="#8a4a50">${esc(t('lbNose'))}</text>
+      </g>
+    </svg><figcaption></figcaption></figure>`;
+  const [cf, cs] = $$('figcaption', host); cf.textContent = t('front'); cs.textContent = t('side');
+  const q1 = s => $(s, host);
+  const E = { ip: q1('.ip'), ip2: q1('.ip2'), seam: q1('.seam'), lu: q1('.lu'), ll: q1('.ll'), hl: q1('.hl'), tg: q1('.tg'), tgl: q1('.tgl'), tt2: q1('.tt2'), ft: q1('.ft'), chin: q1('.chin'), ut: $$('.ut', host), lt: $$('.lt', host), ft2: $$('.ft2', host),
+    cav: q1('.cav'), cavlo: q1('.cavlo'), lu2: q1('.lu2'), ll2: q1('.ll2'), jaw: q1('.jaw'), st: q1('.st'), vel: q1('.vel'), flow: q1('.flow'), lab: q1('.lab') };
+  let cur = { ...SH.rest }, raf, q = null, speaking = false;
+  const X = x => 16 + 1.2 * x, Y = y => 4 + 1.1 * y;
+  function draw(s) {
+    /* front */
+    const cx = 120, cy = 112, W = 30 + s.ow * 38 - s.rd * 9, H = 2 + s.oh * 26 + s.rd * 4, Hb = H * 1.12;
+    const ut = 9 + s.rd * 4, lt = 12 + s.rd * 5, Lx = cx - W - 6 - s.rd * 3, Rx = cx + W + 6 + s.rd * 3;
+    const inner = `M${cx - W} ${cy} C${cx - W * .55} ${cy - H * 1.2} ${cx + W * .55} ${cy - H * 1.2} ${cx + W} ${cy} C${cx + W * .55} ${cy + Hb * 1.25} ${cx - W * .55} ${cy + Hb * 1.25} ${cx - W} ${cy}Z`;
+    E.ip.setAttribute('d', inner); E.ip2.setAttribute('d', inner);
+    E.seam.setAttribute('d', H < 3.2 ? `M${cx - W} ${cy} Q${cx} ${cy + 2.5} ${cx + W} ${cy}` : '');
+    const top = cy - H - ut, peak = s.rd > .5 ? 0 : 2.2;
+    E.lu.setAttribute('d', `M${Lx} ${cy} C${Lx + W * .35} ${cy - H - ut * .85} ${cx - 16} ${top - peak} ${cx - 7} ${top - peak} Q${cx} ${top + 3.5} ${cx + 7} ${top - peak} C${cx + 16} ${top - peak} ${Rx - W * .35} ${cy - H - ut * .85} ${Rx} ${cy} L${cx + W} ${cy} C${cx + W * .55} ${cy - H * 1.2} ${cx - W * .55} ${cy - H * 1.2} ${cx - W} ${cy}Z`);
+    const bot = cy + Hb + lt;
+    E.ll.setAttribute('d', `M${Lx} ${cy} L${cx - W} ${cy} C${cx - W * .55} ${cy + Hb * 1.25} ${cx + W * .55} ${cy + Hb * 1.25} ${cx + W} ${cy} L${Rx} ${cy} C${Rx - W * .25} ${bot + 2} ${Lx + W * .25} ${bot + 2} ${Lx} ${cy}Z`);
+    E.hl.setAttribute('d', `M${cx - W * .5} ${bot - lt * .55} Q${cx} ${bot - lt * .2} ${cx + W * .5} ${bot - lt * .55} Q${cx} ${bot - lt * .4} ${cx - W * .5} ${bot - lt * .55}Z`);
+    const uh = Math.max(0, Math.min(13, H * .95 + 2)) * Math.max(s.th, .25);
+    E.ut.forEach(r => { r.setAttribute('y', cy - H * 1.1 - 2); r.setAttribute('height', Math.max(0, uh + 2)); });
+    const lh = Math.max(0, Math.min(9, H * .55)) * (s.j > .2 ? 1 : .3);
+    E.lt.forEach(r => { r.setAttribute('y', cy + Hb * 1.05 - lh); r.setAttribute('height', lh + 2); });
+    E.tg.setAttribute('cx', cx); E.tg.setAttribute('cy', cy + Hb * (1.05 - s.th * .15)); E.tg.setAttribute('rx', W * .78); E.tg.setAttribute('ry', Math.max(0, H * .75));
+    E.tgl.setAttribute('d', `M${cx} ${cy + Hb * .6} L${cx} ${cy + Hb * 1.2}`);
+    E.tt2.setAttribute('cx', cx); E.tt2.setAttribute('cy', cy + 1); E.tt2.setAttribute('rx', (s.tt || 0) * W * .4); E.tt2.setAttribute('ry', (s.tt || 0) * 3.4);
+    E.ft.setAttribute('opacity', s.f || 0); E.ft2.forEach(r => { r.setAttribute('y', cy - 3); r.setAttribute('height', 9); });
+    E.chin.setAttribute('d', `M${cx - 22} ${bot + 22 + s.j * 6} Q${cx} ${bot + 15 + s.j * 6} ${cx + 22} ${bot + 22 + s.j * 6}`);
+    /* side: the lower jaw rotates around the jaw joint, the tongue rides with it */
+    const ang = s.j * 11, P0 = [150, 52];
+    const rot = (p, a) => { const r = a * Math.PI / 180, dx = p[0] - P0[0], dy = p[1] - P0[1]; return [P0[0] + dx * Math.cos(r) - dy * Math.sin(r), P0[1] + dx * Math.sin(r) + dy * Math.cos(r)]; };
+    E.jaw.setAttribute('transform', `rotate(${ang.toFixed(2)} ${P0[0]} ${P0[1]})`);
+    const lo2 = s.rd * 7, gap = s.oh * 6;
+    E.lu2.setAttribute('d', `M56 55 Q${44 - lo2} 60 ${42 - lo2} ${71} Q${44 - lo2} ${80 - gap * .3} 54 ${82 - gap * .3} L62 80 L62 60Z`);
+    E.ll2.setAttribute('d', s.f > .5 ? 'M58 84 Q50 78 56 76 Q62 78 62 84Z M56 84 Q46 88 48 96 Q52 102 58 101 L62 86Z' : `M60 85 Q${46 - lo2} ${84 + gap * .3} ${44 - lo2} ${94} Q${47 - lo2 * .5} 103 58 102 L62 87Z`);
+    const fl = rot([64, 104], ang);
+    E.cav.setAttribute('d', `M62 62 Q90 52 130 50 Q150 52 160 58 L187 56 L187 200 L150 200 Q120 ${150 + ang} ${fl[0]} ${fl[1]} L${rot([62, 86], ang)[0]} ${rot([62, 86], ang)[1]} L60 82Z`);
+    E.cavlo.setAttribute('d', 'M62 86 L66 104 L100 120 L60 100Z');
+    E.vel.setAttribute('d', s.nas > .5 ? 'M152 55 Q166 62 168 84' : 'M152 55 Q170 58 183 64');
+    const ka = ang * .8;
+    const tip = rot(s.tip, ka), mid = rot(s.mid, ka * .7), bk = rot(s.bk, ka * .35);
+    const floor = rot([66, 104], ang), root = rot([174, 100], ka * .2);
+    E.st.setAttribute('d', catmull([floor, [tip[0] - 1, tip[1] + 8], tip, mid, bk, root, [176, 126]]) + ` Q150 ${134 + ang * .6} ${floor[0] + 40} ${floor[1] + 16} Q${floor[0] + 4} ${floor[1] + 8} ${floor[0]} ${floor[1]}Z`);
+    E.flow.setAttribute('d', s.nas > .5 ? 'M182 170 Q184 110 178 80 Q170 50 140 44 Q100 40 60 48' : `M182 170 Q184 120 172 ${96 + ang} Q130 ${84 + ang} 96 ${80 + ang * .6} L40 ${80 + ang * .3}`);
+    E.flow.setAttribute('opacity', speaking ? .9 : 0);
+  }
+  function tween(to, ms) {
+    return new Promise(res => {
+      const from = { ...cur }, t0 = performance.now();
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      cancelAnimationFrame(raf);
+      const step = now => { const k = reduce ? 1 : Math.min(1, (now - t0) / ms); const e = 1 - Math.pow(1 - k, 3); cur = mixShape(from, to, e); draw(cur); if (k < 1) raf = requestAnimationFrame(step); else res(); };
+      raf = requestAnimationFrame(step);
+    });
+  }
+  draw(cur);
+  const api = {
+    async say(seq, per = 260, hold) {
+      const id = Symbol(); q = id; speaking = true;
+      for (const name of seq) { if (q !== id) return; await tween(SH[name] || SH.rest, per * .5); await new Promise(r => setTimeout(r, per * .5)); }
+      if (q === id) { speaking = false; await new Promise(r => setTimeout(r, 200)); if (q === id) tween(SH[hold || seq[0]] || SH.rest, 380); }
+    },
+    /* follow the real audio: each viseme starts exactly at its offset in the file */
+    follow(audio, visemes, hold) {
+      const id = Symbol(); q = id; speaking = true; let last = -1, loop;
+      const tick = () => {
+        if (q !== id) return;
+        const ms = audio.currentTime * 1000 + 30; let i = last;
+        while (i + 1 < visemes.length && visemes[i + 1].t <= ms) i++;
+        if (i !== last && i >= 0) { last = i; const nxt = visemes[i + 1]; const dur = nxt ? Math.max(40, Math.min(110, (nxt.t - visemes[i].t) * .8)) : 90; tween(SH[VIS[visemes[i].id]] || SH.rest, dur); }
+        if (audio.ended || audio.paused) { speaking = false; setTimeout(() => q === id && tween(SH[hold] || SH.rest, 380), 150); return; }
+        loop = requestAnimationFrame(tick);
+      };
+      loop = requestAnimationFrame(tick);
+    },
+    set(name) { q = null; speaking = false; tween(SH[name] || SH.rest, 220); },
+    labels(on) { E.lab.setAttribute('opacity', on ? 1 : 0); },
+  };
+  if (opts.labels) api.labels(true);
+  return api;
+}
+
+/* syllable → mouth shapes */
+const INIT_SHAPE = { b: 'lips', p: 'lips', m: 'm', f: 'f', d: 'tip', t: 'tip', n: 'n', l: 'tip', g: 'back', k: 'back', h: 'back', j: 'flat', q: 'flat', x: 'flat', zh: 'retro', ch: 'retro', sh: 'retro', r: 'retro', z: 'dental', c: 'dental', s: 'dental', y: 'spread', w: 'u' };
+function zhShapes(py) {
+  const out = [];
+  for (let s of py.split(/\s+/)) {
+    s = strip(s).toLowerCase().replace('v', 'ü'); if (!s) continue;
+    const ini = ['zh', 'ch', 'sh'].find(x => s.startsWith(x)) || (INIT_SHAPE[s[0]] && s[0]) || '';
+    const rest = s.slice(ini.length);
+    if (ini && ini !== 'y' && ini !== 'w') out.push(INIT_SHAPE[ini]);
+    const v = rest.match(/[aoeiuü]/)?.[0];
+    let sh = { a: 'open', o: 'round', e: 'mid', i: 'spread', u: 'u', 'ü': 'yu' }[v] || 'mid';
+    if (v === 'u' && /^[jqxy]/.test(s)) sh = 'yu';
+    if (v === 'i' && /^(zh|ch|sh|r)$/.test(ini) && rest === 'i') sh = 'retro';
+    if (v === 'i' && /^[zcs]$/.test(ini) && rest === 'i') sh = 'dental';
+    if (ini === 'y') out.push('spread'); if (ini === 'w') out.push('u');
+    out.push(sh);
+    if (/ng$|n$/.test(rest)) out.push(rest.endsWith('ng') ? 'ng' : 'n');
+  }
+  return out;
+}
+const VI_INIT = [['ngh', 'ng'], ['ng', 'ng'], ['nh', 'flat'], ['ph', 'f'], ['th', 'tip'], ['tr', 'retro'], ['ch', 'flat'], ['kh', 'back'], ['gh', 'back'], ['gi', 'flat'], ['qu', 'u'], ['b', 'lips'], ['m', 'm'], ['v', 'f'], ['p', 'lips'], ['đ', 'tip'], ['t', 'tip'], ['n', 'n'], ['l', 'tip'], ['d', 'flat'], ['s', 'retro'], ['r', 'retro'], ['x', 'dental'], ['c', 'back'], ['k', 'back'], ['g', 'back'], ['h', 'back']];
+function viShapes(text) {
+  const out = [];
+  for (let w of text.toLowerCase().split(/\s+/)) {
+    if (!w) continue; const base = w.normalize('NFD').replace(/[̣̀́̃̉]/g, '').normalize('NFC');
+    const ini = VI_INIT.find(([p]) => base.startsWith(p)); let rest = base;
+    if (ini) { out.push(ini[1]); rest = base.slice(ini[0].length); }
+    const v = rest.match(/[aăâeêioôơuưy]/)?.[0];
+    out.push({ a: 'open', 'ă': 'open', 'â': 'mid', e: 'mid', 'ê': 'spread', i: 'spread', y: 'spread', o: 'round', 'ô': 'u', 'ơ': 'mid', u: 'u', 'ư': 'spread' }[v] || 'mid');
+    if (/(ng|nh|n|m|p|t|c|ch)$/.test(rest)) { const e = rest.match(/(ng|nh|ch|n|m|p|t|c)$/)[0]; out.push({ ng: 'ng', c: 'back', nh: 'flat', ch: 'flat', n: 'n', t: 'tip', m: 'm', p: 'lips' }[e]); }
+  }
+  return out;
+}
+const shapesFor = w => isZh() ? zhShapes(w.py || '') : viShapes(w.vi);
+
+/* ---------- hanzi writer ---------- */
+const HW = (...a) => window.HanziWriter ? HanziWriter.create(...a) : { animateCharacter: o => o?.onComplete?.(), quiz() {}, hideCharacter() {} };
+const charLoader = (c, ok, fail) => { const d = window.HANZI_DATA?.[c]; d ? ok(d) : fail?.(); };
+const writerOpts = (extra = {}) => ({ width: 300, height: 300, padding: 18, showOutline: true, strokeAnimationSpeed: 1.1, delayBetweenStrokes: 160, strokeColor: getComputedStyle(document.body).color, outlineColor: 'rgba(128,128,128,.25)', radicalColor: '#0066cc', drawingColor: '#0066cc', charDataLoader: charLoader, ...extra });
+
+/* ---------- nav ---------- */
+const ROUTES = ['home', 'lessons', 'sounds', 'words', 'practice', 'talk', 'shadow', 'sing', 'progress'];
+function paintNav() {
+  const r = route();
+  $('#snav').innerHTML = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('') + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
+  $$('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
+  $('#uiLang').value = S.ui; $('#enToggle').checked = S.en;
+  document.documentElement.lang = { vi: 'vi', zh: 'zh-CN', en: 'en' }[S.ui];
+  $('#footL').textContent = t('foot');
+  paintTabs();
+}
+const TAB_ICON = {
+  home: '<path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/>',
+  sounds: '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>',
+  words: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',
+  practice: '<path d="M5 12l4 4 10-10"/>',
+  lessons: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+  more: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
+};
+function paintTabs() {
+  const r = route(); const inMore = ['home', 'talk', 'shadow', 'sing', 'progress'].includes(r);
+  $('#tabbar').innerHTML = ['lessons', 'sounds', 'words', 'practice', 'more'].map(k => `<${k === 'more' ? 'button type="button" id="tbMore"' : `a href="#${k}"`} class="tb" ${(k === r || (k === 'more' && inMore)) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TAB_ICON[k]}</svg><span>${k === 'more' && inMore ? t(r) : t(k)}</span></${k === 'more' ? 'button' : 'a'}>`).join('');
+  $('#tbMore').onclick = () => {
+    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
+    $$('.morelist a', bg).forEach(a => a.addEventListener('click', () => bg.close()));
+  };
+}
+const paintXP = () => { const n = $('#xpN'); if (n) n.textContent = S.xp; };
+const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-')) return 'lessons'; return ROUTES.includes(h) ? h : 'home'; };
+
+$('#modeSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.mode = b.dataset.mode; if (!S.uiManual) S.ui = S.mode === 'zh' ? 'vi' : 'zh'; save(); render();
+});
+$('#uiLang').addEventListener('change', e => { S.ui = e.target.value; S.uiManual = true; save(); render(); });
+$('#enToggle').addEventListener('change', e => { S.en = e.target.checked; save(); render(); });
+addEventListener('hashchange', () => { stopAll(); render(); scrollTo(0, 0); });
+
+let cleanup = [];
+function stopAll() { stopSpeak(); cleanup.forEach(f => { try { f(); } catch {} }); cleanup = []; }
+
+function render() {
+  stopAll(); paintNav();
+  const main = $('#main'); const r = route();
+  ({ home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress })[r](main);
+  const first = main.querySelector('h1'); document.title = (r === 'home' ? '' : t(r) + ' · ') + 'Cầu · 桥';
+  if (first && r !== 'home') first.setAttribute('tabindex', '-1');
+}
+
+/* ---------- SRS ---------- */
+const INT = [0, 1, 2, 4, 7, 15, 30];
+const dueWords = pool => pool.filter(w => S.srs[w.id] && S.srs[w.id].d <= today());
+const learned = pool => pool.filter(w => (S.srs[w.id]?.b || 0) >= 2);
+function grade(w, g) {
+  const c = S.srs[w.id] || { b: 0, d: today() };
+  if (g === 0) c.b = 0; else c.b = Math.min(INT.length - 1, c.b + g);
+  c.d = today() + (g === 0 ? 0 : INT[c.b]); S.srs[w.id] = c; save();
+}
+const addCard = w => { if (!S.srs[w.id]) { S.srs[w.id] = { b: 0, d: today() }; save(); } toast(t('added')); };
+
+/* ---------- views ---------- */
+function vHome(main) {
+  const d = today(); const w = V[d % 120];
+  const hvPairs = V.filter(x => x.hv && x.hv.toLowerCase() === x.vi.split(',')[0].toLowerCase()).slice(0, 8);
+  main.innerHTML = `
+  <section class="tile parch"><div class="wrap hero">
+    <div>
+      <h1>${t(isZh() ? 'heroZh' : 'heroVi')}</h1>
+      <p class="lead">${t(isZh() ? 'leadZh' : 'leadVi')}</p>
+      <div class="cta"><a class="btn" href="#sounds">${t('start')}</a><a class="btn ghost" href="#practice" data-flash>${t('cont')}</a></div>
+      <div class="facts"><div><b>${V.length}</b>${t('fWords')}</div><div><b>${dueWords(V).length}</b>${t('fDue')}</div><div><b>${learned(V).length}</b>${t('fLearned')}</div></div>
+    </div>
+    <div class="wotd">
+      <span class="k">${t('wotd')}</span>
+      ${isZh() ? `<div class="stroke" id="wotdS"></div>` : `<div class="big-vi">${colorVi(w.vi)}</div>`}
+      <div class="py">${isZh() ? colorPy(w.zh) : `<span class="han">${esc(w.zh)}</span> <span class="muted">${esc(w.py)}</span>`}</div>
+      <div class="muted">${esc(isZh() ? gloss(w) : (S.ui === 'vi' ? w.vi : gloss(w)))}${showEn() ? ' · ' + esc(w.en) : ''}${w.hv ? ` · ${t('hv')}: ${esc(w.hv)}` : ''}</div>
+      <div class="row"><button class="icon-btn play" id="wotdP" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="wotdSl" aria-label="${t('slow')}">${ICON.slow}</button><button class="btn soft sm" id="wotdA">${t('addCard')}</button></div>
+    </div>
+  </div></section>
+  <section class="tile light"><div class="wrap">
+    <div class="head"><h2>${t('modsT')}</h2></div>
+    <div class="mods">
+      ${[['lessons', isZh() ? '<span class="han">课</span>' : 'Bài', 'mLessons'], ['sounds', isZh() ? 'ā á ǎ à' : 'à á ả ã', 'mSounds'], ['words', isZh() ? '<span class="han">学</span>' : 'học', 'mWords'], ['practice', '11', 'mPractice'], ['talk', isZh() ? '<span class="han">你好</span>' : 'Chào', 'mTalk'], ['shadow', '0.6×', 'mShadow'], ['sing', '♪', 'mKara']]
+        .map(([k, g, p]) => `<a class="mod" href="#${k}"><span class="glyph">${g}</span><h3>${t(k)}</h3><p>${t(p)}</p><span class="go">${t('open')} ›</span></a>`).join('')}
+    </div>
+  </div></section>
+  <section class="tile dark"><div class="wrap">
+    <div class="head"><div><h2>${t('bridgeT')}</h2><p class="lead" style="margin-top:12px">${t('bridgeP')}</p></div></div>
+    <div class="bridge">${hvPairs.map(x => `<div><span class="han">${esc(x.zh)}</span><span class="hv">${esc(x.hv)}</span><span class="m">${esc(x.py)} · ${esc(S.ui === 'en' ? x.en : x.vi)}</span></div>`).join('')}</div>
+    <h3 style="margin:48px 0 16px">${t('ffT')}</h3>
+    <div class="bridge">${FALSE_FRIENDS.slice(0, 4).map(f => `<div><span class="han">${esc(f.zh)}</span><span class="m">${esc(f.py)} · ${t('hv')}: ${esc(f.hv)}</span><span class="m">${t('ffLooks')}: ${esc(f.trap)}</span><span style="color:#fff">${t('ffReal')}: ${esc(f.real)}</span></div>`).join('')}</div>
+  </div></section>
+  <section class="tile parch"><div class="wrap">
+    <div class="head"><h2>${t('hot')}</h2></div>
+    <div class="words">${SLANG.map(s => `<button class="word" data-say="${esc(s[0])}" data-lang="zh-CN"><span class="w han">${esc(s[0])}</span><span class="r">${esc(s[1])}</span><span class="m">${esc(S.ui === 'en' ? s[3] : s[2])}</span></button>`).join('')}</div>
+  </div></section>`;
+  const play = r => { speak(wText(w), { rate: r }); mouthless(); };
+  const mouthless = () => {};
+  $('#wotdP').onclick = () => play(S.rate); $('#wotdSl').onclick = () => play(.6); $('#wotdA').onclick = () => addCard(w);
+  $$('[data-say]', main).forEach(b => b.onclick = () => speak(b.dataset.say, { lang: b.dataset.lang }));
+  $('[data-flash]', main).onclick = () => { pendingEx = 'flash'; };
+  if (isZh()) {
+    const host = $('#wotdS'); const chars = [...w.zh]; let i = 0, alive = true; cleanup.push(() => alive = false);
+    const size = host.clientWidth || 280;
+    const loop = () => { if (!alive) return; host.innerHTML = ''; const wr = HW(host, chars[i % chars.length], writerOpts({ width: size, height: size })); wr.animateCharacter({ onComplete: () => setTimeout(() => { i++; loop(); }, 1400) }); };
+    loop();
+  }
+}
+
+function soundCard(label, sub, attrs) { return `<button class="snd" ${attrs}><b>${label}</b><small>${esc(sub)}</small></button>`; }
+const ZH_CHAR = { b: '波', p: '坡', m: '摸', f: '佛', d: '得', t: '特', n: '呢', l: '了', g: '哥', k: '科', h: '喝', j: '鸡', q: '七', x: '西', zh: '知', ch: '吃', sh: '师', r: '日', z: '资', c: '词', s: '思',
+  a: '啊', o: '喔', e: '鹅', i: '衣', u: '乌', 'ü': '鱼', ai: '爱', ei: '黑', ao: '奥', ou: '欧', an: '安', en: '恩', ang: '昂', eng: '灯', ong: '东', ia: '鸭', ie: '耶', iao: '腰', iu: '优', ian: '烟', in: '因', iang: '羊', ing: '英', iong: '用', ua: '蛙', uo: '我', uai: '外', ui: '为', uan: '弯', un: '温', uang: '王', 'üe': '月', 'üan': '元', 'ün': '云', er: '儿' };
+
+function vSounds(main) {
+  const zh = isZh();
+  const tabs = zh ? ['initials', 'finals', 'tones', 'tips'] : ['alphabet', 'clusters', 'tones', 'tips'];
+  let tab = S.seen.soundTab && tabs.includes(S.seen.soundTab) ? S.seen.soundTab : tabs[0];
+  main.innerHTML = `<div class="page wrap">
+    <div class="page-head"><h1>${t('sounds')}</h1><p>${t(zh ? 'soundsZhP' : 'soundsViP')}</p></div>
+    <div class="tabs" id="stabs">${tabs.map(k => `<button data-t="${k}" aria-pressed="${k === tab}">${t(k)}</button>`).join('')}</div>
+    <div class="split"><div id="sbody"></div>
+      <aside class="sticky"><div class="card viewer">
+        <div class="now"><div><b id="nowL">${zh ? 'b' : 'A'}</b><span id="nowS"></span></div><div class="ctrl"><button class="icon-btn play" id="vPlay" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="vSlow" aria-label="${t('slow')}">${ICON.slow}</button></div></div>
+        <div class="mouths" id="mouths"></div>
+        <figure class="real" id="real" hidden><video id="realV" playsinline preload="metadata"></video><figcaption>${t('real')}</figcaption></figure>
+        <p class="hint" id="vHint"></p>
+        <label class="chk"><input type="checkbox" id="lblT"> ${t('showLabels')}</label>
+      </div></aside>
+    </div></div>`;
+  const m = mouth($('#mouths'), { labels: S.seen.labels }); let cur = null;
+  $('#lblT').checked = !!S.seen.labels; $('#lblT').onchange = e => { S.seen.labels = e.target.checked; save(); m.labels(e.target.checked); };
+  const select = (label, sub, text, seq, hint, lang) => {
+    cur = { text, seq, lang, key: (lang.startsWith('zh') ? 'zh-' : 'vi-') + label.toLowerCase() };
+    if (seq.some(x => ['m', 'n', 'ng'].includes(x))) hint += ' ' + t('nasalHint');
+    m.set(seq[0]); $('#nowL').textContent = label; $('#nowS').textContent = sub; $('#vHint').textContent = hint;
+    play(S.rate);
+  };
+  const play = async r => {
+    if (!cur) return;
+    const v = $('#realV'); const src = await realVideo(cur.key);
+    if (src) { $('#real').hidden = false; if (v.getAttribute('src') !== src) v.src = src; v.playbackRate = r; v.currentTime = 0; v.play().catch(() => {}); m.say(cur.seq, 300 / r); return; }
+    $('#real').hidden = true; speak(cur.text, { rate: r, lang: cur.lang, mouth: m, seq: cur.seq, syl: [cur.seq] });
+  };
+  $('#vPlay').onclick = () => play(S.rate); $('#vSlow').onclick = () => play(.6);
+  const body = $('#sbody');
+  const paint = () => {
+    S.seen.soundTab = tab; save();
+    $$('#stabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tab));
+    if (tab === 'initials') body.innerHTML = INITIALS.map(g => `<p class="group-t">${esc(S.ui === 'vi' ? g.g : g.ge)} · ${tt('shapeHint', g.shape === 'lips' ? 'lips' : g.shape)}</p><div class="sounds">${g.items.map(([l, ex, d]) => soundCard(l, `${ex} · ${S.ui === 'vi' ? d : ''}`.replace(/ · $/, ''), `data-k="${l}" data-ex="${ex}" data-sh="${l === 'f' ? 'f' : g.shape}"`)).join('')}</div>`).join('');
+    if (tab === 'finals') body.innerHTML = `<div class="sounds">${FINALS.map(([l, ex, sh]) => soundCard(l, ex, `data-k="${l}" data-ex="${ex}" data-sh="${sh}"`)).join('')}</div>`;
+    if (tab === 'alphabet') body.innerHTML = `<div class="sounds">${VI_ALPHA.map(([l, name, ex, zhm, sh]) => soundCard(l, `${name} · ${ex}`, `data-k="${l}" data-name="${name}" data-ex="${ex}" data-zh="${zhm}" data-sh="${sh}"`)).join('')}</div>`;
+    if (tab === 'clusters') body.innerHTML = `<div class="sounds">${VI_CLUSTERS.map(([l, ex, zhm]) => soundCard(l, `${ex} · ${zhm}`, `data-k="${l}" data-ex="${ex}" data-zh="${zhm}" data-sh="${(VI_INIT.find(([p]) => p === l) || [, 'mid'])[1]}"`)).join('')}</div>`;
+    if (tab === 'tones') paintTones();
+    if (tab === 'tips') body.innerHTML = `<div class="tips">${(zh ? TIPS_ZH : TIPS_VI).map(([h, a, b]) => `<div><b>${esc(h)}</b><p>${esc(zh ? (S.ui === 'en' && b ? b : a) : (S.ui === 'en' ? b : a))}</p></div>`).join('')}</div>`;
+    $$('.snd', body).forEach(b => b.onclick = () => {
+      $$('.snd', body).forEach(x => x.setAttribute('aria-pressed', x === b));
+      const k = b.dataset.k, sh = b.dataset.sh;
+      if (zh) {
+        const ch = ZH_CHAR[k] || b.dataset.ex; const seq = tab === 'initials' ? [sh, ...zhShapes(b.dataset.ex).slice(1)] : zhShapes(b.dataset.ex);
+        select(k, `${b.dataset.ex} · ${ch}`, ch, seq, tt('shapeHint', sh), 'zh-CN');
+      } else {
+        const txt = (b.dataset.name ? b.dataset.name + '. ' : '') + b.dataset.ex;
+        select(k, `${b.dataset.ex} · ${b.dataset.zh}`, txt, [sh, ...viShapes(b.dataset.ex)], tt('shapeHint', sh), 'vi-VN');
+      }
+    });
+    const firstSnd = $('.snd', body); if (firstSnd && !cur) { firstSnd.setAttribute('aria-pressed', true); const k = firstSnd.dataset.k; $('#nowL').textContent = k; $('#vHint').textContent = tt('shapeHint', firstSnd.dataset.sh); cur = zh ? { text: ZH_CHAR[k] || firstSnd.dataset.ex, seq: [firstSnd.dataset.sh, ...zhShapes(firstSnd.dataset.ex).slice(1)], lang: 'zh-CN' } : { text: firstSnd.dataset.name + '. ' + firstSnd.dataset.ex, seq: [firstSnd.dataset.sh, ...viShapes(firstSnd.dataset.ex)], lang: 'vi-VN' }; m.set(firstSnd.dataset.sh); }
+  };
+  function paintTones() {
+    const set = zh ? TONES_ZH : TONES_VI;
+    body.innerHTML = `<div class="tones">${set.map(o => `<button class="tone" data-n="${o.n}"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="${o.pts.map((p, i) => (i ? 'L' : 'M') + (8 + p[0] * 84) + ' ' + (54 - p[1] * 48)).join(' ')}" fill="none" class="c${zh ? o.n : [0, 0, 4, 1, 3, 2, 6][o.n]}" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><b class="${zh ? '' : 'c' + [0, 0, 4, 1, 3, 2, 6][o.n]}">${zh ? `<span class="han c${o.n}">${o.ex[0]}</span>` : esc(o.ex[0])}</b><span>${esc(o.ex[1])} · ${esc(S.ui === 'vi' || zh ? o.ex[2] : o.ex[2])}</span><small>${esc(o.name)}</small></button>`).join('')}</div>
+      <div class="card" style="margin-top:20px"><h3>${t('recTone')}</h3><p class="muted" style="font-size:15px;margin:6px 0 14px">${t('recHint')}</p>
+      <canvas class="pitch" id="pitch"></canvas><div class="ctrl" style="margin-top:12px"><button class="btn" id="recBtn">${ICON.mic} ${t('record')}</button><span class="muted" id="recInfo"></span></div></div>`;
+    let target = set[0];
+    const cv = $('#pitch'); const drawP = (vals = []) => {
+      const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext('2d'); c.scale(dpr, dpr);
+      c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = 'rgba(134,134,139,.5)'; c.beginPath();
+      target.pts.forEach((p, i) => { const x = 20 + p[0] * (W - 40), y = H - 18 - p[1] * (H - 36); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+      const v = vals.filter(Boolean); if (v.length > 3) { const lo = Math.min(...v), hi = Math.max(...v), span = Math.max(hi - lo, 40); c.strokeStyle = getComputedStyle(document.body).getPropertyValue('--blue') || '#0066cc'; c.lineWidth = 4; c.beginPath(); let started = false; vals.forEach((f, i) => { if (!f) { started = false; return; } const x = 20 + i / (vals.length - 1) * (W - 40), y = H - 18 - (f - lo) / span * (H - 36); started ? c.lineTo(x, y) : c.moveTo(x, y); started = true; }); c.stroke(); }
+    };
+    const ro = new ResizeObserver(() => drawP()); ro.observe(cv); cleanup.push(() => ro.disconnect());
+    $$('.tone', body).forEach(b => b.onclick = () => { target = set.find(o => o.n == b.dataset.n); drawP(); const txt = zh ? target.ex[0] : target.ex[0]; speak(txt, { lang: zh ? 'zh-CN' : 'vi-VN', mouth: m, seq: zh ? zhShapes(target.ex[1]) : viShapes(target.ex[0]) }); $('#nowL').textContent = target.ex[1]; $('#nowS').textContent = target.name; $('#vHint').textContent = target.name; cur = { text: txt, seq: zh ? zhShapes(target.ex[1]) : viShapes(target.ex[0]), lang: zh ? 'zh-CN' : 'vi-VN' }; });
+    $('#recBtn').onclick = async () => {
+      const info = $('#recInfo');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ac = new AudioContext(); const src = ac.createMediaStreamSource(stream); const an = ac.createAnalyser(); an.fftSize = 2048; src.connect(an);
+        const buf = new Float32Array(an.fftSize); const vals = []; const t0 = performance.now(); info.textContent = t('listening');
+        const tick = () => {
+          an.getFloatTimeDomainData(buf); vals.push(pitchOf(buf, ac.sampleRate)); drawP(vals);
+          if (performance.now() - t0 < 2000) requestAnimationFrame(tick); else { stream.getTracks().forEach(x => x.stop()); ac.close(); info.textContent = ''; while (vals.length && !vals[0]) vals.shift(); while (vals.length && !vals[vals.length - 1]) vals.pop(); drawP(vals); addXP(5); }
+        }; tick();
+      } catch { toast(t('noMic')); }
+    };
+  }
+  $('#stabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; cur = null; paint(); };
+  paint();
+}
+function pitchOf(buf, sr) {
+  let rms = 0; for (const v of buf) rms += v * v; rms = Math.sqrt(rms / buf.length); if (rms < .015) return 0;
+  const n = buf.length; let best = 0, bestC = 0; const minL = Math.floor(sr / 450), maxL = Math.floor(sr / 70);
+  for (let lag = minL; lag <= maxL; lag++) { let c = 0; for (let i = 0; i < n - lag; i++) c += buf[i] * buf[i + lag]; if (c > bestC) { bestC = c; best = lag; } }
+  return best ? sr / best : 0;
+}
+
+function vWords(main) {
+  let topic = 'all', q = pendingQuery; pendingQuery = '';
+  const topics = [...new Set(V.map(w => w.topic))];
+  main.innerHTML = `<div class="page wrap">
+    <div class="page-head"><h1>${t('words')}</h1></div>
+    <div class="filters"><input class="search" type="search" id="wq" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(q)}">
+      <div class="chips" id="lvChips">${['all', '1', '2', '3'].map(l => `<button data-l="${l}" aria-pressed="${S.lv == l}">${l === 'all' ? t('all') : t('level') + ' ' + l}</button>`).join('')}</div></div>
+    <div class="chips" id="tpChips" style="margin-bottom:24px"><button data-t="all" aria-pressed="true">${t('all')}</button>${topics.map(k => `<button data-t="${k}" aria-pressed="false">${tt('topic', k)}</button>`).join('')}</div>
+    <div class="words" id="wgrid"></div></div>`;
+  const grid = $('#wgrid');
+  const paint = () => {
+    const rq = q.match(/^(bộ|部|rad):\s*(.+)$/i)?.[2]?.trim();
+    const qq = rq ? '' : strip(q.toLowerCase());
+    const list = (rq ? V : levelPool()).filter(w => (topic === 'all' || w.topic === topic) && (!rq || [...w.zh].some(c => window.CHAR_INFO?.[c]?.[0] === rq)) && (!qq || [w.zh, strip(w.py.toLowerCase()), strip(w.vi.toLowerCase()), w.en.toLowerCase(), strip((w.hv || '').toLowerCase())].some(s => s.includes(qq))));
+    grid.innerHTML = list.length ? list.map(w => `<button class="word" data-id="${esc(w.id)}"><span class="w ${isZh() ? '' : 'vi'}">${big(w)}</span><span class="r">${reading(w)}</span><span class="m">${esc(gloss(w))}</span>${showEn() ? `<span class="en">${esc(w.en)}</span>` : ''}${w.hv && (isZh() || strip(w.hv.toLowerCase()) === strip(w.vi.split(',')[0].toLowerCase())) ? `<span class="hv">${t('hv')}${isZh() ? ' · ' + esc(w.hv) : ''}</span>` : ''}${(S.srs[w.id]?.b || 0) >= 2 ? '<span class="known" aria-label="learned"></span>' : ''}</button>`).join('') : `<div class="empty">${t('noWords')}</div>`;
+  };
+  $('#wq').oninput = e => { q = e.target.value; paint(); };
+  $('#lvChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.lv = b.dataset.l; save(); $$('#lvChips button').forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); };
+  $('#tpChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; $$('#tpChips button').forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); };
+  grid.onclick = e => { const b = e.target.closest('.word'); if (b) openWord(V.find(w => w.id === b.dataset.id)); };
+  paint();
+}
+
+function sheet(html, onClose) {
+  const bg = document.createElement('div'); bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><button class="icon-btn x" aria-label="Close">${ICON.x}</button>${html}</div>`;
+  document.body.append(bg); requestAnimationFrame(() => bg.classList.add('on'));
+  const prev = document.activeElement;
+  const close = () => { bg.classList.remove('on'); stopSpeak(); onClose?.(); setTimeout(() => bg.remove(), 220); removeEventListener('keydown', key); prev?.focus?.(); };
+  const key = e => { if (e.key === 'Escape') close(); };
+  addEventListener('keydown', key);
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.x')) close(); });
+  setTimeout(() => $('.x', bg).focus(), 30);
+  cleanup.push(close);
+  bg.close = close;
+  return bg;
+}
+const IDC = { '⿰': ['trái + phải', '左右', 'left + right'], '⿱': ['trên + dưới', '上下', 'top + bottom'], '⿲': ['trái + giữa + phải', '左中右', 'left + middle + right'], '⿳': ['trên + giữa + dưới', '上中下', 'top + middle + bottom'], '⿴': ['bao quanh', '全包围', 'surround'], '⿵': ['bao từ trên', '上三包', 'surround from above'], '⿶': ['bao từ dưới', '下三包', 'surround from below'], '⿷': ['bao từ trái', '左三包', 'surround from left'], '⿸': ['bao trên-trái', '左上包', 'top-left'], '⿹': ['bao trên-phải', '右上包', 'top-right'], '⿺': ['bao dưới-trái', '左下包', 'bottom-left'], '⿻': ['chồng lên nhau', '镶嵌', 'overlaid'] };
+function structText(dec) {
+  if (!dec || dec === '？') return '—';
+  const top = IDC[dec[0]]; const parts = [...dec].filter(c => !IDC[c] && c !== '？');
+  return (top ? esc(top[UI()]) + ': ' : '') + `<span class="han">${parts.map(esc).join(' + ') || '—'}</span>`;
+}
+function radHTML(zh) {
+  const cs = [...new Set([...zh].filter(c => window.CHAR_INFO?.[c]))];
+  if (!cs.length) return '';
+  return `<div class="rads"><b class="rads-t">${t('radicals')}</b>${cs.map(c => { const [r, dec, ety] = CHAR_INFO[c]; const n = RADICAL_NAMES[r] || {}; return `<div class="rad"><span class="han rc">${esc(c)}</span><div><button class="rbtn" data-rad="${esc(r)}"><span class="han">${esc(r)}</span> ${t('radical')} ${esc(S.ui === 'zh' ? (n.zh || r + '部') : n.hv || r)}${S.ui === 'zh' ? '' : ` · ${esc(n.m || '')}`}</button><div class="muted rd2">${t('structure')}: ${structText(dec)}${ety && S.ui === 'en' ? ' · ' + esc(ety) : ''}</div></div></div>`; }).join('')}</div>`;
+}
+let pendingQuery = '';
+function openWord(w) {
+  const ex = SENTENCES.find(s => s[0].includes(w.zh) && (isZh() || s[2].toLowerCase().includes(w.vi.split(',')[0].toLowerCase()))) || SENTENCES.find(s => s[0].includes(w.zh));
+  const bg = sheet(`<div class="detail">
+    <div><div class="stroke" id="dS"></div><div class="chars">${[...w.zh].map((c, i) => `<button class="btn soft sm han" data-c="${i}">${esc(c)}</button>`).join('')}</div>
+      <div class="ctrl" style="margin-top:10px"><button class="btn soft sm" id="dAnim">${t('strokes')}</button><button class="btn soft sm" id="dQuiz">${ICON.pen.replace('<svg', '<svg width="16" height="16"')} ${t('writeIt')}</button></div></div>
+    <div>
+      <h2 class="${isZh() ? 'han' : ''}">${isZh() ? ruby(w.zh) : colorVi(w.vi)}</h2>
+      <dl>
+        <dt>${t('reading')}</dt><dd>${isZh() ? colorPy(w.zh) : `<span class="han">${esc(w.zh)}</span> · ${esc(w.py)}`}</dd>
+        <dt>${t('meaning')}</dt><dd>${esc(isZh() ? (S.ui === 'en' ? w.en : w.vi) : (S.ui === 'en' ? w.en : w.zh + ' · ' + w.vi))}</dd>
+        ${showEn() ? `<dt>English</dt><dd>${esc(w.en)}</dd>` : ''}
+        ${w.hv ? `<dt>${t('hv')}</dt><dd>${esc(w.hv)}</dd>` : ''}
+        ${ex ? `<dt>${t('example')}</dt><dd><button class="btn soft sm" id="dEx" style="text-align:left;height:auto;padding:8px 14px;white-space:normal">${isZh() ? `<span class="han">${esc(ex[0])}</span>` : esc(ex[2])}</button><div class="muted" style="font-size:14px;margin-top:6px">${esc(isZh() ? ex[1] + ' · ' + (S.ui === 'en' ? ex[3] : ex[2]) : ex[0] + ' · ' + ex[1])}</div></dd>` : ''}
+      </dl>
+      ${radHTML(w.zh)}
+      <div class="mouths" id="dM"></div>
+      <div class="ctrl" style="margin-top:14px"><button class="icon-btn play" id="dP" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="dSl" aria-label="${t('slow')}">${ICON.slow}</button><button class="btn" id="dAdd">${t('addCard')}</button></div>
+    </div></div>`);
+  const m = mouth($('#dM', bg)); const host = $('#dS', bg); let ci = 0, wr;
+  const mk = () => { host.innerHTML = ''; const s = host.clientWidth || 240; wr = HW(host, [...w.zh][ci], writerOpts({ width: s, height: s })); };
+  requestAnimationFrame(() => { mk(); wr.animateCharacter(); });
+  $$('[data-c]', bg).forEach(b => b.onclick = () => { ci = +b.dataset.c; mk(); wr.animateCharacter(); });
+  $('#dAnim', bg).onclick = () => { mk(); wr.animateCharacter(); };
+  $('#dQuiz', bg).onclick = () => { mk(); wr.hideCharacter(); wr.quiz({ onComplete: () => { addXP(5); toast(t('right')); } }); };
+  const say = r => speakMouth(wText(w), m, { rate: r, py: isZh() ? w.py.replace(/'/g, ' ') : undefined });
+  $('#dP', bg).onclick = () => say(S.rate); $('#dSl', bg).onclick = () => say(.6);
+  $('#dAdd', bg).onclick = () => addCard(w);
+  $$('[data-rad]', bg).forEach(b => b.onclick = () => { pendingQuery = 'bộ:' + b.dataset.rad; bg.close(); if (route() === 'words') render(); else location.hash = 'words'; });
+  $('#dEx', bg)?.addEventListener('click', () => speak(isZh() ? ex[0] : ex[2]));
+  setTimeout(() => say(S.rate), 250);
+}
+
+/* ---------- practice ---------- */
+let pendingEx = null;
+const EXS = () => [
+  ['flash', 'exFlash', 'exFlashP'], ['match', 'exMatch', 'exMatchP'], ['listen', 'exListen', 'exListenP'],
+  ['tone', isZh() ? 'exTone' : 'exToneV', isZh() ? 'exToneP' : 'exToneVP'], ['pic', 'exPic', 'exPicP'], ['cloze', 'exCloze', 'exClozeP'],
+  ['order', 'exOrder', 'exOrderP'], ['error', 'exError', 'exErrorP'], ['write', isZh() ? 'exWrite' : 'exType', isZh() ? 'exWriteP' : 'exTypeP'],
+  ['speed', 'exSpeed', 'exSpeedP'], ['speak', 'exSpeak', 'exSpeakP'],
+];
+function vPractice(main) {
+  main.innerHTML = `<div class="page wrap" id="pr"></div>`;
+  const root = $('#pr');
+  const menu = () => {
+    root.innerHTML = `<div class="page-head"><h1>${t('practice')}</h1><p>${t('practiceP')}</p></div>
+      <div class="chips" id="plv" style="margin-bottom:24px">${['all', '1', '2', '3'].map(l => `<button data-l="${l}" aria-pressed="${S.lv == l}">${l === 'all' ? t('all') : t('level') + ' ' + l}</button>`).join('')}</div>
+      <div class="ex-grid">${EXS().map(([id, n, p], i) => `<button class="ex" data-ex="${id}"><span class="n">${String(i + 1).padStart(2, '0')}${id === 'flash' ? ` · ${dueWords(levelPool()).length} ${t('fDue')}` : ''}</span><h3>${t(n)}</h3><p>${t(p)}</p></button>`).join('')}</div>`;
+    $('#plv').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.lv = b.dataset.l; save(); menu(); };
+    $$('.ex', root).forEach(b => b.onclick = () => run(b.dataset.ex));
+  };
+  const run = id => {
+    const [, n] = EXS().find(x => x[0] === id);
+    root.innerHTML = `<div class="runner"><div class="ctrl" style="justify-content:space-between"><button class="btn soft sm" id="rb">‹ ${t('back')}</button><b>${t(n)}</b><span class="muted" id="rc"></span></div><div class="bar"><i id="rbar" style="transform:scaleX(0)"></i></div><div id="rq"></div></div>`;
+    $('#rb').onclick = () => { stopAll(); LP = LPH = null; menu(); };
+    const ctx = { el: $('#rq'), count: $('#rc'), bar: $('#rbar'), menu, again: () => run(id) };
+    (RUN[id] || RUN.listen)(ctx);
+  };
+  if (pendingEx) { const p = pendingEx; pendingEx = null; run(p); } else { LP = LPH = null; menu(); }
+}
+function finish(ctx, ok, total) {
+  const xp = ok * 10; if (xp) addXP(xp);
+  ctx.bar.style.transform = 'scaleX(1)';
+  ctx.el.innerHTML = `<div class="q done"><div class="score">${ok}/${total}</div><p class="muted">${t('earned')} ${xp} XP</p><div class="ctrl"><button class="btn" id="dA">${t('again')}</button><button class="btn ghost" id="dB">${t('finish')}</button></div></div>`;
+  $('#dA').onclick = ctx.again; $('#dB').onclick = ctx.menu;
+}
+/* generic multi-question runner */
+function series(ctx, qs, total = qs.length) {
+  let i = 0, ok = 0;
+  const step = () => {
+    if (i >= qs.length) return finish(ctx, ok, total);
+    ctx.count.textContent = `${t('q')} ${i + 1}/${qs.length}`; ctx.bar.style.transform = `scaleX(${i / qs.length})`;
+    qs[i](ctx.el, good => { if (good) ok++; i++; step(); });
+  };
+  step();
+}
+const optsHTML = (items, cls = '') => `<div class="opts">${items.map((o, i) => `<button class="opt ${cls}" data-i="${i}">${o}</button>`).join('')}</div>`;
+function choiceQ(el, head, items, correct, done, after) {
+  el.innerHTML = `<div class="q">${head}${optsHTML(items.map(x => x.html))}<div class="feedback" aria-live="polite"></div></div>`;
+  let locked = false;
+  $$('.opt', el).forEach(b => b.onclick = () => {
+    if (locked) return; locked = true; const i = +b.dataset.i, good = i === correct;
+    b.classList.add(good ? 'ok' : 'no'); $$('.opt', el)[correct].classList.add('ok');
+    const fb = $('.feedback', el); fb.className = 'feedback ' + (good ? 'ok' : 'no'); fb.textContent = good ? t('right') : t('wrong') + ' ' + items[correct].plain;
+    after?.(good);
+    setTimeout(() => done(good), good ? 750 : 1700);
+  });
+  $('.opt', el)?.focus?.({ preventScroll: true });
+}
+const pool = (n = 8, f = () => true) => pick(levelPool().filter(f), n);
+const distract = (w, k = 3, f = x => true) => pick(levelPool().filter(x => x.id !== w.id && wText(x) !== wText(w) && f(x)), k);
+const wordOpt = w => ({ html: isZh() ? `<span class="han">${esc(w.zh)}</span><small>${esc(w.py)}</small>` : esc(w.vi), plain: wText(w) });
+const glossOpt = w => ({ html: esc(gloss(w)), plain: gloss(w) });
+const playBtn = id => `<div class="ctrl" style="justify-content:center"><button class="icon-btn play" id="${id}" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="${id}s" aria-label="${t('slow')}">${ICON.slow}</button></div>`;
+
+const RUN = {
+  flash(ctx) {
+    let due = dueWords(levelPool());
+    if (due.length < 10) due = due.concat(pick(levelPool().filter(w => !S.srs[w.id]), 10 - due.length));
+    due = shuffle(due).slice(0, 15);
+    if (!due.length) { ctx.el.innerHTML = `<div class="q"><p>${t('noDue')}</p></div>`; return; }
+    let i = 0, ok = 0;
+    const step = () => {
+      if (i >= due.length) return finish(ctx, ok, due.length);
+      const w = due[i]; ctx.count.textContent = `${i + 1}/${due.length}`; ctx.bar.style.transform = `scaleX(${i / due.length})`;
+      ctx.el.innerHTML = `<div class="flash" id="fc" role="button" tabindex="0" aria-label="${t('tapFlip')}"><div class="in">
+        <div class="face"><div class="q big ${isZh() ? 'han' : ''}" style="background:none;padding:0">${isZh() ? colorHan(w.zh) : colorVi(w.vi)}</div><span class="muted">${t('tapFlip')}</span></div>
+        <div class="face back"><div style="font-size:30px;font-weight:600" class="${isZh() ? '' : 'han'}">${esc(gloss(w))}</div><div>${reading(w)}</div>${showEn() ? `<div class="muted">${esc(w.en)}</div>` : ''}${w.hv ? `<div class="muted">${t('hv')}: ${esc(w.hv)}</div>` : ''}</div>
+      </div></div>
+      <div class="srs"><button class="btn soft" data-g="0">${t('forgot')}</button><button class="btn" data-g="1">${t('good')}</button><button class="btn ghost" data-g="2">${t('easy')}</button></div>`;
+      const fc = $('#fc'); const flip = () => { fc.classList.toggle('flip'); if (fc.classList.contains('flip')) speak(wText(w)); };
+      fc.onclick = flip; fc.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
+      $$('[data-g]', ctx.el).forEach(b => b.onclick = () => { const g = +b.dataset.g; grade(w, g); if (g) ok++; i++; step(); });
+      speak(wText(w));
+    };
+    step();
+  },
+  match(ctx) {
+    const rounds = 2; let r = 0, ok = 0, total = 0;
+    const round = () => {
+      if (r >= rounds) return finish(ctx, ok, total);
+      const ws = pool(5); total += ws.length; ctx.count.textContent = `${r + 1}/${rounds}`; ctx.bar.style.transform = `scaleX(${r / rounds})`;
+      const L1 = shuffle(ws), R1 = shuffle(ws);
+      ctx.el.innerHTML = `<div class="q"><p class="prompt">${t('chooseMeaning')}</p><div class="match"><div class="col">${L1.map(w => `<button class="opt" data-id="${esc(w.id)}" data-s="l">${wordOpt(w).html}</button>`).join('')}</div><div class="col">${R1.map(w => `<button class="opt" data-id="${esc(w.id)}" data-s="r">${esc(gloss(w))}</button>`).join('')}</div></div><div class="feedback"></div></div>`;
+      let sel = null, left = ws.length, miss = new Set();
+      $$('.opt', ctx.el).forEach(b => b.onclick = () => {
+        if (b.dataset.s === 'l') { speak(V.find(w => w.id === b.dataset.id) ? wText(V.find(w => w.id === b.dataset.id)) : ''); }
+        if (!sel || sel.dataset.s === b.dataset.s) { sel?.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
+        if (sel.dataset.id === b.dataset.id) { [sel, b].forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); setTimeout(() => x.classList.add('gone'), 250); }); if (!miss.has(b.dataset.id)) ok++; left--; sel = null; if (!left) { r++; setTimeout(round, 600); } }
+        else { const a = sel; miss.add(a.dataset.id); miss.add(b.dataset.id); [a, b].forEach(x => x.classList.add('no')); setTimeout(() => [a, b].forEach(x => x.classList.remove('no', 'sel')), 500); sel = null; }
+      });
+    };
+    round();
+  },
+  listen(ctx) {
+    series(ctx, pool(8).map(w => (el, done) => {
+      const ops = shuffle([w, ...distract(w)]);
+      choiceQ(el, `<p class="prompt">${t('chooseWord')}</p>${playBtn('lp')}`, ops.map(wordOpt), ops.indexOf(w), done);
+      const p = r => speak(wText(w), { rate: r }); $('#lp').onclick = () => p(S.rate); $('#lps').onclick = () => p(.6); setTimeout(() => p(S.rate), 200);
+    }));
+  },
+  tone(ctx) {
+    if (isZh()) {
+      const chars = shuffle(levelPool().flatMap(w => pyAll(w.zh).filter(o => o.isZh && o.num >= 1 && o.num <= 4).map(o => ({ c: o.origin, p: o.pinyin, n: o.num })))).filter((x, i, a) => a.findIndex(y => y.c === x.c) === i).slice(0, 8);
+      series(ctx, chars.map(x => (el, done) => {
+        const items = TONES_ZH.slice(0, 4).map(o => ({ html: `<svg viewBox="0 0 100 60" width="64" height="32"><path d="${o.pts.map((p, i) => (i ? 'L' : 'M') + (8 + p[0] * 84) + ' ' + (54 - p[1] * 48)).join(' ')}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" class="c${o.n}"/></svg><small>${esc(o.name.split('–')[0])}</small>`, plain: x.p }));
+        choiceQ(el, `<p class="prompt">${t('whichTone')}</p><div class="big han">${esc(x.c)}</div>${playBtn('tp')}`, items, x.n - 1, done, () => { $('.big', el).innerHTML = `<ruby class="c${x.n}">${esc(x.c)}<rt>${esc(x.p)}</rt></ruby>`; });
+        const p = r => speak(x.c, { rate: r }); $('#tp').onclick = () => p(S.rate); $('#tps').onclick = () => p(.6); setTimeout(() => p(S.rate), 200);
+      }));
+    } else {
+      const marks = ['̀', '́', '̉', '̃', '̣', ''];
+      const variants = word => { const base = word.normalize('NFD').replace(/[̣̀́̃̉]/g, ''); const syl = base.split(' '); const out = new Set([word.normalize('NFC')]); let guard = 0; while (out.size < 4 && guard++ < 40) { out.add(syl.map(s => { const m = s.match(/[aăâeêioôơuưy]/i); const at = m ? s.lastIndexOf(m[0]) : -1; return at < 0 ? s : s.slice(0, at + 1) + marks[Math.random() * 6 | 0] + s.slice(at + 1); }).join(' ').normalize('NFC')); } return [...out]; };
+      const ws = pool(8, w => /[̣̀́̃̉]/.test(w.vi.normalize('NFD')) && !w.vi.includes(','));
+      series(ctx, ws.map(w => (el, done) => {
+        const opts = shuffle(variants(w.vi)); const ci = opts.indexOf(w.vi.normalize('NFC'));
+        choiceQ(el, `<p class="prompt">${t('whichSpell')}</p><div class="big" style="font-size:44px">${esc(strip(w.vi))}</div><p class="han muted">${esc(w.zh)} · ${esc(w.py)}</p>${playBtn('tp')}`, opts.map(o => ({ html: colorVi(o), plain: o })), ci, done);
+        const p = r => speak(w.vi, { rate: r }); $('#tp').onclick = () => p(S.rate); $('#tps').onclick = () => p(.6); setTimeout(() => p(S.rate), 200);
+      }));
+    }
+  },
+  pic(ctx) {
+    series(ctx, pool(8, w => w.pic && !/[0-9]/.test(w.pic) && !/^[🇦-🇿]/u.test(w.pic)).map(w => (el, done) => {
+      const ops = shuffle([w, ...distract(w, 3, x => !!x.pic)]);
+      choiceQ(el, `<p class="prompt">${t('whatIs')}</p><div class="big pic" aria-hidden="true">${w.pic}</div>`, ops.map(wordOpt), ops.indexOf(w), done, () => speak(wText(w)));
+    }));
+  },
+  cloze(ctx) {
+    const items = [];
+    for (const s of shuffle(SENTENCES)) {
+      const txt = isZh() ? s[0] : s[2];
+      const cands = levelPool().filter(w => isZh() ? (w.zh.length > 0 && txt.includes(w.zh)) : new RegExp('(^|\\s)' + w.vi.split(',')[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[\\s,.?!])', 'i').test(txt)).filter(w => !w.vi.includes(','));
+      if (!cands.length) continue; const w = cands.sort((a, b) => wText(b).length - wText(a).length)[0];
+      items.push({ s, w, txt }); if (items.length >= 8) break;
+    }
+    series(ctx, items.map(({ s, w, txt }) => (el, done) => {
+      const ops = shuffle([w, ...distract(w, 3, x => !x.vi.includes(','))]);
+      const blank = txt.replace(isZh() ? w.zh : new RegExp(w.vi.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '＿＿');
+      choiceQ(el, `<p class="prompt">${t('fill')}</p><div class="${isZh() ? 'han' : ''}" style="font-size:30px;line-height:1.5">${esc(blank)}</div><p class="muted">${esc(isZh() ? (S.ui === 'en' ? s[3] : s[2]) : s[0])}</p>`, ops.map(wordOpt), ops.indexOf(w), done, () => speak(txt));
+    }));
+  },
+  order(ctx) {
+    const tok = txt => {
+      if (!isZh()) return txt.replace(/[.,?!]/g, '').split(/\s+/);
+      const s = txt.replace(/[，。？！、]/g, ''); const out = []; let i = 0; const dict = V.map(w => w.zh).sort((a, b) => b.length - a.length);
+      while (i < s.length) { const m = dict.find(d => s.startsWith(d, i)) || s[i]; out.push(m); i += m.length; } return out;
+    };
+    const ss = pick(SENTENCES, 6).filter(s => tok(isZh() ? s[0] : s[2]).length >= 3);
+    series(ctx, ss.map(s => (el, done) => {
+      const txt = isZh() ? s[0] : s[2]; const parts = tok(txt); let mix = shuffle(parts); if (mix.join() === parts.join()) mix = mix.reverse();
+      const built = [];
+      el.innerHTML = `<div class="q"><p class="prompt">${t('build')}</p><p style="font-size:19px">${esc(isZh() ? (S.ui === 'en' ? s[3] : s[2]) : s[0])}</p><div class="tokens answer" id="ans"></div><div class="tokens" id="bank">${mix.map((p, i) => `<button class="tok ${isZh() ? 'han' : ''}" data-i="${i}">${esc(p)}</button>`).join('')}</div><div class="feedback"></div><button class="btn" id="chk" disabled>${t('check')}</button></div>`;
+      const ans = $('#ans', el), bank = $('#bank', el), chk = $('#chk', el);
+      bank.onclick = e => { const b = e.target.closest('.tok'); if (!b) return; ans.append(b); built.push(b); chk.disabled = built.length !== parts.length; };
+      ans.onclick = e => { const b = e.target.closest('.tok'); if (!b) return; bank.append(b); built.splice(built.indexOf(b), 1); chk.disabled = true; };
+      chk.onclick = () => {
+        const good = built.map(b => b.textContent).join(' ') === parts.join(' '); const fb = $('.feedback', el);
+        fb.className = 'feedback ' + (good ? 'ok' : 'no'); fb.textContent = good ? t('right') : t('wrong') + ' ' + txt; chk.disabled = true; speak(txt);
+        setTimeout(() => done(good), good ? 900 : 2200);
+      };
+    }));
+  },
+  error(ctx) {
+    const set = shuffle(ERRORS.filter(e => e.t === S.mode));
+    series(ctx, set.map(x => (el, done) => {
+      el.innerHTML = `<div class="q"><p class="prompt">${t('findErr')}</p><div class="tokens">${x.wrong.map((w, i) => `<button class="tok ${isZh() ? 'han' : ''}" data-i="${i}">${esc(w)}</button>`).join('')}</div><div class="feedback"></div><div id="why" class="muted"></div></div>`;
+      let locked = false;
+      $$('.tok', el).forEach(b => b.onclick = () => {
+        if (locked) return; locked = true; const good = +b.dataset.i === x.bad;
+        b.classList.add(good ? 'ok' : 'no'); $$('.tok', el)[x.bad].classList.add('ok');
+        const fb = $('.feedback', el); fb.className = 'feedback ' + (good ? 'ok' : 'no'); fb.textContent = (good ? t('right') + ' ' : '') + '→ ' + x.fix;
+        $('#why', el).innerHTML = `${esc(S.ui === 'zh' && x.whyZh ? x.whyZh : x.why)}<div style="margin-top:16px"><button class="btn" id="nx">${t('next')}</button></div>`;
+        speak(x.fix); $('#nx', el).onclick = () => done(good); $('#nx', el).focus();
+      });
+    }));
+  },
+  write(ctx) {
+    if (isZh()) {
+      const ws = pool(6, w => w.zh.length <= 2);
+      series(ctx, ws.map(w => (el, done) => {
+        el.innerHTML = `<div class="q"><p class="prompt">${t('writeChar')}</p><p style="font-size:24px;font-weight:600">${esc(gloss(w))}</p><p>${colorPy(w.zh)}</p><div class="chars ctrl" style="justify-content:center" id="wc"></div><div class="writer" id="wr"></div><div class="feedback"></div><div class="ctrl" style="justify-content:center"><button class="btn soft sm" id="hint">${t('strokes')}</button><button class="btn" id="nx" disabled>${t('next')}</button></div></div>`;
+        const chars = [...w.zh]; let ci = 0, miss = 0, wr;
+        const host = $('#wr', el);
+        const start = () => {
+          $('#wc', el).innerHTML = chars.map((c, i) => `<span class="btn soft sm han" style="pointer-events:none;${i < ci ? '' : 'opacity:.35'}">${i < ci ? esc(c) : '?'}</span>`).join('');
+          host.innerHTML = ''; const s = host.clientWidth || 260;
+          wr = HW(host, chars[ci], writerOpts({ width: s, height: s, showCharacter: false, showOutline: false, showHintAfterMisses: 2, highlightOnComplete: true }));
+          wr.quiz({ onMistake: () => miss++, onComplete: () => { ci++; if (ci < chars.length) setTimeout(start, 500); else { const good = miss <= 3; const fb = $('.feedback', el); fb.className = 'feedback ' + (good ? 'ok' : 'no'); fb.textContent = good ? t('right') : '✓ ' + w.zh; speak(w.zh); $('#nx', el).disabled = false; $('#nx', el).onclick = () => done(good); $('#wc', el).innerHTML = `<span class="han" style="font-size:28px">${ruby(w.zh)}</span>`; } } });
+        };
+        requestAnimationFrame(start);
+        $('#hint', el).onclick = () => { miss += 2; wr.animateCharacter({ onComplete: () => { wr.hideCharacter(); } }); };
+      }));
+    } else {
+      const ws = pool(8, w => !w.vi.includes(','));
+      series(ctx, ws.map(w => (el, done) => {
+        el.innerHTML = `<div class="q"><p class="prompt">${t('typeWord')}</p><div class="big han" style="font-size:56px">${esc(w.zh)}</div><p class="muted">${esc(w.py)}${showEn() ? ' · ' + esc(w.en) : ''}</p>${playBtn('tp')}<input class="text-in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t('typeWord')}"><div class="feedback"></div><button class="btn" id="chk">${t('check')}</button></div>`;
+        const p = r => speak(w.vi, { rate: r }); $('#tp', el).onclick = () => p(S.rate); $('#tps', el).onclick = () => p(.6);
+        const inp = $('#ti', el); inp.focus();
+        const check = () => {
+          const a = inp.value.trim().normalize('NFC').toLowerCase(), b = w.vi.normalize('NFC').toLowerCase(); const good = a === b; const near = !good && strip(a) === strip(b);
+          const fb = $('.feedback', el); fb.className = 'feedback ' + (good ? 'ok' : 'no'); fb.innerHTML = good ? t('right') : `${near ? '≈ ' : ''}${t('wrong')} ${colorVi(w.vi)}`;
+          speak(w.vi); $('#chk', el).textContent = t('next'); $('#chk', el).onclick = () => done(good); inp.disabled = true;
+        };
+        $('#chk', el).onclick = check; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#chk', el).click(); } };
+      }));
+    }
+  },
+  speed(ctx) {
+    let left = 60, ok = 0, n = 0, alive = true;
+    const timer = setInterval(() => { left--; ctx.count.textContent = `${left} ${t('timeLeft')}`; ctx.bar.style.transform = `scaleX(${(60 - left) / 60})`; if (left <= 0) { clearInterval(timer); alive = false; finish(ctx, ok, n); } }, 1000);
+    cleanup.push(() => { clearInterval(timer); alive = false; });
+    ctx.count.textContent = `60 ${t('timeLeft')}`;
+    const all = phrasePool(); let order = shuffle(all), k = 0;
+    const q = () => {
+      if (!alive) return; if (k >= order.length) { order = shuffle(all); k = 0; }
+      const p = order[k++]; const ops = shuffle([p, ...pick(all.filter(x => x !== p), 3)]);
+      choiceQ(ctx.el, `<p class="prompt">${t('chooseMeaning')}</p><div class="${isZh() ? 'han' : ''}" style="font-size:clamp(26px,5vw,36px);line-height:1.5">${isZh() ? ruby(p.zh) : colorVi(p.vi)}</div>`, ops.map(x => ({ html: esc(phMeaning(x)), plain: phMeaning(x) })), ops.indexOf(p), good => { n++; if (good) ok++; q(); });
+    };
+    q();
+  },
+  speak(ctx) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    series(ctx, pick(phrasePool(), 6).map(p => (el, done) => {
+      const target = isZh() ? p.zh : p.vi;
+      el.innerHTML = `<div class="q"><p class="prompt">${t('sayWord')}</p><div class="${isZh() ? 'han' : ''}" style="font-size:clamp(28px,5.5vw,40px);line-height:1.6">${isZh() ? ruby(p.zh) : colorVi(p.vi)}</div><p class="muted">${esc(phMeaning(p))}</p>${playBtn('tp')}<div class="ctrl" style="justify-content:center"><button class="btn" id="go">${ICON.mic.replace('<svg', '<svg width="18" height="18"')} ${t('record')}</button><button class="btn ghost" id="skip">${t('next')}</button></div><div class="feedback"></div><div class="heard"></div></div>`;
+      const play = r => speak(target, { rate: r }); $('#tp', el).onclick = () => play(S.rate); $('#tps', el).onclick = () => play(.75); setTimeout(() => play(S.rate), 200);
+      $('#skip', el).onclick = () => done(false);
+      $('#go', el).onclick = () => {
+        if (!SR) return toast(t('noSR'));
+        stopSpeak(); const rec = new SR(); rec.lang = LANG(); rec.maxAlternatives = 5; rec.interimResults = false;
+        const fb = $('.feedback', el); fb.className = 'feedback'; fb.textContent = t('listening');
+        rec.onresult = e => {
+          const alts = [...e.results[0]].map(a => a.transcript); const goal = clean(target);
+          const best = alts.map(a => ({ a, s: sim(clean(a), goal) })).sort((x, y) => y.s - x.s)[0];
+          const good = best.s >= .75; fb.className = 'feedback ' + (good ? 'ok' : 'no');
+          fb.textContent = `${t('heard')}: "${best.a}" · ${Math.round(best.s * 100)}% ${t('match')}`;
+          $('.heard', el).innerHTML = diffHTML(clean(best.a), goal);
+          if (good) setTimeout(() => done(true), 1500);
+        };
+        rec.onerror = ev => { fb.textContent = ev.error === 'not-allowed' ? t('noMic') : ev.error; };
+        try { rec.start(); } catch { toast(t('noMic')); }
+      };
+    }));
+  },
+};
+/* phrases and short sentences for speaking and the 60-second sprint */
+const phrasePool = () => {
+  if (LPH && LPH.length >= 4) return LPH;
+  const lv = S.lv === 'all' ? 9 : +S.lv;
+  const ph = PHRASES.filter(p => p[3] <= lv).map(p => ({ zh: p[0], vi: p[1], en: p[2] }));
+  return ph.concat(SENTENCES.map(s => ({ zh: s[0], vi: s[2], en: s[3] })));
+};
+const phMeaning = p => isZh() ? (S.ui === 'en' ? p.en : p.vi) : (S.ui === 'en' ? p.en : p.zh);
+/* mark which characters of the target the learner said */
+function diffHTML(heard, goal) {
+  const h = [...heard]; return `<div class="diff">${[...goal].map(c => { const i = h.indexOf(c); if (i >= 0) h.splice(i, 1); return `<span class="${i >= 0 ? 'hit' : 'miss'}">${esc(c)}</span>`; }).join('')}</div>`;
+}
+function sim(a, b) { if (!a.length && !b.length) return 1; const m = a.length, n = b.length; const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return 1 - d[m][n] / Math.max(m, n); }
+
+/* ---------- conversation ---------- */
+function vTalk(main) {
+  let cur = DIALOGUES.find(d => d.id === pendingTalk) || DIALOGUES[0], role = null, playing = false; pendingTalk = null;
+  main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('talk')}</h1><p>${t('talkP')}</p></div>
+    <div class="dlist" id="dlist">${DIALOGUES.map(d => `<button class="dl" data-id="${d.id}" aria-pressed="${d === cur}"><b>${esc(S.ui === 'zh' ? d.tz : S.ui === 'en' ? d.te : d.t)}</b><small class="han">${esc(isZh() ? d.tz : d.t)}</small></button>`).join('')}</div>
+    <div class="split"><div><div class="ctrl" style="margin-bottom:16px"><button class="btn" id="pAll">${ICON.play.replace('<svg', '<svg width="16" height="16"')} ${t('playAll')}</button><button class="btn ghost" id="rA">${t('roleA')}</button><button class="btn ghost" id="rB">${t('roleB')}</button><button class="btn soft" id="rS">${t('stopBtn')}</button>
+      <span class="speed" id="tsp">${[.6, .8, 1].map(r => `<button data-r="${r}" aria-pressed="${S.rate == r}">${r}×</button>`).join('')}</span></div>
+      <div class="chat" id="chat"></div><div class="note" id="note"></div></div>
+      <aside class="sticky"><div class="card"><h3 style="margin-bottom:12px">${t('vocabIn')}</h3><div class="chips" id="dv"></div></div></aside></div></div>`;
+  const chat = $('#chat');
+  const lineT = l => isZh() ? l[1] : l[3];
+  const lineS = l => isZh() ? `${l[2]}<br>${esc(S.ui === 'en' ? l[4] : l[3])}${showEn() && S.ui !== 'en' ? '<br><i>' + esc(l[4]) + '</i>' : ''}` : `<span class="han">${esc(l[1])}</span> ${esc(l[2])}${showEn() ? '<br><i>' + esc(l[4]) + '</i>' : ''}`;
+  const paint = () => {
+    $$('#dlist .dl').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === cur.id));
+    chat.innerHTML = cur.lines.map((l, i) => `<button class="bubble ${l[0]} ${role === l[0] ? 'hidden' : ''}" data-i="${i}"><span class="who">${l[0]}</span><span class="t ${isZh() ? 'han' : ''}">${isZh() ? ruby(l[1]) : colorVi(l[3])}</span><span class="s rd">${isZh() ? esc(l[2]) : `<span class="han">${esc(l[1])}</span>`}</span><span class="s">${esc(isZh() ? (S.ui === 'en' ? l[4] : l[3]) : (S.ui === 'en' ? l[4] : l[1] === '' ? '' : ''))}${showEn() && S.ui !== 'en' ? ' · ' + esc(l[4]) : ''}</span></button>`).join('');
+    $('#note').innerHTML = `<b>${t('culture')}</b><span>${esc(S.ui === 'zh' ? cur.nz : cur.note)}</span>`;
+    const txt = cur.lines.map(l => l[1]).join('');
+    const used = V.filter(w => w.zh.length > 1 ? txt.includes(w.zh) : false).slice(0, 14);
+    $('#dv').innerHTML = used.map(w => `<button data-id="${esc(w.id)}">${isZh() ? `<span class="han">${esc(w.zh)}</span> ${esc(w.py)}` : esc(w.vi)}</button>`).join('');
+    $$('#dv button').forEach(b => b.onclick = () => openWord(V.find(w => w.id === b.dataset.id)));
+  };
+  const hi = i => $$('.bubble', chat).forEach((b, j) => b.classList.toggle('on', i === j));
+  const sayLine = (i, cb) => { hi(i); speak(lineT(cur.lines[i]), { onend: cb }); };
+  chat.onclick = e => { const b = e.target.closest('.bubble'); if (!b) return; const i = +b.dataset.i; if (b.classList.contains('hidden')) { b.classList.remove('hidden'); } playing = false; sayLine(i); };
+  const runSeq = r => {
+    role = r; paint(); playing = true; let i = 0;
+    const next = () => {
+      if (!playing || i >= cur.lines.length) { playing = false; hi(-1); if (r && i >= cur.lines.length) addXP(20); return; }
+      const l = cur.lines[i];
+      if (r && l[0] === r) {
+        hi(i); const b = $$('.bubble', chat)[i]; b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        const bar = document.createElement('div'); bar.className = 'ctrl'; bar.style.justifySelf = r === 'B' ? 'end' : 'start';
+        bar.innerHTML = `<span class="muted" style="font-size:14px">${t('yourTurn')}</span><button class="btn sm">${t('reveal')}</button>`;
+        b.after(bar); $('button', bar).focus();
+        $('button', bar).onclick = () => { bar.remove(); b.classList.remove('hidden'); speak(lineT(l), { onend: () => { i++; setTimeout(next, 300); } }); };
+      } else { sayLine(i, () => { i++; setTimeout(next, 450); }); }
+    };
+    next();
+  };
+  $('#pAll').onclick = () => runSeq(null); $('#rA').onclick = () => runSeq('A'); $('#rB').onclick = () => runSeq('B');
+  $('#rS').onclick = () => { playing = false; stopSpeak(); role = null; paint(); };
+  $('#tsp').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.rate = +b.dataset.r; save(); $$('#tsp button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#dlist').onclick = e => { const b = e.target.closest('.dl'); if (!b) return; playing = false; stopSpeak(); cur = DIALOGUES.find(d => d.id === b.dataset.id); role = null; paint(); };
+  cleanup.push(() => playing = false);
+  paint();
+}
+
+/* ---------- shadowing ---------- */
+function vShadow(main) {
+  let mode = S.seen.shMode || 'long';
+  main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('shadow')}</h1><p>${t(mode === 'long' ? 'shadowLongP' : 'shadowP')}</p></div>
+    <div class="tabs" id="shT"><button data-m="long" aria-pressed="${mode === 'long'}">${t('shLong')}</button><button data-m="short" aria-pressed="${mode === 'short'}">${t('shShort')}</button></div><div id="shB"></div></div>`;
+  $('#shT').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.seen.shMode = b.dataset.m; save(); stopAll(); vShadow(main); };
+  (mode === 'long' ? shadowLong : shadowShort)($('#shB'));
+}
+function shadowLong(root) {
+  let P = PASSAGES.find(p => p.id === pendingPassage) || PASSAGES[0], cur = -1, running = false, run = 0, gap = 1.5, reps = 1, showPy = true, showTr = true, blur = false;
+  cleanup.push(() => { running = false; run++; });
+  const kindL = p => S.ui === 'zh' ? p.kz : p.kind;
+  root.innerHTML = `<div class="plist" id="pl">${PASSAGES.map(p => `<button class="pcard" data-id="${p.id}" aria-pressed="${p === P}"><span class="pk">${esc(kindL(p))} · ${t('level')} ${p.lv}</span><b class="${isZh() && S.ui === 'zh' ? 'han' : ''}">${esc(S.ui === 'zh' ? p.tz : p.t)}</b><span class="muted">${p.s.length} ${t('sentences')}</span></button>`).join('')}</div>
+    <div class="pstage">
+      <div class="pbar">
+        <button class="icon-btn play" id="pp" aria-label="${t('listen')}">${ICON.play}</button>
+        <span class="speed" id="prate">${[.6, .75, .9, 1].map(r => `<button data-r="${r}" aria-pressed="${S.rate == r}">${r}×</button>`).join('')}</span>
+        <span class="speed" id="pgap">${[[0, 'gapNone'], [1, 'gap1'], [1.5, 'gap15'], [2, 'gap2']].map(([g, l]) => `<button data-g="${g}" aria-pressed="${gap == g}">${t(l)}</button>`).join('')}</span>
+        <span class="speed" id="preps">${[1, 2, 3].map(r => `<button data-r="${r}" aria-pressed="${reps == r}">${r}×</button>`).join('')}</span>
+        <label class="chk"><input type="checkbox" id="pPy" checked> ${isZh() ? 'Pinyin' : '中文'}</label>
+        <label class="chk"><input type="checkbox" id="pTr" checked> ${t('translation')}</label>
+        <label class="chk"><input type="checkbox" id="pBl"> ${t('hideText')}</label>
+      </div>
+      <p class="muted pstate" id="pst"></p>
+      <div class="ptext" id="ptx"></div>
+    </div>`;
+  pendingPassage = null;
+  const tx = $('#ptx'), st = $('#pst');
+  const T = s => isZh() ? s[0] : s[1];
+  const paint = () => {
+    $$('#pl .pcard').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === P.id));
+    tx.className = 'ptext' + (showPy ? '' : ' no-py') + (showTr ? '' : ' no-tr') + (blur ? ' blur' : '');
+    tx.innerHTML = `<h2 class="${isZh() ? 'han' : ''}">${isZh() ? esc(P.tz) : esc(P.t)}</h2>` + P.s.map((s, i) => `<button class="psent ${i === cur ? 'on' : ''}" data-i="${i}"><span class="t ${isZh() ? 'han' : ''}">${isZh() ? ruby(s[0]) : colorVi(s[1])}</span><span class="s">${esc(isZh() ? (S.ui === 'en' ? s[2] : s[1]) : s[0])}${showEn() && S.ui !== 'en' ? ' · ' + esc(s[2]) : ''}</span></button>`).join('');
+  };
+  const hi = i => { cur = i; $$('.psent', tx).forEach((b, j) => b.classList.toggle('on', j === i)); const b = $$('.psent', tx)[i]; b?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const sayP = text => new Promise(res => { const t0 = performance.now(); speak(text, { onend: () => res(performance.now() - t0) }); });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function play(from = 0) {
+    const id = ++run; running = true; $('#pp').innerHTML = ICON.stop;
+    for (let i = from; i < P.s.length; i++) {
+      for (let r = 0; r < reps; r++) {
+        if (id !== run) return; hi(i); st.textContent = `${i + 1}/${P.s.length}`;
+        const ms = await sayP(T(P.s[i])); if (id !== run) return;
+        if (gap > 0) { st.textContent = `${i + 1}/${P.s.length} · ${t('yourTurnShort')}`; await wait(Math.max(900, ms * gap)); } else await wait(250);
+      }
+    }
+    if (id === run) { running = false; $('#pp').innerHTML = ICON.play; st.textContent = t('passDone'); addXP(15); }
+  }
+  const stop = () => { run++; running = false; stopSpeak(); $('#pp').innerHTML = ICON.play; };
+  $('#pp').onclick = () => running ? stop() : play(Math.max(0, cur));
+  $('#prate').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.rate = +b.dataset.r; save(); $$('#prate button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#pgap').onclick = e => { const b = e.target.closest('button'); if (!b) return; gap = +b.dataset.g; $$('#pgap button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#preps').onclick = e => { const b = e.target.closest('button'); if (!b) return; reps = +b.dataset.r; $$('#preps button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#pPy').onchange = e => { showPy = e.target.checked; paint(); };
+  $('#pTr').onchange = e => { showTr = e.target.checked; paint(); };
+  $('#pBl').onchange = e => { blur = e.target.checked; paint(); };
+  $('#pl').onclick = e => { const b = e.target.closest('.pcard'); if (!b) return; stop(); P = PASSAGES.find(p => p.id === b.dataset.id); cur = -1; st.textContent = ''; paint(); };
+  tx.onclick = e => { const b = e.target.closest('.psent'); if (!b) return; stop(); play(+b.dataset.i); };
+  paint();
+}
+function shadowShort(root) {
+  let idx = 0, reps = 1, hide = false, rec = null, chunks = [], alive = true; cleanup.push(() => { alive = false; try { rec?.stop(); } catch {} });
+  const lines = SENTENCES.concat(DIALOGUES.flatMap(d => d.lines.map(l => [l[1], l[2], l[3], l[4]])));
+  const T = l => isZh() ? l[0] : l[2];
+  root.innerHTML = `<div class="split"><div class="slist" id="sl">${lines.slice(0, 60).map((l, i) => `<button class="sline" data-i="${i}" aria-pressed="${i === 0}"><span class="t ${isZh() ? 'han' : ''}">${isZh() ? esc(l[0]) : esc(l[2])}</span><span class="s">${esc(isZh() ? (S.ui === 'en' ? l[3] : l[2]) : l[0])}</span></button>`).join('')}</div>
+    <aside class="sticky"><div class="stage" id="stg"></div></aside></div>`;
+  const stg = $('#stg');
+  const paint = () => {
+    const l = lines[idx];
+    stg.innerHTML = `<div class="t ${isZh() ? 'han' : ''}" style="${hide ? 'filter:blur(10px)' : ''}">${isZh() ? ruby(l[0]) : colorVi(l[2])}</div>
+      <div class="s" style="${hide ? 'filter:blur(8px)' : ''}">${esc(isZh() ? (S.ui === 'en' ? l[3] : l[2]) : l[0] + ' · ' + l[1])}${showEn() && S.ui !== 'en' ? '<br>' + esc(l[3]) : ''}</div>
+      <div class="ctrl"><button class="icon-btn play" id="sp" aria-label="${t('listen')}">${ICON.play}</button>
+        <span class="speed" id="ssp">${[.5, .75, 1].map(r => `<button data-r="${r}" aria-pressed="${S.rate == r}">${r}×</button>`).join('')}</span></div>
+      <div class="ctrl"><span class="speed" id="srep">${[1, 3, 5].map(r => `<button data-r="${r}" aria-pressed="${reps == r}">${t('repeat')} ${r}</button>`).join('')}</span><button class="btn soft sm" id="sh" style="background:#3a3a3c;color:#f5f5f7">${t('hideText')}</button></div>
+      <div class="rec"><button class="btn sm" id="srec">${ICON.mic.replace('<svg', '<svg width="16" height="16"')} ${t('record')}</button><span id="sinfo"></span></div><div class="rec" id="sout"></div>`;
+    $('#sp').onclick = () => { let k = 0; const go = () => { if (!alive || k++ >= reps) return; speak(T(l), { onend: () => setTimeout(go, 1200 / S.rate + T(l).length * 90) }); }; go(); };
+    $('#ssp').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.rate = +b.dataset.r; save(); paint(); };
+    $('#srep').onclick = e => { const b = e.target.closest('button'); if (!b) return; reps = +b.dataset.r; paint(); };
+    $('#sh').onclick = () => { hide = !hide; paint(); };
+    $('#srec').onclick = async () => {
+      if (rec && rec.state === 'recording') { rec.stop(); return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        rec = new MediaRecorder(stream); chunks = [];
+        rec.ondataavailable = e => chunks.push(e.data);
+        rec.onstop = () => { stream.getTracks().forEach(x => x.stop()); const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); $('#sout').innerHTML = `<span>${t('yours')}</span><audio controls src="${url}"></audio>`; $('#srec').innerHTML = `${ICON.mic.replace('<svg', '<svg width="16" height="16"')} ${t('record')}`; addXP(5); };
+        rec.start(); $('#srec').innerHTML = `${ICON.stop.replace('<svg', '<svg width="16" height="16"')} ${t('stopBtn')}`;
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) { const r = new SR(); r.lang = LANG(); r.onresult = e => { const a = e.results[0][0].transcript; $('#sinfo').textContent = `${t('heard')}: "${a}" · ${Math.round(sim(clean(a), clean(T(l))) * 100)}% ${t('match')}`; }; r.onend = () => { if (rec?.state === 'recording') rec.stop(); }; try { r.start(); } catch {} }
+        else setTimeout(() => { if (rec?.state === 'recording') rec.stop(); }, 6000);
+      } catch { toast(t('noMic')); }
+    };
+  };
+  $('#sl').onclick = e => { const b = e.target.closest('.sline'); if (!b) return; idx = +b.dataset.i; $$('#sl .sline').forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); speak(T(lines[idx])); };
+  paint();
+}
+
+/* ---------- karaoke ---------- */
+const idb = (() => {
+  let dbp; const open = () => dbp ||= new Promise((res, rej) => { try { const r = indexedDB.open('cau-qiao', 1); r.onupgradeneeded = () => r.result.createObjectStore('audio'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const s = db.transaction('audio', mode).objectStore('audio'); const r = fn(s); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); };
+  return { get: k => tx('readonly', s => s.get(k)).catch(() => null), set: (k, v) => tx('readwrite', s => s.put(v, k)).catch(() => null), del: k => tx('readwrite', s => s.delete(k)).catch(() => null) };
+})();
+function parseLyrics(txt) {
+  return txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/); const body = m ? m[3] : l; const [a, b = ''] = body.split('|').map(s => s.trim()); return { t: m ? +m[1] * 60 + +m[2] : null, a, b }; });
+}
+const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = (s - m * 60).toFixed(1); return `${String(m).padStart(2, '0')}:${r.padStart(4, '0')}`; };
+/* ---------- lessons (curriculum) ---------- */
+let LP = null, LPH = null, pendingTalk = null, pendingPassage = null;
+function vLessons(main) {
+  const id = location.hash.startsWith('#lesson-') ? location.hash.slice(8) : null;
+  if (!isZh()) { main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('lessons')}</h1><p>${t('viCourseSoon')}</p></div><a class="btn" href="#words">${t('words')}</a></div>`; return; }
+  const L = id && LESSONS_ZH.find(x => x.id === id);
+  S.done ||= {};
+  if (!L) {
+    main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('lessons')}</h1><p>${t('lessonsP')}</p></div>
+      ${[1, 2, 3].map(lv => `<p class="group-t">${t('level')} ${lv}</p><div class="lgrid">${LESSONS_ZH.filter(x => x.lv === lv).map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.tz)}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t)}</b><span class="muted">${esc(x.goal)}</span><span class="lmeta">${x.words.length} ${t('wordsN')} · ${x.grammar.length} ${t('grammarN')}</span></a>`).join('')}</div>`).join('')}</div>`;
+    return;
+  }
+  const words = L.words.map(z => V.find(w => w.zh === z)).filter(Boolean);
+  const dlg = L.talk && DIALOGUES.find(d => d.id === L.talk), psg = L.read && PASSAGES.find(p => p.id === L.read);
+  main.innerHTML = `<div class="page wrap lesson">
+    <a class="btn soft sm" href="#lessons">‹ ${t('lessons')}</a>
+    <div class="page-head" style="margin-top:18px"><h1>${esc(L.t)}</h1><p class="han" style="font-size:20px;color:var(--ink)">${ruby(L.tz)}</p><p>${esc(L.goal)}</p></div>
+    <section class="lsec"><h2>${t('lsWords')}</h2><div class="words">${words.map(w => `<button class="word" data-id="${esc(w.id)}"><span class="w">${big(w)}</span><span class="r">${reading(w)}</span><span class="m">${esc(gloss(w))}</span>${w.hv ? `<span class="hv">${t('hv')} · ${esc(w.hv)}</span>` : ''}</button>`).join('')}</div></section>
+    <section class="lsec"><h2>${t('lsPhrases')}</h2><div class="slist">${L.phrases.map((p, i) => `<button class="sline" data-ph="${i}"><span class="t han">${ruby(p[0])}</span><span class="s">${esc(p[1])}</span></button>`).join('')}</div></section>
+    <section class="lsec"><h2>${t('lsGrammar')}</h2><div class="gram">${L.grammar.map(g => `<div class="gcard"><h3>${esc(g.p)}</h3><p>${esc(g.vi)}</p><div class="slist">${g.ex.map(e => `<button class="sline" data-say="${esc((e[0].match(/^[\u4e00-\u9fff，。？！]+/) || [e[0]])[0])}"><span class="t han">${isZhText(e[0]) && !/[a-z]/i.test(e[0]) ? ruby(e[0]) : esc(e[0])}</span><span class="s">${esc(e[1])}</span></button>`).join('')}</div></div>`).join('')}</div></section>
+    ${dlg || psg ? `<section class="lsec"><h2>${t('lsApply')}</h2><div class="ctrl">${dlg ? `<button class="btn ghost" id="goTalk">${t('talk')}: ${esc(dlg.t)}</button>` : ''}${psg ? `<button class="btn ghost" id="goRead">${t('shadow')}: ${esc(psg.t)}</button>` : ''}</div></section>` : ''}
+    <section class="lsec"><h2>${t('lsPractice')}</h2><div class="ctrl">${['flash', 'match', 'listen', 'tone', 'write', 'speak'].map(x => `<button class="btn soft" data-ex="${x}">${t(EXS().find(e => e[0] === x)[1])}</button>`).join('')}</div>
+      <button class="btn" id="ldone" style="margin-top:20px">${S.done[L.id] ? '✓ ' + t('lessonDone') : t('markDone')}</button></section></div>`;
+  $$('.word', main).forEach(b => b.onclick = () => openWord(V.find(w => w.id === b.dataset.id)));
+  $$('[data-ph]', main).forEach(b => b.onclick = () => speak(L.phrases[+b.dataset.ph][0], { lang: 'zh-CN' }));
+  $$('[data-say]', main).forEach(b => b.onclick = () => speak(b.dataset.say, { lang: 'zh-CN' }));
+  $('#goTalk')?.addEventListener('click', () => { pendingTalk = dlg.id; location.hash = 'talk'; });
+  $('#goRead')?.addEventListener('click', () => { pendingPassage = psg.id; S.seen.shMode = 'long'; location.hash = 'shadow'; });
+  $$('[data-ex]', main).forEach(b => b.onclick = () => { LP = words; LPH = L.phrases.concat(L.grammar.flatMap(g => g.ex.filter(e => !/[a-z]/i.test(e[0])))).map(p => ({ zh: p[0], vi: p[1], en: '' })); pendingEx = b.dataset.ex; location.hash = 'practice'; });
+  $('#ldone').onclick = () => { S.done[L.id] = !S.done[L.id]; if (S.done[L.id]) addXP(30); save(); render(); };
+}
+
+/* ---------- learn to sing ---------- */
+function parseLRC(txt) {
+  const out = [];
+  for (const raw of String(txt || '').split(/\r?\n/)) {
+    const stamps = [...raw.matchAll(/\[(\d{1,2}):(\d{1,2}(?:[.:]\d{1,3})?)\]/g)];
+    const text = raw.replace(/\[[^\]]*\]/g, '').trim();
+    if (!text || /^(作词|作曲|编曲|制作|监制|演唱|词|曲|混音|录音|和声|出品|OP|SP)\s*[:：]/i.test(text)) continue;
+    if (stamps.length) stamps.forEach(m => out.push({ t: +m[1] * 60 + parseFloat(m[2].replace(':', '.')), a: text }));
+    else if (!/^\[/.test(raw.trim())) out.push({ t: null, a: text });
+  }
+  return out.sort((x, y) => (x.t ?? 1e9) - (y.t ?? 1e9));
+}
+function loadYT() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  return loadYT.p ||= new Promise((res, rej) => {
+    window.onYouTubeIframeAPIReady = () => res(window.YT);
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = rej; document.head.append(s);
+  });
+}
+function vSing(main) {
+  const zhT = isZh();
+  let song = null, P = null, raf, loop = null, alive = true, whole = false, curLine = -2, curToks = [], ttsI = -1, ttsT0 = 0, ttsDur = 0;
+  cleanup.push(() => { alive = false; cancelAnimationFrame(raf); P?.destroy(); stopSpeak(); });
+  const sampleSong = { id: 'sample', title: t('sample'), tts: true, start_sec: 0, offset_ms: 0, lines: SAMPLE_SONG.lines.map(([z, v, vt]) => ({ t: null, a: zhT ? z : vt, b: zhT ? v : z.split('/').map(x => x.split('=')[0].trim()).join('') })) };
+  const tokens = a => {
+    let parts;
+    if (a.includes('/') || a.includes('=')) parts = a.split(a.includes('/') ? '/' : /\s+/);
+    else if (zhT || isZhText(a)) { const s = a.replace(/[，。？！、,.!?\s]/g, ''); try { parts = [...new Intl.Segmenter('zh', { granularity: 'word' }).segment(s)].filter(x => x.isWordLike).map(x => x.segment); } catch { parts = [...s]; } }
+    else parts = a.split(/\s+/);
+    return parts.map(p => p.trim()).filter(Boolean).map(p => {
+      const [w, m0] = p.split('='); const word = w.trim();
+      const hit = isZhText(word) ? V.find(x => x.zh === word) : V.find(x => x.vi.toLowerCase() === word.toLowerCase().replace(/[.,!?]/g, ''));
+      const m = (m0 || '').trim() || (hit ? (isZhText(word) ? (S.ui === 'en' ? hit.en : hit.vi) : hit.zh) : '');
+      return { w: word, py: isZhText(word) ? pyAll(word).filter(o => o.isZh).map(o => o.pinyin).join('') : '', m };
+    });
+  };
+  main.innerHTML = `<div class="kpage">
+    <div class="wrap shead"><div class="page-head" style="margin:24px 0 12px"><h1>${t('sing')}</h1><p>${t('singP')}</p></div>
+      <form class="sfind" id="sf"><input id="sq" type="search" autocomplete="off" placeholder="${t('singPh')}" aria-label="${t('singPh')}"><button class="btn" type="submit">${t('find')}</button></form>
+      <div id="sres"></div></div>
+    <section class="kstage" id="kstage">
+      <div class="ksky" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 196 L0 188 Q14 180 22 186 L30 172 L36 184 Q52 176 60 182 L72 166 L80 182 Q96 172 108 180 L118 170 L126 182 Q150 178 170 184 L196 186 L230 184 Q252 178 266 182 L280 160 L290 180 Q306 174 318 182 L330 168 L338 180 Q356 174 372 182 L386 170 L400 182 L400 196Z" fill="#1b2433"/><rect x="0" y="196" width="400" height="104" fill="url(#kw)"/><path d="M0 200 L400 200" stroke="rgba(255,214,186,.5)" stroke-width="1"/><defs><linearGradient id="kw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a63"/><stop offset=".25" stop-color="#6d7488"/><stop offset="1" stop-color="#232c3d"/></linearGradient></defs></svg></div>
+      <div class="kvideo" id="kvid" hidden><div id="ytp"></div></div>
+      <div class="kcard" aria-live="polite"><svg class="knote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><div class="kline" id="kline"></div><div class="ktr" id="ktr"></div></div>
+      <div class="kchips" id="kchips"></div>
+      <div class="kbar">
+        <button class="icon-btn play" id="kp" aria-label="${t('listen')}">${ICON.play}</button>
+        <span class="speed" id="ksp">${[.5, .75, 1].map(r => `<button data-r="${r}" aria-pressed="${r === 1}">${r}×</button>`).join('')}</span>
+        <span class="speed" id="kview">${[['full', 'modeFull'], ['hide-py', 'modeNoPy'], ['hide-tr', 'modeNoTr'], ['hide-all', 'modeMem']].map(([k, l]) => `<button data-v="${k}" aria-pressed="${k === 'full'}">${t(l)}</button>`).join('')}</span>
+        <span id="ktime" class="ktime"></span>
+      </div>
+    </section>
+    <div class="wrap kside">
+      <div class="split" style="margin-top:20px"><div>
+        <div class="ctrl" style="justify-content:space-between;margin-bottom:10px"><h3 id="stitle">${t('lyrics')}</h3>
+          <span class="ctrl"><span class="speed" id="kseg"><button data-w="0" aria-pressed="true">${t('seg60')}</button><button data-w="1" aria-pressed="false">${t('segAll')}</button></span>
+          <span class="speed" id="koff"><button data-d="-500">−0.5s</button><button data-d="500">+0.5s</button></span></span></div>
+        <p class="muted" style="font-size:14px;margin-bottom:10px">${t('lineHelp')}</p>
+        <div class="slist" id="klist"></div></div>
+        <aside><div class="card"><h3 style="margin-bottom:12px">${t('library')}</h3><input class="search" id="lq" type="search" placeholder="${t('libSearch')}" aria-label="${t('libSearch')}" style="width:100%;margin-bottom:10px"><div class="songs" id="songs"></div></div>
+        <details class="card"><summary><b>${t('uploadOwn')}</b></summary><div style="display:grid;gap:14px;margin-top:14px">
+          <label class="field">${t('songName')}<input type="text" id="kn"></label>
+          <label class="field">${t('audioFile')}<input type="file" id="kf" accept="audio/*"></label>
+          <label class="field">${t('lyrics')}<textarea id="kl" placeholder="[00:01.00] 我=tôi / 来不及=không kịp | …"></textarea><span>${t('lyricsHelp')}</span></label>
+          <button class="btn" id="ksave">${t('saveSong')}</button></div></details></aside></div></div></div>`;
+  const stage = $('#kstage'), kline = $('#kline'), ktr = $('#ktr'), kchips = $('#kchips');
+  /* ---- display ---- */
+  const showLine = i => {
+    if (i === curLine) return; curLine = i;
+    $$('.kitem').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    if (i < 0 || !song) { kline.innerHTML = `<span class="kidle">${esc(song?.title || '')}</span>`; ktr.textContent = song?.artist || ''; kchips.innerHTML = ''; curToks = []; return; }
+    const l = song.lines[i]; curToks = tokens(l.a);
+    kline.innerHTML = curToks.map((k, j) => `<span class="kw" data-j="${j}"><span class="kpy">${esc(k.py)}</span><span class="kh ${isZhText(k.w) ? 'han' : ''}">${esc(k.w)}<i class="kmark"></i></span></span>`).join('');
+    ktr.textContent = l.b || ''; kchips.innerHTML = '';
+  };
+  const fillLine = k => {
+    const total = curToks.reduce((s, x) => s + [...x.w].length, 0) || 1; let acc = 0;
+    $$('.kw', kline).forEach((el, j) => {
+      const n = [...curToks[j].w].length; const a = acc / total, b = (acc + n) / total; acc += n;
+      const f = Math.max(0, Math.min(1, (k - a) / (b - a)));
+      el.style.setProperty('--f', f); el.classList.toggle('sung', f > 0);
+      if (f > 0 && !el.dataset.chip && curToks[j].m) { el.dataset.chip = 1; const c = document.createElement('button'); c.className = 'kchip'; c.innerHTML = `<b class="${isZhText(curToks[j].w) ? 'han' : ''}">${esc(curToks[j].w)}</b><span>${esc(curToks[j].m)}</span>`; c.onclick = () => speak(curToks[j].w, { lang: isZhText(curToks[j].w) ? 'zh-CN' : 'vi-VN' }); kchips.append(c); }
+    });
+  };
+  const paintList = () => {
+    $('#stitle').textContent = song ? `${song.title}${song.artist ? ' · ' + song.artist : ''}` : t('lyrics');
+    const st = song.start_sec || 0;
+    $('#klist').innerHTML = song.lines.map((l, i) => { const inSeg = whole || l.t == null || (l.t >= st - .01 && l.t < st + 60); return `<div class="kitem-row ${inSeg ? '' : 'out'}"><button class="sline kitem" data-i="${i}"><span class="t ${isZhText(l.a) ? 'han' : ''}">${esc(tokens(l.a).map(x => x.w).join(isZhText(l.a) ? '' : ' '))}</span><span class="s">${l.t != null ? fmt(l.t) + ' · ' : ''}${esc(l.b || '')}</span></button>${l.t != null && !song.tts ? `<button class="icon-btn" data-start="${i}" aria-label="${t('setStart')}" title="${t('setStart')}">${ICON.flag}</button>` : ''}</div>`; }).join('');
+  };
+  /* ---- players ---- */
+  const ytPlayer = async (videoId, start) => {
+    const YT = await loadYT(); $('#kvid').hidden = false; $('#kvid').innerHTML = '<div id="ytp"></div>';
+    return new Promise(res => {
+      const yp = new YT.Player('ytp', { videoId, playerVars: { playsinline: 1, rel: 0, start: Math.floor(start), controls: 1 }, events: { onReady: () => res(wrapYT(yp)), onStateChange: e => { if (e.data === 1) { $('#kp').innerHTML = ICON.stop; tick(); } else if (e.data === 2 || e.data === 0) $('#kp').innerHTML = ICON.play; } } });
+    });
+  };
+  const wrapYT = yp => ({ kind: 'yt', play: () => yp.playVideo(), pause: () => yp.pauseVideo(), time: () => yp.getCurrentTime?.() || 0, seek: s => yp.seekTo(s, true), rate: r => yp.setPlaybackRate(r), paused: () => yp.getPlayerState?.() !== 1, destroy: () => { try { yp.destroy(); } catch {} } });
+  const audioPlayer = url => { const a = new Audio(url); a.preservesPitch = true; a.onplay = () => { $('#kp').innerHTML = ICON.stop; tick(); }; a.onpause = () => $('#kp').innerHTML = ICON.play; return { kind: 'audio', play: () => a.play().catch(() => {}), pause: () => a.pause(), time: () => a.currentTime, seek: s => a.currentTime = s, rate: r => a.playbackRate = r, paused: () => a.paused, destroy: () => { a.pause(); URL.revokeObjectURL(url); } }; };
+  /* ---- timing loop ---- */
+  const ends = () => song.lines.map((l, i) => song.lines[i + 1]?.t ?? (l.t != null ? l.t + 6 : 0));
+  const tick = () => {
+    cancelAnimationFrame(raf); if (!alive || !song) return;
+    if (song.tts) { if (ttsI >= 0) { showLine(ttsI); fillLine(Math.min(1, (performance.now() - ttsT0) / ttsDur)); raf = requestAnimationFrame(tick); } return; }
+    if (!P) return;
+    const now = P.time() - (song.offset_ms || 0) / 1000, E = ends(), st = song.start_sec || 0;
+    if (!whole && P.time() >= st + 60) { P.pause(); P.seek(st); }
+    if (loop && now >= loop[1]) P.seek(loop[0] + (song.offset_ms || 0) / 1000);
+    let i = -1; song.lines.forEach((l, j) => { if (l.t != null && now >= l.t && now < E[j]) i = j; });
+    showLine(i); if (i >= 0) fillLine((now - song.lines[i].t) / Math.max(.3, E[i] - song.lines[i].t));
+    $('#ktime').textContent = whole ? fmt(P.time()) : `${fmt(Math.max(0, P.time() - st))} / 01:00`;
+    if (!P.paused()) raf = requestAnimationFrame(tick);
+  };
+  const ttsPlay = (from = 0) => {
+    const go = i => {
+      if (!alive || i >= song.lines.length) { ttsI = -1; $('#kp').innerHTML = ICON.play; return; }
+      ttsI = i; curLine = -2; ttsT0 = performance.now(); ttsDur = Math.max(1200, [...song.lines[i].a.replace(/=[^/]*/g, '').replace(/[\s/]/g, '')].length * (zhT ? 330 : 120) / S.rate); tick();
+      speak(tokens(song.lines[i].a).map(x => x.w).join(zhT ? '' : ' '), { onstart: j => { ttsT0 = performance.now(); if (j?.ms) ttsDur = j.ms; }, onend: () => { ttsDur = Math.min(ttsDur, performance.now() - ttsT0); setTimeout(() => alive && ttsI === i && go(loop != null ? i : i + 1), 500); } });
+    };
+    $('#kp').innerHTML = ICON.stop; go(from);
+  };
+  /* ---- load a song ---- */
+  const load = async s => {
+    stopSpeak(); P?.destroy(); P = null; loop = null; ttsI = -1; curLine = -2; song = s;
+    $('#kvid').hidden = true; paintList(); showLine(-1);
+    $$('#songs .name').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === s.id));
+    if (s.video_id) P = await ytPlayer(s.video_id, s.start_sec || 0).catch(() => { toast(t('ytFail')); return null; });
+    else if (s.local) { const blob = await idb.get(s.id); if (blob) P = audioPlayer(URL.createObjectURL(blob)); else toast(t('needAudio')); }
+    tick();
+  };
+  $('#kp').onclick = () => {
+    if (!song) return;
+    if (song.tts) { if (ttsI >= 0) { stopSpeak(); ttsI = -1; $('#kp').innerHTML = ICON.play; } else ttsPlay(0); return; }
+    if (!P) return toast(t('needAudio'));
+    if (P.paused()) { const st = song.start_sec || 0; if (!whole && (P.time() < st - .5 || P.time() > st + 60)) P.seek(st); P.play(); } else P.pause();
+  };
+  $('#ksp').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.rate = +b.dataset.r; P?.rate(+b.dataset.r); $$('#ksp button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#kview').onclick = e => { const b = e.target.closest('button'); if (!b) return; stage.classList.remove('hide-py', 'hide-tr', 'hide-all'); if (b.dataset.v !== 'full') stage.classList.add(b.dataset.v); $$('#kview button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#kseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; whole = b.dataset.w === '1'; $$('#kseg button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (song) paintList(); };
+  $('#koff').onclick = e => { const b = e.target.closest('button'); if (!b || !song || song.tts) return; song.offset_ms = (song.offset_ms || 0) + +b.dataset.d; toast(`${t('offset')}: ${(song.offset_ms / 1000).toFixed(1)}s`); patchSong({ offset_ms: song.offset_ms }); tick(); };
+  const patchSong = p => { if (song?.id && !song.local && !song.tts && API.library) fetch('/api/songs/' + song.id, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(p) }).catch(() => {}); };
+  $('#klist').onclick = e => {
+    const sb = e.target.closest('[data-start]');
+    if (sb) { const l = song.lines[+sb.dataset.start]; song.start_sec = Math.max(0, l.t - 1); patchSong({ start_sec: song.start_sec }); paintList(); P?.seek(song.start_sec + (song.offset_ms || 0) / 1000); toast(t('startSet')); return; }
+    const b = e.target.closest('.kitem'); if (!b || !song) return; const i = +b.dataset.i;
+    const same = song.tts ? loop === i : loop && loop[0] === song.lines[i].t;
+    $$('.kitem').forEach(x => x.classList.remove('loop'));
+    if (same) { loop = null; return; }
+    b.classList.add('loop'); stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (song.tts) { loop = i; stopSpeak(); ttsPlay(i); return; }
+    const st = song.lines[i].t; if (st == null || !P) return; loop = [st, ends()[i]]; P.seek(st + (song.offset_ms || 0) / 1000); P.play();
+  };
+  /* ---- shared library ---- */
+  const paintLib = async (q = '') => {
+    await apiReady;
+    let list = [];
+    if (API.library) { try { list = (await (await fetch('/api/songs?q=' + encodeURIComponent(q))).json()).songs || []; } catch {} }
+    const local = S.songs.map(s => ({ ...s, title: s.name || s.title, local: true }));
+    $('#songs').innerHTML = [sampleSong, ...local, ...list].map(s => `<div class="song"><button class="name" data-id="${esc(s.id)}" data-src="${s.tts ? 'tts' : s.local ? 'local' : 'lib'}"><b>${esc(s.title)}</b>${s.artist ? `<span class="muted"> · ${esc(s.artist)}</span>` : ''}${s.local ? `<span class="tag">${t('onDevice')}</span>` : ''}</button></div>`).join('') + (API.library ? '' : `<p class="muted" style="font-size:13px">${t('libOff')}</p>`);
+  };
+  $('#songs').onclick = async e => {
+    const b = e.target.closest('.name'); if (!b) return;
+    if (b.dataset.src === 'tts') return load(sampleSong);
+    if (b.dataset.src === 'local') { const s = S.songs.find(x => x.id === b.dataset.id); return load({ ...s, title: s.name, local: true }); }
+    try { const j = await (await fetch('/api/songs/' + b.dataset.id)).json(); load(j.song); stage.scrollIntoView({ behavior: 'smooth' }); } catch { toast(t('loadFail')); }
+  };
+  let lt; $('#lq').oninput = e => { clearTimeout(lt); lt = setTimeout(() => paintLib(e.target.value.trim()), 300); };
+  /* ---- find by link, name or lyrics ---- */
+  $('#sf').onsubmit = async e => {
+    e.preventDefault(); const input = $('#sq').value.trim(); if (!input) return;
+    await apiReady; const box = $('#sres');
+    if (!API.ok) { box.innerHTML = `<div class="note">${t('needServer')}</div>`; return; }
+    box.innerHTML = `<div class="note">${t('searching')}</div>`;
+    const isUrl = /^https?:\/\//.test(input);
+    const [lib, res] = await Promise.all([
+      API.library && !isUrl ? fetch('/api/songs?q=' + encodeURIComponent(input)).then(r => r.json()).then(j => j.songs || []).catch(() => []) : [],
+      fetch('/api/resolve', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ input }) }).then(r => r.json()).catch(() => ({})),
+    ]);
+    let vSel = 0, lSel = Math.max(0, (res.lyrics || []).findIndex(x => x.synced));
+    const draw = () => {
+      box.innerHTML = `${lib.length ? `<div class="rgroup"><h3>${t('inLibrary')}</h3><div class="songs">${lib.map(s => `<div class="song"><button class="name" data-lib="${esc(s.id)}"><b>${esc(s.title)}</b><span class="muted"> · ${esc(s.artist || '')}</span></button></div>`).join('')}</div></div>` : ''}
+        <div class="rgrid"><div class="rgroup"><h3>${t('pickVideo')}</h3>${(res.videos || []).length ? `<div class="vlist">${res.videos.map((v, i) => `<button class="vitem" data-v="${i}" aria-pressed="${i === vSel}">${v.thumb && /^https:\/\//.test(v.thumb) ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : '<span class="vph"></span>'}<span><b>${esc(v.title || '')}</b><span class="muted">${esc(v.channel || '')}</span></span></button>`).join('')}</div>` : `<p class="muted">${t(API.youtube ? 'noVideo' : 'ytOff')}</p>`}</div>
+        <div class="rgroup"><h3>${t('pickLyrics')}</h3>${(res.lyrics || []).length ? `<div class="vlist">${res.lyrics.map((l, i) => `<button class="vitem" data-l="${i}" aria-pressed="${i === lSel}"><span><b>${esc(l.title)}</b><span class="muted">${esc(l.artist)} · ${l.synced ? t('synced') : t('plainOnly')}</span></span></button>`).join('')}</div>` : `<p class="muted">${t('noLyrics')}</p>`}</div></div>
+        ${res.source?.url ? `<p class="muted" style="font-size:14px">${t('source')}: <a href="${esc(res.source.url)}" target="_blank" rel="noopener">${esc(res.source.title || res.source.url)}</a></p>` : ''}
+        <button class="btn" id="learnIt" ${(res.videos || []).length ? '' : 'disabled'}>${t('learnIt')}</button>`;
+      $$('[data-v]', box).forEach(b => b.onclick = () => { vSel = +b.dataset.v; draw(); });
+      $$('[data-l]', box).forEach(b => b.onclick = () => { lSel = +b.dataset.l; draw(); });
+      $$('[data-lib]', box).forEach(b => b.onclick = async () => { const j = await (await fetch('/api/songs/' + b.dataset.lib)).json(); load(j.song); box.innerHTML = ''; stage.scrollIntoView({ behavior: 'smooth' }); });
+      $('#learnIt', box)?.addEventListener('click', () => build(res, vSel, lSel, input));
+    };
+    draw();
+  };
+  async function build(res, vi, li, input) {
+    const v = res.videos[vi], ly = res.lyrics?.[li]; const box = $('#sres');
+    box.innerHTML = `<div class="note">${t('preparing')}</div>`;
+    let lines = ly ? parseLRC(ly.synced || ly.plain) : [];
+    if (lines.length && zhT) {
+      try { const j = await (await fetch('/api/prepare', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lines, from: 'zh-Hans', to: S.ui === 'en' ? 'en' : 'vi' }) })).json(); if (j.lines?.length) lines = j.lines; } catch {}
+    }
+    let start = lines.find(l => l.t != null)?.t ?? 0;
+    if (res.source?.kind === 'text') { /* pasted lyrics: start the 60-second segment where the pasted words appear */
+      const goal = clean(input); let best = -1, bs = 0;
+      lines.forEach((l, i) => { const s = sim(clean(l.a.replace(/=[^/]*/g, '').replace(/[\s/]/g, '')), goal.slice(0, Math.max(4, clean(l.a).length))); if (s > bs && l.t != null) { bs = s; best = i; } });
+      if (best >= 0 && bs > .4) start = lines[best].t;
+    }
+    const s = { title: ly?.title || cleanTitleC(v.title || ''), artist: ly?.artist || v.channel || '', platform: res.source?.platform || 'youtube', video_id: v.videoId, source_url: res.source?.url || `https://www.youtube.com/watch?v=${v.videoId}`, start_sec: Math.max(0, start - 1), offset_ms: 0, lang: zhT ? 'zh' : 'vi', lines: lines.length ? lines : [{ t: null, a: '…', b: t('noLyrics') }] };
+    if (API.library && lines.length) { try { const j = await (await fetch('/api/songs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(s) })).json(); if (j.id) { s.id = j.id; toast(t('savedShared')); } } catch {} }
+    box.innerHTML = ''; await load(s); paintLib(); stage.scrollIntoView({ behavior: 'smooth' });
+  }
+  const cleanTitleC = x => x.replace(/[\[【(（][^\]】)）]*[\]】)）]/g, '').replace(/(official|mv|lyrics?|歌词|动态歌词)/gi, '').trim();
+  /* ---- own file ---- */
+  let fileBlob = null;
+  $('#kf').onchange = e => { fileBlob = e.target.files[0] || null; if (fileBlob && !$('#kn').value) $('#kn').value = fileBlob.name.replace(/\.[^.]+$/, ''); };
+  $('#ksave').onclick = async () => {
+    const lines = $('#kl').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/); const body = m ? m[3] : x; const [a, b = ''] = body.split('|').map(z => z.trim()); return { t: m ? +m[1] * 60 + +m[2] : null, a, b }; });
+    if (!lines.length || !fileBlob) return toast(t('needAudio'));
+    const s = { id: 's' + Date.now(), name: $('#kn').value || 'Song', lines, start_sec: 0, offset_ms: 0 };
+    await idb.set(s.id, fileBlob); S.songs.push(s); save(); paintLib(); load({ ...s, title: s.name, local: true });
+  };
+  paintLib(); load(sampleSong);
+}
+
+/* ---------- progress ---------- */
+function vProgress(main) {
+  const d = today(); const week = Array.from({ length: 7 }, (_, i) => d - 6 + i); const mx = Math.max(10, ...week.map(k => S.log[k] || 0));
+  main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('progress')}</h1><p>${t('progressP')}</p></div>
+    <div class="stats"><div class="stat"><b>${S.xp}</b><span>${t('xpTotal')}</span></div><div class="stat"><b>${S.streak}</b><span>${t('streak')}</span></div><div class="stat"><b>${dueWords(V).length}</b><span>${t('due')}</span></div><div class="stat"><b>${learned(V).length}</b><span>${t('learned')}</span></div></div>
+    <div class="split" style="margin-top:16px"><div class="card"><h3>${t('last7')}</h3><div class="week">${week.map(k => `<div><span>${S.log[k] || 0}</span><i style="height:${(S.log[k] || 0) / mx * 120}px"></i><span>${dayLabel(k)}</span></div>`).join('')}</div></div>
+    <div class="card"><h3 style="margin-bottom:16px">${t('byLevel')}</h3><div class="lv">${[1, 2, 3].map(l => { const all = V.filter(w => w.lv === l), k = learned(all).length; return `<div><span>${t('level')} ${l}</span><span class="track"><i style="width:${k / all.length * 100}%"></i></span><em>${k}/${all.length}</em></div>`; }).join('')}</div>
+    <button class="btn soft" id="rst" style="margin-top:24px">${t('reset')}</button></div></div></div>`;
+  let armed = false;
+  $('#rst').onclick = () => { if (!armed) { armed = true; toast(t('resetQ')); return; } Object.assign(S, { xp: 0, streak: 0, last: 0, log: {}, srs: {} }); save(); render(); };
+}
+
+render();
+}
