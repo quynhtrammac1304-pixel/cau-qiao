@@ -114,7 +114,8 @@ const L = {
   sample: ['Bài mẫu (giọng đọc máy)', '示例（机器朗读）', 'Sample (machine voice)'],
   newSong: ['Thêm bài hát', '添加歌曲', 'Add a song'], songName: ['Tên bài', '歌名', 'Title'], audioFile: ['File âm thanh (mp3, m4a, wav)', '音频文件', 'Audio file'],
   lyrics: ['Lời bài hát', '歌词', 'Lyrics'],
-  singP: ['Dán link YouTube, TikTok, Spotify… hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm nhạc và lời, lưu vào kho chung để người sau tìm là có.', '粘贴 YouTube、抖音/TikTok、Spotify 等链接，或输入歌名、粘贴一段歌词。网站会自动找歌和歌词，并存入公共曲库。', 'Paste a link, a title or a few lines of lyrics; the site finds the song and lyrics and saves it to the shared library.'],
+  singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
+  songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
   seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'],
   lineHelp: ['Chạm một dòng để nghe và lặp lại dòng đó. Nút cờ đặt đoạn 60 giây bắt đầu từ dòng ấy. Lời chạy sớm hay muộn thì chỉnh ±0.5s.', '点击一行可循环播放；旗子按钮把 60 秒片段设为从该行开始；歌词快慢可用 ±0.5s 调整。', 'Tap a line to loop it; the flag sets the 60-second part to start there; use ±0.5s if lyrics drift.'],
@@ -1209,7 +1210,7 @@ function loadYT() {
 }
 function vSing(main) {
   const zhT = isZh();
-  let song = null, P = null, raf, loop = null, alive = true, whole = false, curLine = -2, curToks = [], ttsI = -1, ttsT0 = 0, ttsDur = 0;
+  let song = null, P = null, raf, loop = null, alive = true, whole = false, curLine = -2, curToks = [], ttsI = -1, ttsT0 = 0, ttsDur = 0, lastRes = null;
   cleanup.push(() => { alive = false; cancelAnimationFrame(raf); P?.destroy(); stopSpeak(); });
   const sampleSong = { id: 'sample', title: t('sample'), tts: true, start_sec: 0, offset_ms: 0, lines: SAMPLE_SONG.lines.map(([z, v, vt]) => ({ t: null, a: zhT ? z : vt, b: zhT ? v : z.split('/').map(x => x.split('=')[0].trim()).join('') })) };
   const tokens = a => {
@@ -1227,7 +1228,7 @@ function vSing(main) {
   main.innerHTML = `<div class="kpage">
     <div class="wrap shead"><div class="page-head" style="margin:24px 0 12px"><h1>${t('sing')}</h1><p>${t('singP')}</p></div>
       <form class="sfind" id="sf"><input id="sq" type="search" autocomplete="off" placeholder="${t('singPh')}" aria-label="${t('singPh')}"><button class="btn" type="submit">${t('find')}</button></form>
-      <div id="sres"></div></div>
+      <p class="sstate muted" id="sst" aria-live="polite"></p><div id="sres"></div></div>
     <section class="kstage" id="kstage">
       <div class="ksky" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 196 L0 188 Q14 180 22 186 L30 172 L36 184 Q52 176 60 182 L72 166 L80 182 Q96 172 108 180 L118 170 L126 182 Q150 178 170 184 L196 186 L230 184 Q252 178 266 182 L280 160 L290 180 Q306 174 318 182 L330 168 L338 180 Q356 174 372 182 L386 170 L400 182 L400 196Z" fill="#1b2433"/><rect x="0" y="196" width="400" height="104" fill="url(#kw)"/><path d="M0 200 L400 200" stroke="rgba(255,214,186,.5)" stroke-width="1"/><defs><linearGradient id="kw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a63"/><stop offset=".25" stop-color="#6d7488"/><stop offset="1" stop-color="#232c3d"/></linearGradient></defs></svg></div>
       <div class="kvideo" id="kvid" hidden><div id="ytp"></div></div>
@@ -1241,19 +1242,13 @@ function vSing(main) {
       </div>
     </section>
     <div class="wrap kside">
-      <div class="split" style="margin-top:20px"><div>
-        <div class="ctrl" style="justify-content:space-between;margin-bottom:10px"><h3 id="stitle">${t('lyrics')}</h3>
-          <span class="ctrl"><span class="speed" id="kseg"><button data-w="0" aria-pressed="true">${t('seg60')}</button><button data-w="1" aria-pressed="false">${t('segAll')}</button></span>
-          <span class="speed" id="koff"><button data-d="-500">−0.5s</button><button data-d="500">+0.5s</button></span></span></div>
-        <p class="muted" style="font-size:14px;margin-bottom:10px">${t('lineHelp')}</p>
-        <div class="slist" id="klist"></div></div>
-        <aside><div class="card"><h3 style="margin-bottom:12px">${t('library')}</h3><input class="search" id="lq" type="search" placeholder="${t('libSearch')}" aria-label="${t('libSearch')}" style="width:100%;margin-bottom:10px"><div class="songs" id="songs"></div></div>
-        <details class="card"><summary><b>${t('uploadOwn')}</b></summary><div style="display:grid;gap:14px;margin-top:14px">
-          <label class="field">${t('songName')}<input type="text" id="kn"></label>
-          <label class="field">${t('audioFile')}<input type="file" id="kf" accept="audio/*"></label>
-          <label class="field">${t('lyrics')}<textarea id="kl" placeholder="[00:01.00] 我=tôi / 来不及=không kịp | …"></textarea><span>${t('lyricsHelp')}</span></label>
-          <button class="btn" id="ksave">${t('saveSong')}</button></div></details></aside></div></div></div>`;
-  const stage = $('#kstage'), kline = $('#kline'), ktr = $('#ktr'), kchips = $('#kchips');
+      <div class="ctrl" style="justify-content:space-between;margin:24px 0 10px"><h3 id="stitle">${t('lyrics')}</h3>
+        <span class="ctrl"><span class="speed" id="kseg"><button data-w="0" aria-pressed="true">${t('seg60')}</button><button data-w="1" aria-pressed="false">${t('segAll')}</button></span>
+        <span class="speed" id="koff"><button data-d="-500">−0.5s</button><button data-d="500">+0.5s</button></span></span></div>
+      <p class="muted" style="font-size:14px;margin-bottom:10px">${t('lineHelp')}</p>
+      <div class="slist" id="klist"></div>
+      <div class="newwords" id="nw"></div></div></div>`;
+  const stage = $('#kstage'), kline = $('#kline'), ktr = $('#ktr'), kchips = $('#kchips'), sst = $('#sst');
   /* ---- display ---- */
   const showLine = i => {
     if (i === curLine) return; curLine = i;
@@ -1275,7 +1270,13 @@ function vSing(main) {
   const paintList = () => {
     $('#stitle').textContent = song ? `${song.title}${song.artist ? ' · ' + song.artist : ''}` : t('lyrics');
     const st = song.start_sec || 0;
-    $('#klist').innerHTML = song.lines.map((l, i) => { const inSeg = whole || l.t == null || (l.t >= st - .01 && l.t < st + 60); return `<div class="kitem-row ${inSeg ? '' : 'out'}"><button class="sline kitem" data-i="${i}"><span class="t ${isZhText(l.a) ? 'han' : ''}">${esc(tokens(l.a).map(x => x.w).join(isZhText(l.a) ? '' : ' '))}</span><span class="s">${l.t != null ? fmt(l.t) + ' · ' : ''}${esc(l.b || '')}</span></button>${l.t != null && !song.tts ? `<button class="icon-btn" data-start="${i}" aria-label="${t('setStart')}" title="${t('setStart')}">${ICON.flag}</button>` : ''}</div>`; }).join('');
+    $('#klist').innerHTML = song.lines.map((l, i) => { const inSeg = whole || l.t == null || (l.t >= st - .01 && l.t < st + 60); const tk = tokens(l.a); return `<div class="kitem-row ${inSeg ? '' : 'out'}"><button class="sline kitem" data-i="${i}"><span class="t ${isZhText(l.a) ? 'han' : ''}">${isZhText(l.a) ? tk.map(x => `<ruby>${esc(x.w)}<rt>${esc(x.py)}</rt></ruby>`).join('') : esc(tk.map(x => x.w).join(' '))}</span><span class="s">${l.t != null ? fmt(l.t) + ' · ' : ''}${esc(l.b || '')}</span></button>${l.t != null && !song.tts ? `<button class="icon-btn" data-start="${i}" aria-label="${t('setStart')}" title="${t('setStart')}">${ICON.flag}</button>` : ''}</div>`; }).join('');
+    /* new words of this song, with meaning; words already in the course are marked */
+    const seen = new Map();
+    song.lines.forEach(l => tokens(l.a).forEach(x => { if (x.m && isZhText(x.w) && !seen.has(x.w)) seen.set(x.w, x); }));
+    const ws = [...seen.values()];
+    $('#nw').innerHTML = ws.length && !song.tts ? `<h3 style="margin:28px 0 12px">${t('songWords')} <span class="muted" style="font-size:15px;font-weight:400">${ws.length}</span></h3><div class="words">${ws.map(x => { const inV = V.find(v => v.zh === x.w); return `<button class="word" data-w="${esc(x.w)}"><span class="w han">${colorHan(x.w)}</span><span class="r">${colorPy(x.w)}</span><span class="m">${esc(x.m)}</span>${inV ? `<span class="hv">${t('inCourse')}</span>` : ''}</button>`; }).join('')}</div>` : '';
+    $$('#nw .word').forEach(b => b.onclick = () => { const v = V.find(x => x.zh === b.dataset.w); v ? openWord(v) : speak(b.dataset.w, { lang: 'zh-CN' }); });
   };
   /* ---- players ---- */
   const ytPlayer = async (videoId, start) => {
@@ -1284,8 +1285,7 @@ function vSing(main) {
       const yp = new YT.Player('ytp', { videoId, playerVars: { playsinline: 1, rel: 0, start: Math.floor(start), controls: 1 }, events: { onReady: () => res(wrapYT(yp)), onStateChange: e => { if (e.data === 1) { $('#kp').innerHTML = ICON.stop; tick(); } else if (e.data === 2 || e.data === 0) $('#kp').innerHTML = ICON.play; } } });
     });
   };
-  const wrapYT = yp => ({ kind: 'yt', play: () => yp.playVideo(), pause: () => yp.pauseVideo(), time: () => yp.getCurrentTime?.() || 0, seek: s => yp.seekTo(s, true), rate: r => yp.setPlaybackRate(r), paused: () => yp.getPlayerState?.() !== 1, destroy: () => { try { yp.destroy(); } catch {} } });
-  const audioPlayer = url => { const a = new Audio(url); a.preservesPitch = true; a.onplay = () => { $('#kp').innerHTML = ICON.stop; tick(); }; a.onpause = () => $('#kp').innerHTML = ICON.play; return { kind: 'audio', play: () => a.play().catch(() => {}), pause: () => a.pause(), time: () => a.currentTime, seek: s => a.currentTime = s, rate: r => a.playbackRate = r, paused: () => a.paused, destroy: () => { a.pause(); URL.revokeObjectURL(url); } }; };
+  const wrapYT = yp => ({ play: () => yp.playVideo(), pause: () => yp.pauseVideo(), time: () => yp.getCurrentTime?.() || 0, seek: s => yp.seekTo(s, true), rate: r => yp.setPlaybackRate(r), paused: () => yp.getPlayerState?.() !== 1, duration: () => yp.getDuration?.() || 0, destroy: () => { try { yp.destroy(); } catch {} } });
   /* ---- timing loop ---- */
   const ends = () => song.lines.map((l, i) => song.lines[i + 1]?.t ?? (l.t != null ? l.t + 6 : 0));
   const tick = () => {
@@ -1308,29 +1308,25 @@ function vSing(main) {
     };
     $('#kp').innerHTML = ICON.stop; go(from);
   };
-  /* ---- load a song ---- */
   const load = async s => {
     stopSpeak(); P?.destroy(); P = null; loop = null; ttsI = -1; curLine = -2; song = s;
     $('#kvid').hidden = true; paintList(); showLine(-1);
-    $$('#songs .name').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === s.id));
     if (s.video_id) P = await ytPlayer(s.video_id, s.start_sec || 0).catch(() => { toast(t('ytFail')); return null; });
-    else if (s.local) { const blob = await idb.get(s.id); if (blob) P = audioPlayer(URL.createObjectURL(blob)); else toast(t('needAudio')); }
     tick();
   };
   $('#kp').onclick = () => {
     if (!song) return;
     if (song.tts) { if (ttsI >= 0) { stopSpeak(); ttsI = -1; $('#kp').innerHTML = ICON.play; } else ttsPlay(0); return; }
-    if (!P) return toast(t('needAudio'));
+    if (!P) return;
     if (P.paused()) { const st = song.start_sec || 0; if (!whole && (P.time() < st - .5 || P.time() > st + 60)) P.seek(st); P.play(); } else P.pause();
   };
   $('#ksp').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.rate = +b.dataset.r; P?.rate(+b.dataset.r); $$('#ksp button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
   $('#kview').onclick = e => { const b = e.target.closest('button'); if (!b) return; stage.classList.remove('hide-py', 'hide-tr', 'hide-all'); if (b.dataset.v !== 'full') stage.classList.add(b.dataset.v); $$('#kview button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
   $('#kseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; whole = b.dataset.w === '1'; $$('#kseg button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (song) paintList(); };
-  $('#koff').onclick = e => { const b = e.target.closest('button'); if (!b || !song || song.tts) return; song.offset_ms = (song.offset_ms || 0) + +b.dataset.d; toast(`${t('offset')}: ${(song.offset_ms / 1000).toFixed(1)}s`); patchSong({ offset_ms: song.offset_ms }); tick(); };
-  const patchSong = p => { if (song?.id && !song.local && !song.tts && API.library) fetch('/api/songs/' + song.id, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(p) }).catch(() => {}); };
+  $('#koff').onclick = e => { const b = e.target.closest('button'); if (!b || !song || song.tts) return; song.offset_ms = (song.offset_ms || 0) + +b.dataset.d; toast(`${t('offset')}: ${(song.offset_ms / 1000).toFixed(1)}s`); tick(); };
   $('#klist').onclick = e => {
     const sb = e.target.closest('[data-start]');
-    if (sb) { const l = song.lines[+sb.dataset.start]; song.start_sec = Math.max(0, l.t - 1); patchSong({ start_sec: song.start_sec }); paintList(); P?.seek(song.start_sec + (song.offset_ms || 0) / 1000); toast(t('startSet')); return; }
+    if (sb) { const l = song.lines[+sb.dataset.start]; song.start_sec = Math.max(0, l.t - 1); paintList(); P?.seek(song.start_sec + (song.offset_ms || 0) / 1000); toast(t('startSet')); return; }
     const b = e.target.closest('.kitem'); if (!b || !song) return; const i = +b.dataset.i;
     const same = song.tts ? loop === i : loop && loop[0] === song.lines[i].t;
     $$('.kitem').forEach(x => x.classList.remove('loop'));
@@ -1339,74 +1335,56 @@ function vSing(main) {
     if (song.tts) { loop = i; stopSpeak(); ttsPlay(i); return; }
     const st = song.lines[i].t; if (st == null || !P) return; loop = [st, ends()[i]]; P.seek(st + (song.offset_ms || 0) / 1000); P.play();
   };
-  /* ---- shared library ---- */
-  const paintLib = async (q = '') => {
-    await apiReady;
-    let list = [];
-    if (API.library) { try { list = (await (await fetch('/api/songs?q=' + encodeURIComponent(q))).json()).songs || []; } catch {} }
-    const local = S.songs.map(s => ({ ...s, title: s.name || s.title, local: true }));
-    $('#songs').innerHTML = [sampleSong, ...local, ...list].map(s => `<div class="song"><button class="name" data-id="${esc(s.id)}" data-src="${s.tts ? 'tts' : s.local ? 'local' : 'lib'}"><b>${esc(s.title)}</b>${s.artist ? `<span class="muted"> · ${esc(s.artist)}</span>` : ''}${s.local ? `<span class="tag">${t('onDevice')}</span>` : ''}</button></div>`).join('') + (API.library ? '' : `<p class="muted" style="font-size:13px">${t('libOff')}</p>`);
-  };
-  $('#songs').onclick = async e => {
-    const b = e.target.closest('.name'); if (!b) return;
-    if (b.dataset.src === 'tts') return load(sampleSong);
-    if (b.dataset.src === 'local') { const s = S.songs.find(x => x.id === b.dataset.id); return load({ ...s, title: s.name, local: true }); }
-    try { const j = await (await fetch('/api/songs/' + b.dataset.id)).json(); load(j.song); stage.scrollIntoView({ behavior: 'smooth' }); } catch { toast(t('loadFail')); }
-  };
-  let lt; $('#lq').oninput = e => { clearTimeout(lt); lt = setTimeout(() => paintLib(e.target.value.trim()), 300); };
-  /* ---- find by link, name or lyrics ---- */
+  /* ---- paste a link (or a title / a few lines) → play at once ---- */
   $('#sf').onsubmit = async e => {
     e.preventDefault(); const input = $('#sq').value.trim(); if (!input) return;
-    await apiReady; const box = $('#sres');
-    if (!API.ok) { box.innerHTML = `<div class="note">${t('needServer')}</div>`; return; }
-    box.innerHTML = `<div class="note">${t('searching')}</div>`;
-    const isUrl = /^https?:\/\//.test(input);
-    const [lib, res] = await Promise.all([
-      API.library && !isUrl ? fetch('/api/songs?q=' + encodeURIComponent(input)).then(r => r.json()).then(j => j.songs || []).catch(() => []) : [],
-      fetch('/api/resolve', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ input }) }).then(r => r.json()).catch(() => ({})),
-    ]);
-    let vSel = 0, lSel = Math.max(0, (res.lyrics || []).findIndex(x => x.synced));
-    const draw = () => {
-      box.innerHTML = `${lib.length ? `<div class="rgroup"><h3>${t('inLibrary')}</h3><div class="songs">${lib.map(s => `<div class="song"><button class="name" data-lib="${esc(s.id)}"><b>${esc(s.title)}</b><span class="muted"> · ${esc(s.artist || '')}</span></button></div>`).join('')}</div></div>` : ''}
-        <div class="rgrid"><div class="rgroup"><h3>${t('pickVideo')}</h3>${(res.videos || []).length ? `<div class="vlist">${res.videos.map((v, i) => `<button class="vitem" data-v="${i}" aria-pressed="${i === vSel}">${v.thumb && /^https:\/\//.test(v.thumb) ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : '<span class="vph"></span>'}<span><b>${esc(v.title || '')}</b><span class="muted">${esc(v.channel || '')}</span></span></button>`).join('')}</div>` : `<p class="muted">${t(API.youtube ? 'noVideo' : 'ytOff')}</p>`}</div>
-        <div class="rgroup"><h3>${t('pickLyrics')}</h3>${(res.lyrics || []).length ? `<div class="vlist">${res.lyrics.map((l, i) => `<button class="vitem" data-l="${i}" aria-pressed="${i === lSel}"><span><b>${esc(l.title)}</b><span class="muted">${esc(l.artist)} · ${l.synced ? t('synced') : t('plainOnly')}</span></span></button>`).join('')}</div>` : `<p class="muted">${t('noLyrics')}</p>`}</div></div>
-        ${res.source?.url ? `<p class="muted" style="font-size:14px">${t('source')}: <a href="${esc(res.source.url)}" target="_blank" rel="noopener">${esc(res.source.title || res.source.url)}</a></p>` : ''}
-        <button class="btn" id="learnIt" ${(res.videos || []).length ? '' : 'disabled'}>${t('learnIt')}</button>`;
-      $$('[data-v]', box).forEach(b => b.onclick = () => { vSel = +b.dataset.v; draw(); });
-      $$('[data-l]', box).forEach(b => b.onclick = () => { lSel = +b.dataset.l; draw(); });
-      $$('[data-lib]', box).forEach(b => b.onclick = async () => { const j = await (await fetch('/api/songs/' + b.dataset.lib)).json(); load(j.song); box.innerHTML = ''; stage.scrollIntoView({ behavior: 'smooth' }); });
-      $('#learnIt', box)?.addEventListener('click', () => build(res, vSel, lSel, input));
-    };
-    draw();
+    await apiReady; $('#sres').innerHTML = '';
+    if (!API.ok) { sst.textContent = t('needServer'); return; }
+    sst.textContent = t('searching');
+    const res = await fetch('/api/resolve', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ input }) }).then(r => r.json()).catch(() => ({}));
+    lastRes = { res, input };
+    if (!(res.videos || []).length) { sst.textContent = t(API.youtube ? 'noVideo' : 'ytOff'); return; }
+    const li = (res.lyrics || []).findIndex(x => x.synced);
+    await build(res, 0, li >= 0 ? li : 0, input);
   };
   async function build(res, vi, li, input) {
-    const v = res.videos[vi], ly = res.lyrics?.[li]; const box = $('#sres');
-    box.innerHTML = `<div class="note">${t('preparing')}</div>`;
+    const v = res.videos[vi], ly = res.lyrics?.[li];
+    sst.textContent = t('preparing');
     let lines = ly ? parseLRC(ly.synced || ly.plain) : [];
+    let approx = false;
+    if (lines.length && lines.every(l => l.t == null) && ly?.duration) {
+      /* lyrics without timestamps: spread the lines over the song so they still scroll */
+      approx = true; const n = lines.length, s0 = Math.min(15, ly.duration * .08), span = ly.duration - s0 - 5;
+      lines.forEach((l, i) => l.t = Math.round((s0 + span * i / n) * 10) / 10);
+    }
     if (lines.length && zhT) {
-      try { const j = await (await fetch('/api/prepare', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lines, from: 'zh-Hans', to: S.ui === 'en' ? 'en' : 'vi' }) })).json(); if (j.lines?.length) lines = j.lines; } catch {}
+      try { const j = await (await fetch('/api/prepare', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lines, to: S.ui === 'en' ? 'en' : 'vi' }) })).json(); if (j.lines?.length) lines = j.lines; } catch {}
     }
     let start = lines.find(l => l.t != null)?.t ?? 0;
-    if (res.source?.kind === 'text') { /* pasted lyrics: start the 60-second segment where the pasted words appear */
+    if (res.source?.kind === 'text') {
       const goal = clean(input); let best = -1, bs = 0;
       lines.forEach((l, i) => { const s = sim(clean(l.a.replace(/=[^/]*/g, '').replace(/[\s/]/g, '')), goal.slice(0, Math.max(4, clean(l.a).length))); if (s > bs && l.t != null) { bs = s; best = i; } });
       if (best >= 0 && bs > .4) start = lines[best].t;
     }
-    const s = { title: ly?.title || cleanTitleC(v.title || ''), artist: ly?.artist || v.channel || '', platform: res.source?.platform || 'youtube', video_id: v.videoId, source_url: res.source?.url || `https://www.youtube.com/watch?v=${v.videoId}`, start_sec: Math.max(0, start - 1), offset_ms: 0, lang: zhT ? 'zh' : 'vi', lines: lines.length ? lines : [{ t: null, a: '…', b: t('noLyrics') }] };
-    if (API.library && lines.length) { try { const j = await (await fetch('/api/songs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(s) })).json(); if (j.id) { s.id = j.id; toast(t('savedShared')); } } catch {} }
-    box.innerHTML = ''; await load(s); paintLib(); stage.scrollIntoView({ behavior: 'smooth' });
+    const s = { title: ly?.title || cleanTitleC(v.title || ''), artist: ly?.artist || v.channel || '', video_id: v.videoId, start_sec: Math.max(0, start - 1), offset_ms: 0, lines: lines.length ? lines : [{ t: null, a: '…', b: t('noLyrics') }] };
+    sst.innerHTML = `${esc(s.title)}${s.artist ? ' · ' + esc(s.artist) : ''}${approx ? ' · ' + t('approxTiming') : ''} · <button class="linkbtn" id="swap">${t('wrongSong')}</button>`;
+    $('#swap').onclick = () => pickPanel(res, vi, li, input);
+    await load(s); stage.scrollIntoView({ behavior: 'smooth' });
+  }
+  function pickPanel(res, vSel, lSel, input) {
+    const box = $('#sres');
+    const draw = () => {
+      box.innerHTML = `<div class="rgrid"><div class="rgroup"><h3>${t('pickVideo')}</h3><div class="vlist">${res.videos.map((v, i) => `<button class="vitem" data-v="${i}" aria-pressed="${i === vSel}">${v.thumb && /^https:\/\//.test(v.thumb) ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : '<span class="vph"></span>'}<span><b>${esc(v.title || '')}</b><span class="muted">${esc(v.channel || '')}</span></span></button>`).join('')}</div></div>
+        <div class="rgroup"><h3>${t('pickLyrics')}</h3>${(res.lyrics || []).length ? `<div class="vlist">${res.lyrics.map((l, i) => `<button class="vitem" data-l="${i}" aria-pressed="${i === lSel}"><span><b>${esc(l.title)}</b><span class="muted">${esc(l.artist)} · ${l.synced ? t('synced') : t('plainOnly')}</span></span></button>`).join('')}</div>` : `<p class="muted">${t('noLyrics')}</p>`}</div></div>
+        <button class="btn" id="learnIt">${t('learnIt')}</button>`;
+      $$('[data-v]', box).forEach(b => b.onclick = () => { vSel = +b.dataset.v; draw(); });
+      $$('[data-l]', box).forEach(b => b.onclick = () => { lSel = +b.dataset.l; draw(); });
+      $('#learnIt', box).onclick = () => { box.innerHTML = ''; build(res, vSel, lSel, input); };
+    };
+    draw();
   }
   const cleanTitleC = x => x.replace(/[\[【(（][^\]】)）]*[\]】)）]/g, '').replace(/(official|mv|lyrics?|歌词|动态歌词)/gi, '').trim();
-  /* ---- own file ---- */
-  let fileBlob = null;
-  $('#kf').onchange = e => { fileBlob = e.target.files[0] || null; if (fileBlob && !$('#kn').value) $('#kn').value = fileBlob.name.replace(/\.[^.]+$/, ''); };
-  $('#ksave').onclick = async () => {
-    const lines = $('#kl').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/); const body = m ? m[3] : x; const [a, b = ''] = body.split('|').map(z => z.trim()); return { t: m ? +m[1] * 60 + +m[2] : null, a, b }; });
-    if (!lines.length || !fileBlob) return toast(t('needAudio'));
-    const s = { id: 's' + Date.now(), name: $('#kn').value || 'Song', lines, start_sec: 0, offset_ms: 0 };
-    await idb.set(s.id, fileBlob); S.songs.push(s); save(); paintLib(); load({ ...s, title: s.name, local: true });
-  };
-  paintLib(); load(sampleSong);
+  load(sampleSong);
 }
 
 /* ---------- progress ---------- */

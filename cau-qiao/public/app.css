@@ -544,3 +544,9 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 
 .shead{padding-bottom:20px}
 @media (max-width:720px){.pbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding-inline:4px}.pbar>*{flex:none}}
+
+.sstate{font-size:15px;margin-top:12px;min-height:22px}
+.linkbtn{border:0;background:none;color:var(--blue);padding:0;font-size:15px;text-decoration:underline;cursor:pointer;min-height:32px}
+.kitem .t ruby rt{font-size:.5em;color:var(--muted)}
+.kitem .t{line-height:2}
+.newwords .word{min-height:120px}

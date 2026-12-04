@@ -1,5 +1,6 @@
 /** Phần giao diện là trang tĩnh trong /public; Next.js chỉ lo các API ở /api. */
 const nextConfig = {
+  outputFileTracingIncludes: { '/api/prepare': ['./public/data.js', './public/hsk3.js'] },
   async rewrites() {
     return [{ source: '/', destination: '/index.html' }];
   },
