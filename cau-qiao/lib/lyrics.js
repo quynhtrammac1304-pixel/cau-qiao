@@ -35,11 +35,16 @@ export function titleCandidates(t = '', author = '') {
     const inner = m[1].replace(NOISE, ' ').trim();
     if (inner) { out.add(cjk(inner) || inner.replace(/\s{2,}/g, ' ')); }
   }
+  /* Tiêu đề kiểu "Tên tiếng Việt ♪ 伯虎说 • 伯爵 Johnny ft.唐伯虎 Annie": tách theo dấu phân cách, giữ các cụm chữ Hán */
+  for (const part of t.split(/[•·|♪~～\/\-–—【】《》「」『』\[\]()（）]|\bft\.?|\bfeat\.?/i)) {
+    const h = cjk(part.replace(NOISE, ' '));
+    if (h && h.length >= 2) out.add(h);
+  }
   const c = cleanTitle(t);
-  if (c) out.add(c);
+  if (c && /[\u3400-\u9fff]/.test(c) && c.length <= 30) out.add(c);
   const artists = new Set();
   const pre = t.split(/[【《「『\[(（\-–—|]/)[0].trim();
-  if (pre) { artists.add(cjk(pre) || pre); }
+  if (pre && /[【《「『\[]/.test(t)) { artists.add(cjk(pre) || pre); }
   if (author) { const a = author.replace(/official|channel|官方|頻道|频道|vevo|music/gi, '').trim(); if (a) artists.add(cjk(a) || a); }
   return { titles: [...out].filter(x => x && !artists.has(x)), artists: [...artists] };
 }

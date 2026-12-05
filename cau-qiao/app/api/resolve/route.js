@@ -52,7 +52,8 @@ async function findLyrics(query, source) {
   const tries = [];
   if (source.title) {
     const { titles, artists } = titleCandidates(source.title, source.author || '');
-    for (const ti of titles.slice(0, 3)) {
+    for (const ti of titles.slice(0, 4)) {
+      tries.push(searchLyrics({ q: ti }));
       for (const a of artists.slice(0, 2)) tries.push(searchLyrics({ title: ti, artist: a }));
       tries.push(searchLyrics({ q: [ti, artists[0] || ''].join(' ').trim() }));
     }
@@ -62,5 +63,10 @@ async function findLyrics(query, source) {
   if (source.author) tries.push(searchLyrics({ q: `${query} ${source.author}` }));
   const all = (await Promise.allSettled(tries)).flatMap(r => r.status === 'fulfilled' ? r.value : []);
   const seen = new Set();
-  return all.filter(x => !seen.has(x.id) && seen.add(x.id)).sort((a, b) => (b.synced ? 1 : 0) - (a.synced ? 1 : 0)).slice(0, 8);
+    const src = (source.title || query || '').toLowerCase();
+  const core = s => String(s || '').replace(/[(（\[].*$/, '').trim().toLowerCase();
+  const score = x => (x.synced ? 2 : 0) + (core(x.title) && src.includes(core(x.title)) ? 3 : 0)
+    + ((x.artist || '').split(/[\/&,、]|\s+/).some(a => a.length > 1 && src.includes(a.toLowerCase())) ? 2 : 0)
+    - (/伴奏|instrumental|无rap|dj|remix|live|翻唱|cover|制作人/i.test(x.title + ' ' + x.artist) && !/伴奏|dj|remix|live|翻唱|cover/i.test(src) ? 4 : 0);
+  return all.filter(x => !seen.has(x.id) && seen.add(x.id)).sort((a, b) => score(b) - score(a)).slice(0, 8);
 }

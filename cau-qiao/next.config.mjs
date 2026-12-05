@@ -5,7 +5,7 @@ const nextConfig = {
     return [{ source: '/', destination: '/index.html' }];
   },
   async headers() {
-    return [{ source: '/:path*.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }] }];
+    return [{ source: '/:path*.js', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] }];
   },
 };
 export default nextConfig;
