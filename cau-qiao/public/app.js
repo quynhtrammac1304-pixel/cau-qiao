@@ -122,7 +122,7 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], coachBtn: ['Ghi âm & chấm điểm', '录音打分', 'Record & score'], coachT: ['Nghe mẫu, bấm Ghi âm rồi đọc to. Đọc xong máy tự dừng và chấm từng âm tiết.', '先听示范，点“录音”后大声读。读完会自动停止并逐字打分。', 'Listen, press Record and read aloud. It stops by itself and scores each syllable.'], again: ['Ghi âm lại', '再录一次', 'Record again'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], noViVoice: ['Máy này chưa có giọng đọc tiếng Việt cho câu này. Dùng trình duyệt Edge để có giọng Việt tự nhiên.', '这台设备没有这句的越南语语音。建议用 Edge 浏览器，有自然的越南语声音。', 'No Vietnamese voice for this text on this device. Edge has natural Vietnamese voices.'], coachBtn: ['Ghi âm & chấm điểm', '录音打分', 'Record & score'], coachT: ['Nghe mẫu, bấm Ghi âm rồi đọc to. Đọc xong máy tự dừng và chấm từng âm tiết.', '先听示范，点“录音”后大声读。读完会自动停止并逐字打分。', 'Listen, press Record and read aloud. It stops by itself and scores each syllable.'], again: ['Ghi âm lại', '再录一次', 'Record again'],
   coachMiss: ['Máy không nghe ra âm này', '没听到这个音', 'Not heard'], coachTone: ['Sai thanh', '声调不对', 'Tone'], coachMark: ['Sai dấu thanh', '声调不对', 'Tone mark'], coachHeard: ['Nghe thành', '听成了', 'Heard as'], coachPitch: ['Cao độ giống', '音高像', 'Pitch sounds like'],
   coachGreat: ['Rất tốt!', '非常好！', 'Great!'], coachGood: ['Khá tốt, sửa thêm chỗ màu cam/đỏ', '不错，再改改橙色/红色的地方', 'Good — fix the orange/red parts'], coachMore: ['Cần luyện thêm: nghe mẫu chậm rồi đọc lại', '还要多练：先听慢速示范再读', 'Keep practising: listen slowly and try again'],
   coachNone: ['Máy chưa nghe được gì. Thử nói to, rõ và gần micro hơn.', '没听到声音，请大声、清楚地读。', 'Nothing was heard. Speak louder and closer to the mic.'], coachNoSR: ['Trình duyệt này không nhận dạng giọng nói, chỉ chấm được thanh điệu. Dùng Chrome hoặc Edge để chấm đầy đủ.', '这个浏览器不支持语音识别，只能看声调。请用 Chrome 或 Edge。', 'This browser has no speech recognition; only tones are checked. Use Chrome or Edge.'],
@@ -227,7 +227,21 @@ const apiReady = fetch('/api/health').then(r => r.ok ? r.json() : {}).then(j => 
 let voices = [];
 const loadVoices = () => { try { voices = speechSynthesis.getVoices(); } catch {} };
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-const voiceFor = lang => voices.find(v => v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
+/* chỉ trả về giọng đúng ngôn ngữ; ưu tiên giọng tự nhiên (Edge "Online (Natural)", Google) */
+const voiceFor = lang => { const L = lang.slice(0, 2).toLowerCase(), ok = voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(L)); return ok.find(v => /natural|online/i.test(v.name)) || ok.find(v => /google/i.test(v.name)) || ok.find(v => v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()) || ok[0] || null; };
+const goodVi = () => voices.find(v => /^vi/i.test(v.lang) && /natural|online/i.test(v.name));
+/* giọng tiếng Việt tạo sẵn (piper vi_VN-vais1000, dữ liệu VAIS-1000 CC BY 4.0) */
+let viIdx = null;
+const viIndex = () => viIdx ||= fetch('tts/vi/index.json').then(r => r.ok ? r.json() : []).then(a => new Set(a)).catch(() => new Set());
+const viNorm = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').replace(/^[\s.,!?…;:"“”'()\-–—]+|[\s.,!?…;:"“”'()\-–—]+$/g, '');
+const sha1 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 10);
+async function viClips(text) {
+  const idx = await viIndex(), k = await sha1(viNorm(text));
+  if (idx.has(k)) return [`tts/vi/${k}.mp3`];
+  const parts = viNorm(text).split(/[^a-zà-ỹđ]+/).filter(Boolean); const out = [];
+  for (const w of parts) { const kk = await sha1(w); if (!idx.has(kk)) return null; out.push(`tts/vi/${kk}.mp3`); }
+  return out.length ? out : null;
+}
 const warned = {};
 const ttsCache = new Map();
 let curAudio = null, speakToken = null;
@@ -249,7 +263,7 @@ function speak(text, opt = {}) {
     if (token !== speakToken) return;
     if (!('speechSynthesis' in window)) { toast(t('noTTS')); opt.onend?.(); return; }
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang; const v = voiceFor(lang); if (v) u.voice = v; else if (!warned[lang] && voices.length) { warned[lang] = 1; toast(t('noVoice')); }
+    u.lang = lang; const v = voiceFor(lang); if (v) u.voice = v; else if (voices.length) { toast(t(lang.startsWith('vi') ? 'noViVoice' : 'noVoice')); opt.onend?.(); return; }
     u.rate = rate * (lang.startsWith('zh') ? .9 : 1);
     const per = (lang.startsWith('zh') ? 300 : 340) / rate;
     u.onstart = () => { opt.onstart?.({ ms: null }); if (opt.mouth && opt.seq) opt.mouth.say(opt.seq, per); };
@@ -265,6 +279,23 @@ function speak(text, opt = {}) {
     a.onerror = () => browser();
     a.play().catch(() => browser());
   }).catch(browser);
+  /* tiếng Việt: giọng tự nhiên của Edge nếu có → file tạo sẵn → giọng Việt khác của máy; không bao giờ dùng giọng ngôn ngữ khác */
+  const viLocal = async () => {
+    if (goodVi()) return browser();
+    const clips = await viClips(text).catch(() => null);
+    if (token !== speakToken) return;
+    if (!clips) { if (voiceFor(lang)) return browser(); toast(t('noViVoice')); opt.onend?.(); return; }
+    let i = 0, total = 0;
+    const next = () => {
+      if (token !== speakToken) return; if (i >= clips.length) { if (curAudio) curAudio = null; opt.onend?.(); return; }
+      const a = new Audio(clips[i++]); curAudio = a; a.playbackRate = Math.max(.5, Math.min(2, rate)); a.preservesPitch = true;
+      a.onplay = () => { if (i === 1) { opt.onstart?.({ ms: null }, a); if (opt.mouth && opt.seq) { const per = (a.duration > 0 ? a.duration * 1000 / rate : 1200) / Math.max(1, clips.length > 1 ? 1 : opt.seq.length); opt.mouth.say(clips.length > 1 ? opt.seq : opt.seq, clips.length > 1 ? 340 / rate : per); } } };
+      a.onended = () => setTimeout(next, clips.length > 1 ? 40 : 0); a.onerror = () => { if (voiceFor(lang)) browser(); else opt.onend?.(); };
+      a.play().catch(() => { if (voiceFor(lang)) browser(); else opt.onend?.(); });
+    };
+    next();
+  };
+  if (lang.startsWith('vi')) { apiReady.then(() => API.tts ? server() : viLocal()); return; }
   apiReady.then(() => API.tts ? server() : browser());
 }
 const stopSpeak = () => { speakToken = null; try { speechSynthesis.cancel(); } catch {} if (curAudio) { curAudio.pause(); curAudio = null; } };
