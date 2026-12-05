@@ -636,7 +636,13 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 .trkeys{margin-top:6px}.trres{margin-top:10px;font-weight:700}.trres.ok{color:#1f9d55}.trres.mid{color:#d97706}.trres.no{color:#d14343}
 .trnotes{margin:6px 0 0 18px;font-size:15px;line-height:1.6}.trref{margin-top:8px;font-size:17px}
 .pgloss{margin:0 0 14px;font-size:15px}.pgloss summary{cursor:pointer;color:var(--muted)}.pgloss div{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.pgloss small{color:var(--muted)}
-.snav .wrap{max-width:none;padding-inline:20px;gap:2px}.snav a{padding:8px 10px}@media (max-width:1400px){.snav .xp span:last-child{display:none}}
+.snav .wrap{gap:4px;justify-content:space-between}
+.snav a{padding:8px 12px;font-size:14px}
+.snav .xp{margin-left:8px}
+.snav .xp{display:none}
+@media (max-width:1240px){.snav a{padding:8px 9px;font-size:13.5px}}
+@media (min-width:721px) and (max-width:1120px){.snav .wrap{display:grid;grid-template-columns:repeat(6,1fr);height:auto;padding-block:8px;gap:4px;overflow:visible}.snav a{padding:7px 6px;font-size:13.5px;text-align:center;white-space:nowrap}html{scroll-padding-top:150px}.pstage,#pfl{scroll-margin-top:150px}}
+.snav .wrap.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 
 /* câu hot */
 .hot{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -685,3 +691,9 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 .pstage{scroll-margin-top:112px}.pstage.flash{animation:pFlash 900ms cubic-bezier(.23,1,.32,1)}
 @keyframes pFlash{0%{box-shadow:0 0 0 0 rgba(242,107,146,.55)}100%{box-shadow:0 0 0 14px rgba(242,107,146,0)}}
 .pback{margin-bottom:10px;font-size:14px}#pfl{scroll-margin-top:112px}
+@media (max-width:720px){
+  .seg button{white-space:nowrap}
+  .toggle-en span{font-size:0}.toggle-en span::after{content:'EN';font-size:12px}
+}
+@media (max-width:420px){.brand{display:flex}.brand-logo{height:26px}.gnav .wrap{gap:8px;padding-inline:max(22px,4vw)}.seg button{padding:5px 8px;font-size:11.5px}.gnav select{padding:5px 6px}}
+@media (max-width:720px){.gnav .wrap{padding-inline:max(22px,4vw)}}
