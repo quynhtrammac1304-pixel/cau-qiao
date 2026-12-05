@@ -4,8 +4,8 @@ const H = { referer: 'https://music.163.com/', 'user-agent': 'Mozilla/5.0 (Windo
 const get = async url => { const r = await fetch(url, { headers: H, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error('netease ' + r.status); return r.json(); };
 export async function neteaseSearch(q, limit = 8) {
   if (!q) return [];
-  const j = await get('https://music.163.com/api/search/get/web?type=1&offset=0&limit=' + limit + '&s=' + encodeURIComponent(q));
-  return (j.result?.songs || []).map(s => ({ id: s.id, title: s.name, artist: (s.artists || []).map(a => a.name).join(' / '), duration: Math.round((s.duration || 0) / 1000), vip: s.fee === 1 || s.fee === 4 }));
+  const j = await get('https://music.163.com/api/cloudsearch/pc?type=1&offset=0&limit=' + limit + '&s=' + encodeURIComponent(q));
+  return (j.result?.songs || []).map(s => ({ id: s.id, title: s.name, artist: (s.ar || s.artists || []).map(a => a.name).join(' / '), duration: Math.round((s.dt || s.duration || 0) / 1000), vip: s.fee === 1 || s.fee === 4 }));
 }
 export async function neteaseLyric(id) {
   const j = await get(`https://music.163.com/api/song/lyric?id=${encodeURIComponent(id)}&lv=1&kv=1&tv=-1`);
