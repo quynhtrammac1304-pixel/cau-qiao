@@ -41,10 +41,10 @@ export async function POST(req) {
 
   const query = cleanTitle(source.title || raw);
   const [videos, lyrics] = await Promise.all([
-    source.videoId ? Promise.resolve([]) : searchVideos(query + (source.kind === 'text' ? ' 歌词' : '')).catch(() => []),
+    searchVideos(query + (source.kind === 'text' || source.videoId ? ' 歌词' : '')).catch(() => []),
     findLyrics(query, source).catch(() => []),
   ]);
-  if (source.videoId) videos.unshift({ videoId: source.videoId, title: source.title, channel: source.author });
+  if (source.videoId) { for (let i = videos.length - 1; i >= 0; i--) if (videos[i].videoId === source.videoId) videos.splice(i, 1); videos.unshift({ videoId: source.videoId, title: source.title, channel: source.author }); }
   return json({ source, query, videos, lyrics });
 }
 

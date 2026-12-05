@@ -600,3 +600,5 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 .qfb{margin-top:8px;font-weight:600}.qfb .good{color:#1f9d55}.qfb .badt{color:#d14343}
 .qres{display:grid;gap:4px;margin:8px 0;font-size:14px}.qres .ok{color:#1f9d55}.qres .bad{color:#d14343}
 @media (max-width:900px){.rgrid{grid-template-columns:1fr}.vids{grid-template-columns:repeat(3,1fr)}}
+
+.ytoff{padding:18px;border-radius:18px;background:var(--chip);display:grid;gap:10px;justify-items:start;font-size:15px;line-height:1.55}

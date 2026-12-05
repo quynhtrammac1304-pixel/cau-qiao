@@ -38,7 +38,7 @@ const L = {
   streak: ['ngày liên tiếp', '天连续', 'day streak'],
   heroZh: ['Tiếng Trung, bắt đầu từ âm đầu tiên.', '从第一个音开始学中文。', 'Chinese, from the very first sound.'],
   heroVi: ['Tiếng Việt, bắt đầu từ âm đầu tiên.', '越南语，从第一个音开始。', 'Vietnamese, from the very first sound.'],
-  leadZh: ['Pinyin, bốn thanh điệu và 200 từ sơ cấp (HSK 1–3), có khẩu hình miệng cho từng âm. Khoảng 60% từ đã có sẵn trong đầu bạn dưới dạng Hán-Việt.', '拼音、四个声调和 200 个初级词（HSK 1–3），每个音都有口型演示。', 'Pinyin, four tones and 200 beginner words (HSK 1–3), with a mouth animation for every sound.'],
+  leadZh: ['Pinyin, bốn thanh điệu và 1000 từ HSK 3.0 cấp 1–3, có khẩu hình miệng cho từng âm và chấm điểm phát âm. Khoảng 60% từ đã có sẵn trong đầu bạn dưới dạng Hán-Việt.', '拼音、四个声调和 HSK 3.0 一至三级 1000 词，每个音都有口型演示和发音打分。', 'Pinyin, four tones and 200 beginner words (HSK 1–3), with a mouth animation for every sound.'],
   leadVi: ['29 chữ cái, 6 thanh điệu và 200 từ sơ cấp, có khẩu hình miệng cho từng âm.', '29 个字母、6 个声调和 200 个初级词，每个音都有口型演示。大部分汉越词你一听就懂。', '29 letters, six tones and 200 beginner words, with a mouth animation for every sound.'],
   start: ['Bắt đầu với phát âm', '从发音开始', 'Start with sounds'], cont: ['Ôn thẻ hôm nay', '复习今天的卡片', 'Review today\'s cards'],
   wotd: ['Từ của hôm nay', '今日一词', 'Word of the day'],
@@ -135,7 +135,9 @@ const L = {
   synced: ['có mốc thời gian', '带时间轴', 'synced'], plainOnly: ['chỉ có lời', '无时间轴', 'plain'], noLyrics: ['Không tìm thấy lời. Thử dán tên bài kèm ca sĩ, hoặc vài câu lời bài hát.', '没找到歌词。试试输入歌名加歌手，或粘贴几句歌词。', 'No lyrics found.'],
   noVideo: ['Không tìm thấy video.', '没找到视频。', 'No video found.'], ytOff: ['Máy chủ chưa có khóa YouTube API.', '服务器缺少 YouTube API 密钥。', 'YouTube API key missing.'],
   source: ['Nguồn', '来源', 'Source'], learnIt: ['Học bài này', '学这首歌', 'Learn this song'], savedShared: ['Đã lưu vào kho chung', '已存入公共曲库', 'Saved to the shared library'],
-  ytFail: ['Không tải được trình phát YouTube.', '无法加载 YouTube 播放器。', 'YouTube player failed to load.'], loadFail: ['Không mở được bài này.', '无法打开这首歌。', 'Could not open this song.'], bgFile: ['Ảnh nền (tùy chọn)', '背景图片（可选）', 'Background image (optional)'], more: ['Thêm', '更多', 'More'],
+  ytFail: ['Không tải được trình phát YouTube.', '无法加载 YouTube 播放器。', 'YouTube player failed to load.'], ytTryNext: ['Video này không cho phát trên web khác, đang thử video khác của bài…', '这个视频不允许外部播放，正在换一个…', 'This video cannot be embedded, trying another…'],
+  ytOffP: ['Không phát được video ở đây (video chặn phát trên web khác, hoặc mạng không vào được YouTube). Bạn mở nhạc ở tab/app khác rồi bấm ▶ cùng lúc: lời vẫn chạy theo đồng hồ, chỉnh khớp bằng nút Khớp nhịp.', '这里无法播放视频（视频禁止外部播放，或网络无法访问 YouTube）。请在别的标签页/应用播放音乐，同时点 ▶，歌词按时间滚动，可用“对齐节奏”调整。', 'The video cannot play here (embedding blocked or YouTube unreachable). Play the music elsewhere and press ▶ at the same time; lyrics follow a clock — use Sync to align.'],
+  openYT: ['Mở trên YouTube ↗', '在 YouTube 打开 ↗', 'Open on YouTube ↗'], ytOff2: ['Không phát được video — chuyển sang chạy lời theo đồng hồ', '无法播放视频，已改为按时间滚动歌词', 'Video unavailable — lyrics now follow a clock'], loadFail: ['Không mở được bài này.', '无法打开这首歌。', 'Could not open this song.'], bgFile: ['Ảnh nền (tùy chọn)', '背景图片（可选）', 'Background image (optional)'], more: ['Thêm', '更多', 'More'],
   lyricsHelp: ['Mỗi dòng một câu: [00:12.5] 我=tôi / 来不及=không kịp | bản dịch cả câu. Cụm từ tách bằng " / ", nghĩa sau dấu "=". Bỏ trống nghĩa thì máy tự tra trong từ điển. Chưa có mốc thời gian thì gõ lời rồi dùng "Bấm nhịp".', '每行一句：[00:12.5] xin chào=你好 / tôi=我 | 整句翻译。词组用 " / " 分开，"=" 后写意思。没有时间轴就只写歌词，再用"打拍子"。', 'One line each: [00:12.5] lyric | translation.'],
   startAt: ['Bắt đầu từ giây', '从第几秒开始', 'Start at second'], saveSong: ['Lưu bài', '保存', 'Save'],
   tapTime: ['Bấm nhịp', '打拍子', 'Tap timing'], tapHelp: ['Nhạc phát, mỗi lần một dòng bắt đầu thì nhấn "Dòng tiếp", phím cách, hoặc chạm vào khung hát trên điện thoại.', '音乐播放时，每句开始按"下一句"或空格键。', 'Press Next line or Space as each line starts.'],
@@ -1295,11 +1297,35 @@ function vSing(main) {
   const saveOff = () => { try { localStorage.setItem(offKey(), String(song.offset_ms || 0)); } catch {} };
   const offS = () => (song?.offset_ms || 0) / 1000;
   /* ---- players ---- */
+  let lastBuild = null, ytErrShown = false;
   const ytPlayer = async (videoId, start) => {
-    const YT = await loadYT(); $('#kvid').hidden = false; $('#kvid').innerHTML = '<div id="ytp"></div>';
-    return new Promise(res => {
-      const yp = new YT.Player('ytp', { videoId, playerVars: { playsinline: 1, rel: 0, start: Math.floor(start), controls: 1 }, events: { onReady: () => res(wrapYT(yp)), onStateChange: e => { if (e.data === 1) { $('#kp').innerHTML = ICON.stop; tick(); } else if (e.data === 2 || e.data === 0) $('#kp').innerHTML = ICON.play; } } });
+    const YT = await Promise.race([loadYT(), new Promise((_, rej) => setTimeout(() => rej(new Error('yt-timeout')), 9000))]);
+    $('#kvid').hidden = false; $('#kvid').innerHTML = '<div id="ytp"></div>';
+    return new Promise((res, rej) => {
+      const to = setTimeout(() => rej(new Error('yt-timeout')), 12000);
+      const yp = new YT.Player('ytp', { videoId, playerVars: { playsinline: 1, rel: 0, start: Math.floor(start), controls: 1 }, events: {
+        onReady: () => { clearTimeout(to); res(wrapYT(yp)); },
+        onError: e => { clearTimeout(to); onYtError(e.data, videoId); },
+        onStateChange: e => { if (e.data === 1) { $('#kp').innerHTML = ICON.stop; tick(); } else if (e.data === 2 || e.data === 0) $('#kp').innerHTML = ICON.play; } } });
     });
+  };
+  /* video không cho nhúng / bị xóa: thử video khác cùng bài; hết video thì chạy lời theo đồng hồ */
+  const onYtError = (code, videoId) => {
+    if (!alive || !lastBuild) return;
+    const { res, vi, li, input } = lastBuild, nextI = res.videos.findIndex((v, i) => i > vi && v.videoId !== videoId);
+    if ([2, 5, 100, 101, 150, 153].includes(code) && nextI >= 0) { toast(t('ytTryNext')); build(res, nextI, li, input); return; }
+    useClock(videoId);
+  };
+  const useClock = videoId => {
+    if (!song) return; P?.destroy();
+    $('#kvid').hidden = false;
+    $('#kvid').innerHTML = `<div class="ytoff"><p>${t('ytOffP')}</p>${videoId ? `<a class="btn soft sm" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(videoId)}">${t('openYT')}</a>` : ''}</div>`;
+    let t0 = 0, acc = (song.start_sec || 0), run = false, rate = 1;
+    P = { play: () => { if (!run) { run = true; t0 = performance.now(); $('#kp').innerHTML = ICON.stop; tick(); } }, pause: () => { if (run) { acc += (performance.now() - t0) / 1000 * rate; run = false; $('#kp').innerHTML = ICON.play; } },
+      time: () => acc + (run ? (performance.now() - t0) / 1000 * rate : 0), seek: x => { acc = x; t0 = performance.now(); }, rate: r => { if (run) { acc += (performance.now() - t0) / 1000 * rate; t0 = performance.now(); } rate = r; },
+      paused: () => !run, duration: () => 0, destroy: () => { run = false; } };
+    if (!ytErrShown) { ytErrShown = true; toast(t('ytOff2')); }
+    tick();
   };
   const wrapYT = yp => ({ play: () => yp.playVideo(), pause: () => yp.pauseVideo(), time: () => yp.getCurrentTime?.() || 0, seek: s => yp.seekTo(s, true), rate: r => yp.setPlaybackRate(r), paused: () => yp.getPlayerState?.() !== 1, duration: () => yp.getDuration?.() || 0, destroy: () => { try { yp.destroy(); } catch {} } });
   /* ---- timing loop ---- */
@@ -1329,7 +1355,7 @@ function vSing(main) {
     $('#kvid').hidden = true; paintList(); showLine(-1);
     let saved = null; try { saved = localStorage.getItem('cq-off:' + s.video_id); } catch {}
     if (saved != null) s.offset_ms = +saved || 0;
-    if (s.video_id) P = await ytPlayer(s.video_id, Math.max(0, (s.start_sec || 0) + offS())).catch(() => { toast(t('ytFail')); return null; });
+    if (s.video_id) P = await ytPlayer(s.video_id, Math.max(0, (s.start_sec || 0) + offS())).catch(() => { useClock(s.video_id); return P; });
     /* video re-uploads often cut or add a few seconds of intro: guess the shift from the two lengths */
     if (P && saved == null && s.lyDur && s.lines.some(l => l.t != null)) {
       let vd = 0; for (let k = 0; k < 20 && !(vd = P.duration()); k++) await new Promise(r => setTimeout(r, 150));
@@ -1379,6 +1405,7 @@ function vSing(main) {
     await build(res, 0, li >= 0 ? li : 0, input);
   };
   async function build(res, vi, li, input) {
+    lastBuild = { res, vi, li, input };
     const v = res.videos[vi], ly = res.lyrics?.[li];
     sst.textContent = t('preparing');
     let lines = ly ? parseLRC(ly.synced || ly.plain) : [];

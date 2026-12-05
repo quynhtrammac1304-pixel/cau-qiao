@@ -2,7 +2,7 @@
 (() => {
   const q = new URLSearchParams(location.search).get('skin');
   try { if (q) localStorage.setItem('cq-skin', q); } catch {}
-  let skin = q; try { skin ||= localStorage.getItem('cq-skin'); } catch {}
+  let skin = q; try { skin ||= localStorage.getItem('cq-skin'); } catch {} skin ||= 'pastel';
   if (skin !== 'pastel') return;
   document.documentElement.dataset.skin = 'pastel';
   const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap'; document.head.append(f);

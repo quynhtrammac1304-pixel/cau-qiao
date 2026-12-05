@@ -89,7 +89,10 @@
 @keyframes pop{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}
 
 /* dark stages (karaoke, shadow viewer) → oải hương nhạt */
-:root[data-skin=pastel] .stage,:root[data-skin=pastel] .kstage{background:linear-gradient(170deg,#f3ecff,#e9f6f1)!important;color:var(--ink)!important}
+:root[data-skin=pastel] .stage{background:linear-gradient(170deg,#f3ecff,#e9f6f1)!important;color:var(--ink)!important}
+:root[data-skin=pastel] .kstage{background:linear-gradient(180deg,#cbb8ef 0%,#e9c3e0 34%,#f8cfd6 52%,#ffe6c8 66%)}
+:root[data-skin=pastel] .ksky path{fill:#a8d8c8;opacity:.85}:root[data-skin=pastel] .ksky path:nth-of-type(2){fill:#8fcab4}:root[data-skin=pastel] .ksky path:nth-of-type(3){fill:#c9b8e8}
+:root[data-skin=pastel] .kmark{background:rgba(244,167,185,.6)}:root[data-skin=pastel] .kw.sung .kh{color:#4a3b3b}
 :root[data-skin=pastel] .stage .speed button,:root[data-skin=pastel] .kbar .speed button{color:var(--ink)}
 :root[data-skin=pastel] .stage .icon-btn{background:#fff;color:var(--ink)}
 
@@ -115,3 +118,15 @@
 :root[data-skin=pastel] .hero h1 .w:nth-child(4n+1){color:#e46f93}
 :root[data-skin=pastel] .tile.parch::after{height:44px}
 @media (max-width:860px){:root[data-skin=pastel] .hero>div:last-child::before{left:-10px;top:-24px}:root[data-skin=pastel] .hero>div:last-child::after{right:-6px}}
+
+:root[data-skin=pastel] .tabs button[aria-pressed=true]{background:var(--peach);color:#fff}
+:root[data-skin=pastel] .ksky rect{fill:#bfe3d6}
+:root[data-skin=pastel] .ksky #kw stop:nth-child(1){stop-color:#bfe3d6}:root[data-skin=pastel] .ksky #kw stop:nth-child(2){stop-color:#d9eef0}:root[data-skin=pastel] .ksky #kw stop:nth-child(3){stop-color:#c9b8e8}
+:root[data-skin=pastel] .ksky rect{fill:url(#kw)}
+:root[data-skin=pastel] .kbar{background:rgba(255,255,255,.78);box-shadow:var(--shadow)}
+:root[data-skin=pastel] .kbar .speed{background:var(--chip)}
+:root[data-skin=pastel] .kbar .speed button{color:var(--ink)}
+:root[data-skin=pastel] .kbar .speed button[aria-pressed=true]{background:#fff;color:var(--blue)}
+:root[data-skin=pastel] .ktime{color:var(--ink)}
+:root[data-skin=pastel] .kcard{background:rgba(255,255,255,.82)}
+:root[data-skin=pastel] .kchip{background:rgba(255,255,255,.9)}
