@@ -637,3 +637,23 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 .trnotes{margin:6px 0 0 18px;font-size:15px;line-height:1.6}.trref{margin-top:8px;font-size:17px}
 .pgloss{margin:0 0 14px;font-size:15px}.pgloss summary{cursor:pointer;color:var(--muted)}.pgloss div{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.pgloss small{color:var(--muted)}
 .snav .wrap{max-width:none;padding-inline:20px;gap:2px}.snav a{padding:8px 10px}@media (max-width:1400px){.snav .xp span:last-child{display:none}}
+
+/* câu hot */
+.hot{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.hotc{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 8px 24px -14px rgba(120,60,60,.35);transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.hotc:hover{transform:translateY(-2px)}}
+.hot-art{height:132px;display:grid;place-items:center;font-size:64px;letter-spacing:-6px;background:radial-gradient(circle at 30% 25%,hsl(var(--h) 90% 94%),hsl(var(--h) 70% 82%) 70%);position:relative}
+.hot-art::after{content:'';position:absolute;inset:auto 18px 12px auto;width:44px;height:44px;border-radius:50%;background:hsl(calc(var(--h) + 40) 80% 90% / .8);z-index:0}
+.hot-b{padding:16px 18px 18px;display:grid;gap:6px}
+.hot-w{all:unset;cursor:pointer;font-size:26px;font-weight:800;color:var(--ink)}.hot-r{color:var(--muted);font-size:14px}.hot-m{margin:0;font-size:16px}
+.hot-ex{all:unset;cursor:pointer;display:grid;gap:2px;padding:10px 12px;border-radius:14px;background:hsl(var(--h) 80% 97%);font-size:16px}.hot-ex small{color:var(--muted);font-size:13px}
+/* chữ Hán kể chuyện */
+.etys{margin-top:14px}.ety-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:8px}.ety-row.big{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.ety{background:#fff;border-radius:20px;padding:14px;box-shadow:0 6px 18px -12px rgba(120,60,60,.3)}.ety p{margin:8px 0 0;font-size:15px;line-height:1.55}
+.ety-k{font-size:12px;font-weight:700;color:#d9668b;letter-spacing:.02em}
+.ety-pic{height:120px;display:flex;align-items:center;justify-content:center;gap:10px}.ety-pic i{font-style:normal;color:var(--muted);font-size:22px}
+.ety-pic svg{width:110px;height:110px;fill:none;stroke:#c8956b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:etyDraw 1.6s ease-out forwards;width:92px;height:92px;background:#fdf6ee;border-radius:16px}
+.ety-ch{font-size:72px;line-height:1;color:#d9668b;opacity:0;animation:etyIn .5s ease-out 1.5s forwards}
+@keyframes etyDraw{to{stroke-dashoffset:0}}@keyframes etyIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ety-pic svg{animation:none;stroke-dashoffset:0}.ety-ch{animation:none;opacity:1}}
+.ety-eq{height:120px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:40px}.ety-eq i{font-style:normal;color:var(--muted);font-size:26px}.ety-eq b{color:#d9668b;font-size:52px}

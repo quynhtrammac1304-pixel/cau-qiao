@@ -122,7 +122,7 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], advIntro: ['Phó bản cao cấp: mỗi bài là một đoạn văn theo chủ đề — luyện dịch (gợi ý ẩn, lật dần) và shadowing cả đoạn ở mục Shadowing › Cao cấp.', '高级副本：每篇是一段主题文章——可做翻译练习（提示先隐藏，逐个翻开），也可在“跟读 › 高级”里整段跟读。', 'Advanced: topic passages for translation and shadowing.'], advLv: ['Cao cấp (HSK 5–9)', '高级（HSK 5–9）', 'Advanced'], advShort: ['Cao cấp', '高级', 'Advanced'], autoNext: ['Tự sang bài tiếp', '自动播放下一篇', 'Auto-next'], nextIn: ['bài tiếp theo sau 2 giây…', '2 秒后播放下一篇……', 'next in 2s…'], glossT: ['Từ vựng của bài', '本篇词汇', 'Glossary'], translate: ['Dịch viết Trung Việt / Việt Trung', '中越 / 越中笔译', 'Translation'], trT: ['Dịch viết Trung Việt / Việt Trung', '中越 / 越中笔译', 'Translation practice'], trP: ['Dịch câu và đoạn văn hai chiều. Từ gợi ý được ẩn, bí thì lật dần từng thẻ. Nộp bài là chấm ngay: chỉ chỗ thiếu, cấu trúc nên dùng, giải thích và bản dịch mẫu.', '句子和段落双向翻译。提示词先隐藏，写不出来时再一张张翻开。提交后立即批改：指出遗漏、应该用的结构、解释和参考译文。', 'Translate both ways; hints are hidden until you flip them; instant marking with explanations.'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], hotP: ['Mỗi lần bạn quay lại là một bộ câu mới. Chạm vào từ hoặc câu ví dụ để nghe.', '每次回来都会换一组新词。点词语或例句听发音。', 'A new set every session. Tap to listen.'], hotMore: ['Đổi bộ khác', '换一组', 'Show more'], etyT: ['Chữ Hán kể chuyện', '汉字的故事', 'Character stories'], etyP: ['Chữ Hán bắt đầu từ hình vẽ. Xem nét vẽ cổ biến thành chữ, hoặc ghép các bộ phận thành chữ mới — nhớ nét lâu hơn nhiều.', '汉字从图画开始。看古老的图画怎样变成今天的字，或者部件怎样组成新字。', 'See how pictures became characters.'], advIntro: ['Phó bản cao cấp: mỗi bài là một đoạn văn theo chủ đề — luyện dịch (gợi ý ẩn, lật dần) và shadowing cả đoạn ở mục Shadowing › Cao cấp.', '高级副本：每篇是一段主题文章——可做翻译练习（提示先隐藏，逐个翻开），也可在“跟读 › 高级”里整段跟读。', 'Advanced: topic passages for translation and shadowing.'], advLv: ['Cao cấp (HSK 5–9)', '高级（HSK 5–9）', 'Advanced'], advShort: ['Cao cấp', '高级', 'Advanced'], autoNext: ['Tự sang bài tiếp', '自动播放下一篇', 'Auto-next'], nextIn: ['bài tiếp theo sau 2 giây…', '2 秒后播放下一篇……', 'next in 2s…'], glossT: ['Từ vựng của bài', '本篇词汇', 'Glossary'], translate: ['Dịch viết Trung Việt / Việt Trung', '中越 / 越中笔译', 'Translation'], trT: ['Dịch viết Trung Việt / Việt Trung', '中越 / 越中笔译', 'Translation practice'], trP: ['Dịch câu và đoạn văn hai chiều. Từ gợi ý được ẩn, bí thì lật dần từng thẻ. Nộp bài là chấm ngay: chỉ chỗ thiếu, cấu trúc nên dùng, giải thích và bản dịch mẫu.', '句子和段落双向翻译。提示词先隐藏，写不出来时再一张张翻开。提交后立即批改：指出遗漏、应该用的结构、解释和参考译文。', 'Translate both ways; hints are hidden until you flip them; instant marking with explanations.'],
   trHsk2T: ['30 câu dịch Việt → Trung (HSK 2) — mỗi lần 10 câu', '越译汉 30 句（HSK 2）——每次 10 句', '30 Vietnamese → Chinese sentences (HSK 2)'], trHowZh: ['Gõ bản dịch tiếng Trung (chữ Hán) dưới từng câu, rồi bấm Nộp bài ở cuối trang.', '在每句下面写出中文译文，然后点页面最下方的“提交”。', 'Type your Chinese translation under each sentence, then submit.'], trHowVi: ['Gõ bản dịch tiếng Việt (có dấu) dưới từng câu, rồi bấm Nộp bài ở cuối trang.', '在每句下面写出越南语译文（带声调），然后点页面最下方的“提交”。', 'Type your Vietnamese translation under each sentence, then submit.'],
   trHints: ['Từ vựng & cấu trúc gợi ý', '提示词与结构', 'Hints'], trHintsP: ['Đang ẩn. Chạm vào từng thẻ để lật khi bí.', '已隐藏。写不出来时点一张卡片翻开。', 'Hidden — tap a card to reveal.'], trShowAll: ['Lật hết', '全部翻开', 'Reveal all'], trStruct: ['Gợi ý cấu trúc', '结构提示', 'Structure hint'],
   trPhZh: ['Bản dịch tiếng Trung…', '中文译文……', 'Chinese translation…'], trPhVi: ['Bản dịch tiếng Việt…', '越南语译文……', 'Vietnamese translation…'], trSubmit: ['Nộp bài', '提交', 'Submit'], trEmpty: ['Chưa làm câu này.', '这句还没写。', 'Not answered.'],
@@ -635,9 +635,26 @@ function vHome(main) {
     <div class="bridge">${FALSE_FRIENDS.slice(0, 4).map(f => `<div><span class="han">${esc(f.zh)}</span><span class="m">${esc(f.py)} · ${t('hv')}: ${esc(f.hv)}</span><span class="m">${t('ffLooks')}: ${esc(f.trap)}</span><span style="color:#fff">${t('ffReal')}: ${esc(f.real)}</span></div>`).join('')}</div>
   </div></section>
   <section class="tile parch"><div class="wrap">
-    <div class="head"><h2>${t('hot')}</h2></div>
-    <div class="words">${SLANG.map(s => `<button class="word" data-say="${esc(s[0])}" data-lang="zh-CN"><span class="w han">${esc(s[0])}</span><span class="r">${esc(s[1])}</span><span class="m">${esc(S.ui === 'en' ? s[3] : s[2])}</span></button>`).join('')}</div>
-  </div></section>`;
+    <div class="head"><div><h2>${t('hot')}</h2><p class="lead" style="margin-top:10px">${t('hotP')}</p></div><button class="btn soft sm" id="hotMore">${t('hotMore')}</button></div>
+    <div class="hot" id="hotG"></div>
+  </div></section>
+  ${isZh() ? `<section class="tile light"><div class="wrap">
+    <div class="head"><div><h2>${t('etyT')}</h2><p class="lead" style="margin-top:10px">${t('etyP')}</p></div><button class="btn soft sm" id="etyMore">${t('hotMore')}</button></div>
+    <div class="ety-row big" id="etyG"></div>
+  </div></section>` : ''}`;
+  /* mỗi phiên làm việc một bộ mới; bấm "Đổi bộ khác" để xem tiếp */
+  const sess = k => { try { let v = sessionStorage.getItem(k); if (v == null) { v = String(Math.random() * 1e9 | 0); sessionStorage.setItem(k, v); } return +v; } catch { return Date.now(); } };
+  const seeded = (arr, seed) => { let x = seed || 1; const r = () => (x = (x * 16807) % 2147483647) / 2147483647; const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const HOT = isZh() ? (window.SLANG_ZH || []) : (window.SLANG_VI || []); let hotPage = 0; const hotOrder = seeded(HOT, sess('cq-hot'));
+  const drawHot = () => { const n = 6, L = hotOrder.slice(hotPage * n % HOT.length).concat(hotOrder).slice(0, n);
+    $('#hotG').innerHTML = L.map(x => isZh()
+      ? `<article class="hotc" style="--h:${x[6]}"><div class="hot-art" aria-hidden="true">${x[5]}</div><div class="hot-b"><button class="hot-w han" data-say="${esc(x[0])}" data-lang="zh-CN">${esc(x[0])}</button><span class="hot-r">${esc(x[1])}</span><p class="hot-m">${esc(S.ui === 'zh' ? x[1] : x[2])}</p><button class="hot-ex" data-say="${esc(x[3])}" data-lang="zh-CN"><span class="han">${esc(x[3])}</span><small>${esc(x[4])}</small></button></div></article>`
+      : `<article class="hotc" style="--h:${x[6]}"><div class="hot-art" aria-hidden="true">${x[5]}</div><div class="hot-b"><button class="hot-w" data-say="${esc(x[0])}" data-lang="vi-VN">${esc(x[0])}</button><span class="hot-r">${esc(x[1])}</span><p class="hot-m han">${esc(x[2])}</p><button class="hot-ex" data-say="${esc(x[3])}" data-lang="vi-VN"><span>${esc(x[3])}</span><small class="han">${esc(x[4])}</small></button></div></article>`).join('');
+    $$('#hotG [data-say]').forEach(b => b.onclick = () => speak(b.dataset.say, { lang: b.dataset.lang })); };
+  drawHot(); $('#hotMore').onclick = () => { hotPage++; drawHot(); };
+  if (isZh()) { const ET = seeded(Object.keys(window.ETYMO || {}), sess('cq-ety')); let ep = 0;
+    const drawEty = () => { $('#etyG').innerHTML = ET.slice(ep * 4 % ET.length).concat(ET).slice(0, 4).map(etyCard).join(''); };
+    drawEty(); $('#etyMore').onclick = () => { ep++; drawEty(); }; }
   const play = r => { speak(wText(w), { rate: r }); mouthless(); };
   const mouthless = () => {};
   $('#wotdP').onclick = () => play(S.rate); $('#wotdSl').onclick = () => play(.6); $('#wotdA').onclick = () => addCard(w);
@@ -794,6 +811,13 @@ function radHTML(zh) {
   if (!cs.length) return '';
   return `<div class="rads"><b class="rads-t">${t('radicals')}</b>${cs.map(c => { const [r, dec, ety] = CHAR_INFO[c]; const n = RADICAL_NAMES[r] || {}; return `<div class="rad"><span class="han rc">${esc(c)}</span><div><button class="rbtn" data-rad="${esc(r)}"><span class="han">${esc(r)}</span> ${t('radical')} ${esc(S.ui === 'zh' ? (n.zh || r + '部') : n.hv || r)}${S.ui === 'zh' ? '' : ` · ${esc(n.m || '')}`}</button><div class="muted rd2">${t('structure')}: ${structText(dec)}${ety && S.ui === 'en' ? ' · ' + esc(ety) : ''}</div></div></div>`; }).join('')}</div>`;
 }
+/* chữ Hán kể chuyện */
+const ETYK = { p: ['Tượng hình', '象形', 'Pictograph'], i: ['Hội ý', '会意', 'Compound ideograph'], s: ['Hình thanh', '形声', 'Phono-semantic'], z: ['Chỉ sự', '指事', 'Indicative'] };
+const etyCard = c => { const e = window.ETYMO?.[c]; if (!e) return ''; const L = ETYK[e.k];
+  const pic = e.d ? `<div class="ety-pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${e.d}" pathLength="1"/></svg><i>→</i><span class="ety-ch han">${esc(c)}</span></div>`
+    : `<div class="ety-eq han">${e.parts.map(x => `<span>${esc(x)}</span>`).join('<i>+</i>')}<i>=</i><b>${esc(c)}</b></div>`;
+  return `<div class="ety"><span class="ety-k">${esc(L[UI()] || L[0])}${S.ui === 'zh' ? '' : ' · ' + L[1]}</span>${pic}<p>${esc(S.ui === 'zh' ? e.zh : e.vi)}</p></div>`; };
+function etyHTML(zh) { const cs = [...new Set([...zh])].filter(c => window.ETYMO?.[c]); return cs.length ? `<div class="etys"><b class="rads-t">${t('etyT')}</b><div class="ety-row">${cs.map(etyCard).join('')}</div></div>` : ''; }
 let pendingQuery = '';
 function openWord(w) {
   const ex = SENTENCES.find(s => s[0].includes(w.zh) && (isZh() || s[2].toLowerCase().includes(w.vi.split(',')[0].toLowerCase()))) || SENTENCES.find(s => s[0].includes(w.zh));
@@ -809,7 +833,7 @@ function openWord(w) {
         ${w.hv ? `<dt>${t('hv')}</dt><dd>${esc(w.hv)}</dd>` : ''}
         ${ex ? `<dt>${t('example')}</dt><dd><button class="btn soft sm" id="dEx" style="text-align:left;height:auto;padding:8px 14px;white-space:normal">${isZh() ? `<span class="han">${esc(ex[0])}</span>` : esc(ex[2])}</button><div class="muted" style="font-size:14px;margin-top:6px">${esc(isZh() ? ex[1] + ' · ' + (S.ui === 'en' ? ex[3] : ex[2]) : ex[0] + ' · ' + ex[1])}</div></dd>` : ''}
       </dl>
-      ${radHTML(w.zh)}
+      ${etyHTML(w.zh)}${radHTML(w.zh)}
       <div class="mouths" id="dM"></div>
       <div class="ctrl" style="margin-top:14px"><button class="icon-btn play" id="dP" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="dSl" aria-label="${t('slow')}">${ICON.slow}</button><button class="btn" id="dAdd">${t('addCard')}</button><button class="btn soft" id="dCoach">${ICON.mic.replace('<svg', '<svg width="18" height="18"')} ${t('coachBtn')}</button></div>
     </div></div>`);
