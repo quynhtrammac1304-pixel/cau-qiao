@@ -122,7 +122,13 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], noViVoice: ['Máy này chưa có giọng đọc tiếng Việt cho câu này. Dùng trình duyệt Edge để có giọng Việt tự nhiên.', '这台设备没有这句的越南语语音。建议用 Edge 浏览器，有自然的越南语声音。', 'No Vietnamese voice for this text on this device. Edge has natural Vietnamese voices.'], coachBtn: ['Ghi âm & chấm điểm', '录音打分', 'Record & score'], coachT: ['Nghe mẫu, bấm Ghi âm rồi đọc to. Đọc xong máy tự dừng và chấm từng âm tiết.', '先听示范，点“录音”后大声读。读完会自动停止并逐字打分。', 'Listen, press Record and read aloud. It stops by itself and scores each syllable.'], again: ['Ghi âm lại', '再录一次', 'Record again'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], viLessonsP: ['Giáo trình tiếng Việt cho người Trung Quốc: 9 bài ngữ âm, 12 bài sơ cấp (theo khung VSL 1) và 10 bài trung cấp (theo khung VSL 3). Giải thích bằng tiếng Trung, có so sánh với tiếng Trung.', '给中文母语者的越南语教程：9 课语音、12 课初级（参照 VSL 1）、10 课中级（参照 VSL 3）。用中文讲解，并与汉语对比。', 'Vietnamese for Chinese speakers: 9 pronunciation units, 12 beginner (VSL 1 outline) and 10 intermediate lessons (VSL 3 outline).'],
+  vsZh: ['So với tiếng Trung:', '与汉语对比：', 'Compared with Chinese:'], lsNoteZh: ['Lưu ý cho người Trung', '给中国学习者的提示', 'Notes for Chinese speakers'],
+  hwT: ['Bài tập về nhà', '课后作业', 'Homework'], hwP: ['Đề mới mỗi lần làm, tạo từ chính từ vựng, mẫu câu và ngữ pháp của bài: chọn nghĩa, nghe chọn, điền từ, sắp xếp câu, chọn câu dịch đúng, tự gõ từ. Chấm ngay sau mỗi câu.', '每次都是新题，来自本课的词汇、句型和语法：选意思、听音选词、填空、排序、选正确翻译、写词。每题立即批改。', 'A fresh set each time, built from this lesson: meanings, listening, cloze, word order, translation and typing — marked instantly.'],
+  hwBest: ['Điểm cao nhất', '最高分', 'Best score'], hwStart: ['Làm bài tập', '开始做作业', 'Start homework'], hwAgain: ['Làm đề khác', '再做一套', 'Try another set'], hwShort: ['BTVN', '作业', 'HW'], hwFinish: ['Xem kết quả', '看结果', 'See result'],
+  hwMean: ['Từ này nghĩa là gì?', '这个词是什么意思？', 'What does this mean?'], hwListen: ['Nghe và chọn từ đúng', '听音，选出正确的词', 'Listen and choose'], hwCloze: ['Chọn từ điền vào chỗ trống', '选词填空', 'Fill in the blank'], hwTrans: ['Chọn câu dịch đúng', '选出正确的翻译', 'Choose the correct translation'], hwOrder: ['Sắp xếp thành câu đúng (chạm vào câu đang ghép để làm lại)', '把词语排成正确的句子（点答案区可重来）', 'Put the words in order (tap the answer to reset)'],
+  hwTypeZh: ['Gõ từ tiếng Trung (chữ Hán hoặc pinyin không dấu)', '写出这个词（汉字或不带声调的拼音）', 'Type the Chinese word (characters or toneless pinyin)'], hwTypeVi: ['Gõ từ tiếng Việt (có dấu)', '写出越南语（要带声调符号）', 'Type the Vietnamese word (with tone marks)'], hwMarks: ['Gần đúng rồi — chỉ sai hoặc thiếu dấu thanh.', '差一点——只是声调符号写错或漏了。', 'Almost — only the tone marks are off.'],
+  answerIs: ['Đáp án:', '答案：', 'Answer:'], hwGreat: ['Xuất sắc! Bạn đã nắm vững bài này.', '太棒了！这一课你已经掌握了。', 'Excellent!'], hwOk: ['Khá tốt. Xem lại các câu sai rồi làm đề khác.', '不错。看看错题，再做一套。', 'Good — review and try another set.'], hwMore: ['Nên học lại bài rồi làm đề khác.', '建议复习本课后再做一套。', 'Review the lesson and try again.'], noViVoice: ['Máy này chưa có giọng đọc tiếng Việt cho câu này. Dùng trình duyệt Edge để có giọng Việt tự nhiên.', '这台设备没有这句的越南语语音。建议用 Edge 浏览器，有自然的越南语声音。', 'No Vietnamese voice for this text on this device. Edge has natural Vietnamese voices.'], coachBtn: ['Ghi âm & chấm điểm', '录音打分', 'Record & score'], coachT: ['Nghe mẫu, bấm Ghi âm rồi đọc to. Đọc xong máy tự dừng và chấm từng âm tiết.', '先听示范，点“录音”后大声读。读完会自动停止并逐字打分。', 'Listen, press Record and read aloud. It stops by itself and scores each syllable.'], again: ['Ghi âm lại', '再录一次', 'Record again'],
   coachMiss: ['Máy không nghe ra âm này', '没听到这个音', 'Not heard'], coachTone: ['Sai thanh', '声调不对', 'Tone'], coachMark: ['Sai dấu thanh', '声调不对', 'Tone mark'], coachHeard: ['Nghe thành', '听成了', 'Heard as'], coachPitch: ['Cao độ giống', '音高像', 'Pitch sounds like'],
   coachGreat: ['Rất tốt!', '非常好！', 'Great!'], coachGood: ['Khá tốt, sửa thêm chỗ màu cam/đỏ', '不错，再改改橙色/红色的地方', 'Good — fix the orange/red parts'], coachMore: ['Cần luyện thêm: nghe mẫu chậm rồi đọc lại', '还要多练：先听慢速示范再读', 'Keep practising: listen slowly and try again'],
   coachNone: ['Máy chưa nghe được gì. Thử nói to, rõ và gần micro hơn.', '没听到声音，请大声、清楚地读。', 'Nothing was heard. Speak louder and closer to the mic.'], coachNoSR: ['Trình duyệt này không nhận dạng giọng nói, chỉ chấm được thanh điệu. Dùng Chrome hoặc Edge để chấm đầy đủ.', '这个浏览器不支持语音识别，只能看声调。请用 Chrome 或 Edge。', 'This browser has no speech recognition; only tones are checked. Use Chrome or Edge.'],
@@ -538,7 +544,7 @@ function paintTabs() {
   };
 }
 const paintXP = () => { const n = $('#xpN'); if (n) n.textContent = S.xp; };
-const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; return ROUTES.includes(h) ? h : 'home'; };
+const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-') || h.startsWith('hw-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; return ROUTES.includes(h) ? h : 'home'; };
 
 $('#modeSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1304,8 +1310,9 @@ const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = (s - m 
 /* ---------- lessons (curriculum) ---------- */
 let LP = null, LPH = null, pendingTalk = null, pendingPassage = null;
 function vLessons(main) {
+  if (location.hash.startsWith('#hw-')) return vHomework(main, location.hash.slice(4));
   const id = location.hash.startsWith('#lesson-') ? location.hash.slice(8) : null;
-  if (!isZh()) { main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('lessons')}</h1><p>${t('viCourseSoon')}</p></div><a class="btn" href="#words">${t('words')}</a></div>`; return; }
+  if (!isZh()) return vLessonsVi(main, id);
   const L = id && LESSONS_ZH.find(x => x.id === id);
   S.done ||= {};
   if (!L) {
@@ -1324,6 +1331,7 @@ function vLessons(main) {
     ${L.note ? `<section class="lsec"><h2>${t('lsNote')}</h2><div class="tips">${L.note.map(([h, x]) => `<div><b>${esc(h)}</b><p>${esc(x)}</p></div>`).join('')}</div></section>` : ''}
     ${L.go ? `<section class="lsec"><a class="btn ghost" href="#${L.go}">${t('goSounds')}</a></section>` : ''}
     ${dlg || psg ? `<section class="lsec"><h2>${t('lsApply')}</h2><div class="ctrl">${dlg ? `<button class="btn ghost" id="goTalk">${t('talk')}: ${esc(dlg.t)}</button>` : ''}${psg ? `<button class="btn ghost" id="goRead">${t('shadow')}: ${esc(psg.t)}</button>` : ''}</div></section>` : ''}
+    ${hwCard(L)}
     <section class="lsec"><h2>${t('lsPractice')}</h2><div class="ctrl">${['flash', 'match', 'listen', 'tone', 'write', 'speak'].map(x => `<button class="btn soft" data-ex="${x}">${t(EXS().find(e => e[0] === x)[1])}</button>`).join('')}</div>
       <button class="btn" id="ldone" style="margin-top:20px">${S.done[L.id] ? '✓ ' + t('lessonDone') : t('markDone')}</button></section></div>`;
   $$('.word', main).forEach(b => b.onclick = () => openWord(V.find(w => w.id === b.dataset.id)));
@@ -1334,6 +1342,100 @@ function vLessons(main) {
   $('#goRead')?.addEventListener('click', () => { pendingPassage = psg.id; S.seen.shMode = 'long'; location.hash = 'shadow'; });
   $$('[data-ex]', main).forEach(b => b.onclick = () => { LP = words; LPH = L.phrases.concat(L.grammar.flatMap(g => g.ex.filter(e => !/[a-z]/i.test(e[0])))).map(p => ({ zh: p[0], vi: p[1], en: '' })); pendingEx = b.dataset.ex; location.hash = 'practice'; });
   $('#ldone').onclick = () => { S.done[L.id] = !S.done[L.id]; if (S.done[L.id]) addXP(30); save(); render(); };
+}
+
+/* ---------- giáo trình tiếng Việt (cho người Trung) ---------- */
+function vLessonsVi(main, id) {
+  const LS = window.LESSONS_VI || [], L = id && LS.find(x => x.id === id);
+  S.done ||= {}; S.hw ||= {};
+  if (!L) {
+    main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('lessons')}</h1><p>${t('viLessonsP')}</p></div>
+      ${(window.COURSE_LEVELS?.vi || []).map(L0 => { const ls = LS.filter(x => String(x.lv) === L0.id); return `<p class="group-t">${esc(L0.name)}${ls.length ? '' : ` · <span class="muted">${t('soon')}</span>`}</p>${ls.length ? `<div class="lgrid">${ls.map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.t.split(':')[0])}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t.replace(/^[^:]+:\s*/, ''))}</b><span class="lmeta">${x.vocab.length} ${t('wordsN')} · ${x.grammar.length} ${t('grammarN')}${S.hw[x.id] != null ? ` · ${t('hwShort')} ${S.hw[x.id]}%` : ''}</span></a>`).join('')}</div>` : ''}`; }).join('')}</div>`;
+    return;
+  }
+  const dlg = L.talk && DIALOGUES.concat(window.DIALOGUES_MORE || []).find(d => d.id === L.talk);
+  const viSay = s => `<button class="sline" data-v="${esc(s[0])}"><span class="t">${colorVi(s[0])}</span><span class="s han">${esc(s[1])}</span></button>`;
+  main.innerHTML = `<div class="page wrap lesson">
+    <a class="btn soft sm" href="#lessons">‹ ${t('lessons')}</a>
+    <div class="page-head" style="margin-top:18px"><h1>${esc(L.t)}</h1><p class="han" style="font-size:20px;color:var(--ink)">${esc(L.tz)}</p><p class="han">${esc(L.goal)}</p></div>
+    <section class="lsec"><h2>${t('lsWords')}</h2><div class="words">${L.vocab.map(([v, z]) => `<button class="word" data-v="${esc(v)}"><span class="w">${colorVi(v)}</span><span class="m han">${esc(z)}</span></button>`).join('')}</div></section>
+    <section class="lsec"><h2>${t('lsPhrases')}</h2><div class="slist">${L.phrases.map(p => `<div class="srow">${viSay(p)}<button class="icon-btn cbtn" data-coach="${esc(p[0])}" data-mean="${esc(p[1])}" aria-label="${t('coachBtn')}">${ICON.mic.replace('<svg', '<svg width="18" height="18"')}</button></div>`).join('')}</div></section>
+    <section class="lsec"><h2>${t('lsGrammar')}</h2><div class="gram">${L.grammar.map(g => `<div class="gcard"><h3>${esc(g.p)}</h3><p class="han">${esc(g.zh)}</p>${g.cmp ? `<p class="gcmp han"><b>${t('vsZh')}</b> ${esc(g.cmp)}</p>` : ''}<div class="slist">${g.ex.map(e => `<div class="srow">${viSay(e)}<button class="icon-btn cbtn" data-coach="${esc(e[0])}" data-mean="${esc(e[1])}" aria-label="${t('coachBtn')}">${ICON.mic.replace('<svg', '<svg width="18" height="18"')}</button></div>`).join('')}</div></div>`).join('')}</div></section>
+    ${L.note ? `<section class="lsec"><h2>${t('lsNoteZh')}</h2><div class="tips">${L.note.map(([h, x]) => `<div><b class="han">${esc(h)}</b><p class="han">${esc(x)}</p></div>`).join('')}</div></section>` : ''}
+    ${L.go ? `<section class="lsec"><a class="btn ghost" href="#${L.go}">${t('goSounds')}</a></section>` : ''}
+    ${dlg ? `<section class="lsec"><h2>${t('lsApply')}</h2><button class="btn ghost" id="goTalk">${t('talk')}: ${esc(S.ui === 'zh' ? dlg.tz : dlg.t)}</button></section>` : ''}
+    ${hwCard(L)}
+    <section class="lsec"><button class="btn" id="ldone">${S.done[L.id] ? '✓ ' + t('lessonDone') : t('markDone')}</button></section></div>`;
+  $$('[data-v]', main).forEach(b => b.onclick = () => speak(b.dataset.v, { lang: 'vi-VN' }));
+  $$('[data-coach]', main).forEach(b => b.onclick = () => openCoach(b.dataset.coach, b.dataset.mean));
+  $('#goTalk')?.addEventListener('click', () => { pendingTalk = dlg.id; location.hash = 'talk'; });
+  $('#ldone').onclick = () => { S.done[L.id] = !S.done[L.id]; if (S.done[L.id]) addXP(30); save(); render(); };
+}
+const hwCard = L => `<section class="lsec hwcard card"><h2>${t('hwT')}</h2><p class="muted">${t('hwP')}</p>${S.hw?.[L.id] != null ? `<p style="margin-top:6px">${t('hwBest')}: <b>${S.hw[L.id]}%</b></p>` : ''}<a class="btn" href="#hw-${L.id}" style="margin-top:12px">${t(S.hw?.[L.id] != null ? 'hwAgain' : 'hwStart')}</a></section>`;
+
+/* ---------- bài tập về nhà: tạo từ chính nội dung bài, mỗi lần làm một đề mới ---------- */
+function vHomework(main, id) {
+  const zhC = !!(window.LESSONS_ZH || []).find(x => x.id === id), L = zhC ? LESSONS_ZH.find(x => x.id === id) : (window.LESSONS_VI || []).find(x => x.id === id);
+  if (!L) { location.hash = 'lessons'; return; }
+  const lang = zhC ? 'zh-CN' : 'vi-VN';
+  /* cặp [mục tiêu, nghĩa] */
+  const words = zhC ? L.words.map(z => V.find(w => w.zh === z)).filter(Boolean).map(w => [w.zh, S.ui === 'en' ? w.en : w.vi, w.py]) : L.vocab.map(([v, z]) => [v, z]);
+  const sents = (zhC ? L.phrases.concat(L.grammar.flatMap(g => g.ex.filter(e => /^[㐀-鿿]/.test(e[0])))) : L.phrases.concat(L.grammar.flatMap(g => g.ex))).filter(p => p[0] && p[1] && !/[|]/.test(p[0]));
+  const grammarOf = s => L.grammar.find(g => g.ex.some(e => e[0] === s[0]));
+  const showT = s => zhC ? ruby(s) : colorVi(s), cls = zhC ? 'han' : '';
+  const tokensOf = s => zhC ? [...new Intl.Segmenter('zh', { granularity: 'word' }).segment(s.replace(/[，。？！、,.!?]/g, ''))].filter(x => x.isWordLike).map(x => x.segment) : s.replace(/[,.!?…]/g, '').split(/\s+/).filter(Boolean);
+  const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[\s，。？！、,.!?…'"“”]/g, '');
+  const Q = [];
+  const W = shuffle(words), Sx = shuffle(sents);
+  W.slice(0, 3).forEach(w => Q.push({ k: 'mean', w }));
+  W.slice(3, 5).forEach(w => Q.push({ k: 'listen', w }));
+  Sx.filter(s => words.some(w => s[0].includes(w[0]) && w[0].length < s[0].length)).slice(0, 2).forEach(s => Q.push({ k: 'cloze', s, w: words.filter(w => s[0].includes(w[0]) && w[0].length < s[0].length).sort((a, b) => b[0].length - a[0].length)[0] }));
+  Sx.filter(s => tokensOf(s[0]).length >= 3 && tokensOf(s[0]).length <= 9).slice(0, 2).forEach(s => Q.push({ k: 'order', s }));
+  Sx.slice(2, 4).forEach(s => Q.push({ k: 'trans', s }));
+  W.slice(5, 7).forEach(w => Q.push({ k: 'type', w }));
+  const quiz = shuffle(Q).slice(0, 12);
+  let i = 0, score = 0;
+  const head = () => `<a class="btn soft sm" href="#lesson-${L.id}">‹ ${esc(zhC ? L.t : (S.ui === 'zh' ? L.tz : L.t))}</a><div class="page-head" style="margin-top:14px"><h1>${t('hwT')}</h1><p>${t('hwP')}</p></div><div class="hwbar"><i style="width:${i / quiz.length * 100}%"></i></div><p class="muted" style="margin:6px 0 14px">${i + 1} / ${quiz.length}</p>`;
+  const finish = () => {
+    const pct = Math.round(score / quiz.length * 100); S.hw ||= {}; S.hw[L.id] = Math.max(S.hw[L.id] || 0, pct); addXP(pct >= 80 ? 25 : 10); save();
+    main.innerHTML = `<div class="page wrap">${head().replace(/<div class="hwbar">.*$/s, '')}<div class="card hwdone"><b class="${pct >= 80 ? 'g' : pct >= 50 ? 'm' : 'b'}">${pct}%</b><p>${t(pct >= 80 ? 'hwGreat' : pct >= 50 ? 'hwOk' : 'hwMore')}</p><div class="ctrl" style="justify-content:center;margin-top:14px"><button class="btn" id="again">${t('hwAgain')}</button><a class="btn soft" href="#lesson-${L.id}">${t('lessons')}</a></div></div></div>`;
+    $('#again').onclick = () => vHomework(main, id);
+  };
+  const feedback = (ok, right, extra = '') => {
+    if (ok) score++;
+    const g = extra;
+    $('#hwfb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'no'}"><b>${ok ? t('right') : t('wrong')}</b> ${ok ? '' : `<span class="${cls}">${esc(right)}</span>`}${g}</div><button class="btn" id="hwn">${t(i + 1 < quiz.length ? 'next' : 'hwFinish')}</button>`;
+    $$('#hwq button, #hwq input').forEach(x => { if (x.id !== 'hwn') x.disabled = true; });
+    $('#hwn').onclick = () => { i++; i < quiz.length ? show() : finish(); }; $('#hwn').focus();
+  };
+  const why = s => { const g = s && grammarOf(s); return g ? `<p class="hwwhy"><b>${esc(g.p)}</b> · <span class="${zhC ? '' : 'han'}">${esc(zhC ? g.vi : g.zh)}</span></p>` : ''; };
+  const mc = (prompt, opts, right, onDone, sayIt) => {
+    $('#hwq').innerHTML = `${prompt}<div class="hwopts">${opts.map((o, k) => `<button class="btn soft" data-k="${k}">${o.html}</button>`).join('')}</div><div id="hwfb"></div>`;
+    $$('#hwq [data-k]').forEach(b => b.onclick = () => { const k = +b.dataset.k, ok = k === right; b.classList.add(ok ? 'ok' : 'bad'); $(`#hwq [data-k="${right}"]`).classList.add('ok'); onDone(ok); sayIt?.(); });
+  };
+  function show() {
+    const q = quiz[i]; main.innerHTML = `<div class="page wrap hw">${head()}<div class="card hwq" id="hwq"></div></div>`;
+    const others = (pool, cur, n, f) => pick(pool.filter(x => f(x) !== f(cur)), n);
+    if (q.k === 'mean') { const ops = shuffle([q.w, ...others(words, q.w, 3, x => x[1])]); mc(`<p class="prompt">${t('hwMean')}</p><div class="big ${cls}" style="font-size:40px">${showT(q.w[0])}</div>`, ops.map(o => ({ html: `<span class="${zhC ? '' : 'han'}">${esc(o[1])}</span>` })), ops.indexOf(q.w), ok => feedback(ok, q.w[1]), () => speak(q.w[0], { lang })); }
+    if (q.k === 'listen') { const ops = shuffle([q.w, ...others(words, q.w, 3, x => x[0])]); mc(`<p class="prompt">${t('hwListen')}</p><button class="icon-btn play" id="hwp">${ICON.play}</button>`, ops.map(o => ({ html: `<span class="${cls}">${esc(o[0])}</span>` })), ops.indexOf(q.w), ok => feedback(ok, q.w[0] + ' · ' + q.w[1])); $('#hwp').onclick = () => speak(q.w[0], { lang }); setTimeout(() => speak(q.w[0], { lang }), 300); }
+    if (q.k === 'cloze') { const blank = q.s[0].replace(q.w[0], '＿＿'), ops = shuffle([q.w, ...others(words, q.w, 3, x => x[0])]); mc(`<p class="prompt">${t('hwCloze')}</p><div class="${cls}" style="font-size:26px;line-height:1.7">${esc(blank)}</div><p class="muted ${zhC ? '' : 'han'}">${esc(q.s[1])}</p>`, ops.map(o => ({ html: `<span class="${cls}">${esc(o[0])}</span>` })), ops.indexOf(q.w), ok => feedback(ok, q.s[0], why(q.s)), () => speak(q.s[0], { lang })); }
+    if (q.k === 'trans') { const ops = shuffle([q.s, ...others(sents, q.s, 2, x => x[0])]); mc(`<p class="prompt">${t('hwTrans')}</p><div class="${zhC ? '' : 'han'}" style="font-size:22px">${esc(q.s[1])}</div>`, ops.map(o => ({ html: `<span class="${cls}">${esc(o[0])}</span>` })), ops.indexOf(q.s), ok => feedback(ok, q.s[0], why(q.s)), () => speak(q.s[0], { lang })); }
+    if (q.k === 'order') {
+      const toks = tokensOf(q.s[0]); let pickd = [];
+      $('#hwq').innerHTML = `<p class="prompt">${t('hwOrder')}</p><p class="${zhC ? '' : 'han'}" style="font-size:19px">${esc(q.s[1])}</p><div class="hwans ${cls}" id="hwa"></div><div class="hwtoks ${cls}" id="hwt">${shuffle(toks.map((x, k) => [x, k])).map(([x, k]) => `<button class="btn soft" data-k="${k}">${esc(x)}</button>`).join('')}</div><button class="btn" id="hwc">${t('check')}</button><div id="hwfb"></div>`;
+      $('#hwt').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; pickd.push(+b.dataset.k); b.disabled = true; $('#hwa').innerHTML += `<span>${esc(toks[+b.dataset.k])}</span>`; };
+      $('#hwa').onclick = () => { pickd = []; $('#hwa').innerHTML = ''; $$('#hwt button').forEach(x => x.disabled = false); };
+      $('#hwc').onclick = () => { const ok = norm(pickd.map(k => toks[k]).join('')) === norm(toks.join('')); feedback(ok, q.s[0], why(q.s)); speak(q.s[0], { lang }); };
+    }
+    if (q.k === 'type') {
+      $('#hwq').innerHTML = `<p class="prompt">${t(zhC ? 'hwTypeZh' : 'hwTypeVi')}</p><div class="${zhC ? '' : 'han'}" style="font-size:24px">${esc(q.w[1])}</div><form id="hwf" class="chatf" style="margin-top:12px"><input id="hwi" autocomplete="off" class="${cls}" lang="${zhC ? 'zh' : 'vi'}"><button class="btn sm">${t('check')}</button></form><div id="hwfb"></div>`;
+      $('#hwi').focus();
+      $('#hwf').onsubmit = e => { e.preventDefault(); const v = $('#hwi').value; const py = q.w[2] ? norm(q.w[2]).normalize('NFD').replace(/[̀-ͯ]/g, '') : ''; const vv = norm(v).normalize('NFD').replace(/[̀-ͯ]/g, '');
+        const ok = norm(v) === norm(q.w[0]) || (zhC && py && vv === py); const near = !zhC && !ok && vv === norm(q.w[0]).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd') ;
+        feedback(ok, q.w[0] + (q.w[2] ? ' · ' + q.w[2] : ''), near ? `<p class="hwwhy">${t('hwMarks')}</p>` : ''); speak(q.w[0], { lang }); };
+    }
+  }
+  show();
 }
 
 /* ---------- learn to sing ---------- */
