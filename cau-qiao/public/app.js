@@ -49,7 +49,7 @@ const L = {
   mPractice: ['11 dạng bài: thẻ nhớ, nối từ, nghe, thanh điệu, tìm lỗi, viết…', '11 种练习：卡片、连线、听力、声调、找错、书写……', '11 exercise types.'],
   mTalk: ['24 tình huống đời sống: khám bệnh, ngân hàng, thuê nhà, phỏng vấn… có nhập vai.', '24 个生活场景：看病、银行、租房、面试……可角色扮演。', '24 everyday situations with role play.'],
   mLessons: ['13 bài từ đầu đến HSK 3: từ vựng, mẫu câu, ngữ pháp, hội thoại.', '13 课，从零到 HSK 3：词汇、句型、语法、会话。', '13 lessons up to HSK 3.'],
-  lessonsP: ['Học theo thứ tự. Mỗi bài có từ vựng, mẫu câu, ngữ pháp, rồi áp dụng vào hội thoại và luyện tập.', '按顺序学习。每课包括词汇、句型、语法，再用到会话和练习中。', 'Study in order: words, phrases, grammar, then use them.'],
+  lessonsP: ['Theo chuẩn HSK 3.0 cấp 1–3 (1000 từ). Học 4 bài ngữ âm trước, rồi học theo thứ tự. Mỗi bài có từ vựng, mẫu câu, ngữ pháp kèm so sánh với tiếng Việt, rồi áp dụng vào hội thoại và luyện tập.', '按 HSK 3.0 一至三级（1000 词）编写。先学 4 课语音，再按顺序学习。每课包括词汇、句型、语法（附与越南语对比），再用到会话和练习中。', 'Study in order: words, phrases, grammar, then use them.'],
   viCourseSoon: ['Giáo trình tiếng Việt cho người Trung đang được soạn. Trong lúc chờ, bạn học từ vựng và giao tiếp.', '面向中国人的越南语课程正在编写中，先从词汇和会话开始吧。', 'The Vietnamese course is being written.'],
   wordsN: ['từ', '词', 'words'], grammarN: ['điểm ngữ pháp', '个语法点', 'grammar points'], lsWords: ['Từ vựng', '生词', 'Words'], lsPhrases: ['Mẫu câu thường gặp', '常用句', 'Key phrases'], lsGrammar: ['Ngữ pháp', '语法', 'Grammar'], lsApply: ['Áp dụng', '运用', 'Use it'], lsPractice: ['Luyện tập bài này', '本课练习', 'Practise this lesson'], markDone: ['Đánh dấu đã học xong', '标记为已学完', 'Mark as done'], lessonDone: ['Đã học xong', '已学完', 'Done'],
   mShadow: ['Nghe, nhại theo, ghi âm và so với bản gốc ở tốc độ chậm.', '慢速跟读、录音并与原音对比。', 'Listen, repeat, record and compare.'],
@@ -117,7 +117,7 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'], syncHint: ['Video này khác bản gốc. Nếu lời chạy lệch, bấm Khớp nhịp rồi chạm vào câu ca sĩ đang hát.', '这个视频和原版不同。歌词不同步的话，点“对齐节奏”，再点歌手正在唱的那句。', 'This video differs from the original. If the lyrics drift, press Sync and tap the line being sung.'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], phonetics: ['Ngữ âm (học trước)', '语音（先学）', 'Pronunciation (start here)'], vsVi: ['So với tiếng Việt:', '与越南语对比：', 'Compared with Vietnamese:'], lsNote: ['Lưu ý cho người Việt', '给越南学习者的提示', 'Notes for Vietnamese learners'], goSounds: ['Luyện với hình miệng ở mục Phát âm ›', '去“发音”练习 ›', 'Practise in Pronunciation ›'], rulesN: ['quy tắc', '条规则', 'rules'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'], syncHint: ['Video này khác bản gốc. Nếu lời chạy lệch, bấm Khớp nhịp rồi chạm vào câu ca sĩ đang hát.', '这个视频和原版不同。歌词不同步的话，点“对齐节奏”，再点歌手正在唱的那句。', 'This video differs from the original. If the lyrics drift, press Sync and tap the line being sung.'],
   lineHelp: ['Chạm một dòng để nghe và lặp lại dòng đó. Nút cờ đặt đoạn 60 giây bắt đầu từ dòng ấy. Lời chạy sớm hay muộn thì chỉnh ±0.5s.', '点击一行可循环播放；旗子按钮把 60 秒片段设为从该行开始；歌词快慢可用 ±0.5s 调整。', 'Tap a line to loop it; the flag sets the 60-second part to start there; use ±0.5s if lyrics drift.'],
   setStart: ['Bắt đầu đoạn học từ dòng này', '从这一行开始', 'Start the part here'], startSet: ['Đã đặt điểm bắt đầu', '已设置起点', 'Start point set'],
   library: ['Kho bài hát chung', '公共曲库', 'Shared library'], libSearch: ['Tìm trong kho…', '在曲库中搜索…', 'Search the library…'], onDevice: ['trên máy', '本机', 'on device'],
@@ -147,7 +147,7 @@ const L = {
   noSR: ['Trình duyệt chưa hỗ trợ nhận diện giọng nói. Dùng Chrome hoặc Edge.', '浏览器不支持语音识别，请用 Chrome 或 Edge。', 'Speech recognition needs Chrome or Edge.'],
   listening: ['Đang nghe…', '正在听…', 'Listening…'],
   foot: ['Cầu · 桥: học Trung ⇄ Việt sơ cấp. Tiến độ lưu trên trình duyệt này.', '桥 · Cầu：中越双向初级学习。进度保存在本浏览器。', 'Cầu · 桥: beginner Chinese ⇄ Vietnamese.'],
-  topic: { greet: ['Chào hỏi', '问候', 'Greetings'], people: ['Con người', '人物', 'People'], family: ['Gia đình', '家庭', 'Family'], num: ['Số đếm', '数字', 'Numbers'], shop: ['Mua sắm', '购物', 'Shopping'], food: ['Ăn uống', '饮食', 'Food'], place: ['Địa điểm', '地点', 'Places'], time: ['Thời gian', '时间', 'Time'], thing: ['Đồ vật', '事物', 'Things'], verb: ['Động từ', '动词', 'Verbs'], adj: ['Tính từ', '形容词', 'Adjectives'], q: ['Từ để hỏi', '疑问词', 'Questions'] },
+  topic: { greet: ['Chào hỏi', '问候', 'Greetings'], people: ['Con người', '人物', 'People'], family: ['Gia đình', '家庭', 'Family'], num: ['Số đếm', '数字', 'Numbers'], shop: ['Mua sắm', '购物', 'Shopping'], food: ['Ăn uống', '饮食', 'Food'], place: ['Địa điểm', '地点', 'Places'], time: ['Thời gian', '时间', 'Time'], thing: ['Đồ vật', '事物', 'Things'], verb: ['Động từ', '动词', 'Verbs'], adj: ['Tính từ', '形容词', 'Adjectives'], q: ['Từ để hỏi', '疑问词', 'Questions'], hsk: ['Từ HSK 3.0', 'HSK 3.0 词汇', 'HSK 3.0 words'] },
   shapeHint: {
     lips: ['Hai môi khép lại rồi bật ra.', '双唇闭合后打开。', 'Lips close, then release.'],
     f: ['Răng trên chạm nhẹ môi dưới, hơi thoát ra qua khe.', '上齿轻触下唇，气流从缝中出来。', 'Top teeth on lower lip.'],
@@ -174,12 +174,25 @@ const tt = (group, k) => (L[group][k] || [k])[UI()];
 
 /* ---------- vocab ---------- */
 const V = VOCAB_RAW.trim().split('\n').map(l => { const [zh, py, vi, en, hv, lv, topic, pic] = l.split('|'); return { id: zh, zh, py, vi, en, hv, lv: +lv, topic, pic }; });
+/* + 1000 từ HSK 3.0 cấp 1–3 (chỉ dùng cho khóa tiếng Trung). Âm Hán-Việt ghép từ âm từng chữ đã biết. */
+(() => {
+  if (!window.HSK3_RAW) return;
+  const hvChar = {};
+  for (const w of V) { const h = (w.hv || '').trim().split(/\s+/); if (h.length === [...w.zh].length) [...w.zh].forEach((c, i) => hvChar[c] ||= h[i]); }
+  const have = new Set(V.map(w => w.zh));
+  for (const [lv, txt] of Object.entries(HSK3_RAW)) for (const l of txt.trim().split('\n')) {
+    const [zh, py, , vi] = l.split('|'); if (!zh || have.has(zh)) continue; have.add(zh);
+    const hv = [...zh].every(c => hvChar[c]) ? [...zh].map(c => hvChar[c]).join(' ') : '';
+    V.push({ id: zh, zh, py, vi, en: vi, hv, lv: +lv, topic: 'hsk', pic: '', ext: true });
+  }
+})();
+const VV = () => S.mode === 'zh' ? V : V.filter(w => !w.ext);
 const isZh = () => S.mode === 'zh';
 const LANG = () => isZh() ? 'zh-CN' : 'vi-VN';
 const wText = w => isZh() ? w.zh : w.vi;
 const gloss = w => isZh() ? (S.ui === 'en' ? w.en : w.vi) : (S.ui === 'en' ? w.en : w.zh);
 const showEn = () => S.en && S.ui !== 'en';
-const levelPool = () => LP || (S.lv === 'all' ? V : V.filter(w => w.lv === +S.lv));
+const levelPool = () => LP || (S.lv === 'all' ? VV() : VV().filter(w => w.lv === +S.lv));
 
 /* ---------- text rendering ---------- */
 const pyAll = s => { try { return pinyinPro.pinyin(s, { type: 'all', toneSandhi: true }); } catch { return [...s].map(c => ({ origin: c, pinyin: '', num: 0, isZh: false })); } };
@@ -522,7 +535,7 @@ function vHome(main) {
       <h1>${t(isZh() ? 'heroZh' : 'heroVi')}</h1>
       <p class="lead">${t(isZh() ? 'leadZh' : 'leadVi')}</p>
       <div class="cta"><a class="btn" href="#sounds">${t('start')}</a><a class="btn ghost" href="#practice" data-flash>${t('cont')}</a></div>
-      <div class="facts"><div><b>${V.length}</b>${t('fWords')}</div><div><b>${dueWords(V).length}</b>${t('fDue')}</div><div><b>${learned(V).length}</b>${t('fLearned')}</div></div>
+      <div class="facts"><div><b>${VV().length}</b>${t('fWords')}</div><div><b>${dueWords(VV()).length}</b>${t('fDue')}</div><div><b>${learned(VV()).length}</b>${t('fLearned')}</div></div>
     </div>
     <div class="wotd">
       <span class="k">${t('wotd')}</span>
@@ -659,7 +672,7 @@ function pitchOf(buf, sr) {
 
 function vWords(main) {
   let topic = 'all', q = pendingQuery; pendingQuery = '';
-  const topics = [...new Set(V.map(w => w.topic))];
+  const topics = [...new Set(VV().map(w => w.topic))];
   main.innerHTML = `<div class="page wrap">
     <div class="page-head"><h1>${t('words')}</h1></div>
     <div class="filters"><input class="search" type="search" id="wq" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(q)}">
@@ -1166,17 +1179,19 @@ function vLessons(main) {
   S.done ||= {};
   if (!L) {
     main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('lessons')}</h1><p>${t('lessonsP')}</p></div>
-      ${[1, 2, 3].map(lv => `<p class="group-t">${t('level')} ${lv}</p><div class="lgrid">${LESSONS_ZH.filter(x => x.lv === lv).map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.tz)}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t)}</b><span class="muted">${esc(x.goal)}</span><span class="lmeta">${x.words.length} ${t('wordsN')} · ${x.grammar.length} ${t('grammarN')}</span></a>`).join('')}</div>`).join('')}</div>`;
+      ${[0, 1, 2, 3].map(lv => `<p class="group-t">${lv ? t('level') + ' ' + lv : t('phonetics')}</p><div class="lgrid">${LESSONS_ZH.filter(x => x.lv === lv).map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.tz)}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t)}</b><span class="muted">${esc(x.goal)}</span><span class="lmeta">${x.words.length} ${t('wordsN')} · ${x.grammar.length} ${x.lv ? t('grammarN') : t('rulesN')}</span></a>`).join('')}</div>`).join('')}</div>`;
     return;
   }
   const words = L.words.map(z => V.find(w => w.zh === z)).filter(Boolean);
-  const dlg = L.talk && DIALOGUES.find(d => d.id === L.talk), psg = L.read && PASSAGES.find(p => p.id === L.read);
+  const dlg = L.talk && DIALOGUES.concat(window.DIALOGUES_MORE || []).find(d => d.id === L.talk), psg = L.read && PASSAGES.find(p => p.id === L.read);
   main.innerHTML = `<div class="page wrap lesson">
     <a class="btn soft sm" href="#lessons">‹ ${t('lessons')}</a>
     <div class="page-head" style="margin-top:18px"><h1>${esc(L.t)}</h1><p class="han" style="font-size:20px;color:var(--ink)">${ruby(L.tz)}</p><p>${esc(L.goal)}</p></div>
     <section class="lsec"><h2>${t('lsWords')}</h2><div class="words">${words.map(w => `<button class="word" data-id="${esc(w.id)}"><span class="w">${big(w)}</span><span class="r">${reading(w)}</span><span class="m">${esc(gloss(w))}</span>${w.hv ? `<span class="hv">${t('hv')} · ${esc(w.hv)}</span>` : ''}</button>`).join('')}</div></section>
     <section class="lsec"><h2>${t('lsPhrases')}</h2><div class="slist">${L.phrases.map((p, i) => `<button class="sline" data-ph="${i}"><span class="t han">${ruby(p[0])}</span><span class="s">${esc(p[1])}</span></button>`).join('')}</div></section>
-    <section class="lsec"><h2>${t('lsGrammar')}</h2><div class="gram">${L.grammar.map(g => `<div class="gcard"><h3>${esc(g.p)}</h3><p>${esc(g.vi)}</p><div class="slist">${g.ex.map(e => `<button class="sline" data-say="${esc((e[0].match(/^[\u4e00-\u9fff，。？！]+/) || [e[0]])[0])}"><span class="t han">${isZhText(e[0]) && !/[a-z]/i.test(e[0]) ? ruby(e[0]) : esc(e[0])}</span><span class="s">${esc(e[1])}</span></button>`).join('')}</div></div>`).join('')}</div></section>
+    <section class="lsec"><h2>${t('lsGrammar')}</h2><div class="gram">${L.grammar.map(g => `<div class="gcard"><h3>${esc(g.p)}</h3><p>${esc(g.vi)}</p>${g.cmp ? `<p class="gcmp"><b>${t('vsVi')}</b> ${esc(g.cmp)}</p>` : ''}<div class="slist">${g.ex.map(e => `<button class="sline" data-say="${esc((e[0].match(/^[\u4e00-\u9fff，。？！]+/) || [e[0]])[0])}"><span class="t han">${isZhText(e[0]) && !/[a-z]/i.test(e[0]) ? ruby(e[0]) : esc(e[0])}</span><span class="s">${esc(e[1])}</span></button>`).join('')}</div></div>`).join('')}</div></section>
+    ${L.note ? `<section class="lsec"><h2>${t('lsNote')}</h2><div class="tips">${L.note.map(([h, x]) => `<div><b>${esc(h)}</b><p>${esc(x)}</p></div>`).join('')}</div></section>` : ''}
+    ${L.go ? `<section class="lsec"><a class="btn ghost" href="#${L.go}">${t('goSounds')}</a></section>` : ''}
     ${dlg || psg ? `<section class="lsec"><h2>${t('lsApply')}</h2><div class="ctrl">${dlg ? `<button class="btn ghost" id="goTalk">${t('talk')}: ${esc(dlg.t)}</button>` : ''}${psg ? `<button class="btn ghost" id="goRead">${t('shadow')}: ${esc(psg.t)}</button>` : ''}</div></section>` : ''}
     <section class="lsec"><h2>${t('lsPractice')}</h2><div class="ctrl">${['flash', 'match', 'listen', 'tone', 'write', 'speak'].map(x => `<button class="btn soft" data-ex="${x}">${t(EXS().find(e => e[0] === x)[1])}</button>`).join('')}</div>
       <button class="btn" id="ldone" style="margin-top:20px">${S.done[L.id] ? '✓ ' + t('lessonDone') : t('markDone')}</button></section></div>`;
@@ -1412,7 +1427,7 @@ function vProgress(main) {
   main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('progress')}</h1><p>${t('progressP')}</p></div>
     <div class="stats"><div class="stat"><b>${S.xp}</b><span>${t('xpTotal')}</span></div><div class="stat"><b>${S.streak}</b><span>${t('streak')}</span></div><div class="stat"><b>${dueWords(V).length}</b><span>${t('due')}</span></div><div class="stat"><b>${learned(V).length}</b><span>${t('learned')}</span></div></div>
     <div class="split" style="margin-top:16px"><div class="card"><h3>${t('last7')}</h3><div class="week">${week.map(k => `<div><span>${S.log[k] || 0}</span><i style="height:${(S.log[k] || 0) / mx * 120}px"></i><span>${dayLabel(k)}</span></div>`).join('')}</div></div>
-    <div class="card"><h3 style="margin-bottom:16px">${t('byLevel')}</h3><div class="lv">${[1, 2, 3].map(l => { const all = V.filter(w => w.lv === l), k = learned(all).length; return `<div><span>${t('level')} ${l}</span><span class="track"><i style="width:${k / all.length * 100}%"></i></span><em>${k}/${all.length}</em></div>`; }).join('')}</div>
+    <div class="card"><h3 style="margin-bottom:16px">${t('byLevel')}</h3><div class="lv">${[1, 2, 3].map(l => { const all = VV().filter(w => w.lv === l), k = learned(all).length; return `<div><span>${t('level')} ${l}</span><span class="track"><i style="width:${k / all.length * 100}%"></i></span><em>${k}/${all.length}</em></div>`; }).join('')}</div>
     <button class="btn soft" id="rst" style="margin-top:24px">${t('reset')}</button></div></div></div>`;
   let armed = false;
   $('#rst').onclick = () => { if (!armed) { armed = true; toast(t('resetQ')); return; } Object.assign(S, { xp: 0, streak: 0, last: 0, log: {}, srs: {} }); save(); render(); };

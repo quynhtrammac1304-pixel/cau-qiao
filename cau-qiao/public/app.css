@@ -550,3 +550,6 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 .kitem .t ruby rt{font-size:.5em;color:var(--muted)}
 .kitem .t{line-height:2}
 .newwords .word{min-height:120px}
+
+.gcmp{margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--blue) 8%,transparent);font-size:15px}
+.gcmp b{color:var(--blue);font-weight:600;margin-right:4px}
