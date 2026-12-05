@@ -104,7 +104,12 @@ const L = {
   yourTurn: ['Đến lượt bạn. Nói câu này, rồi nhấn "Mở".', '轮到你了。说完后点"揭开"。', 'Your turn. Say it, then reveal.'], reveal: ['Mở', '揭开', 'Reveal'],
   culture: ['Ghi chú văn hóa', '文化小贴士', 'Culture note'], vocabIn: ['Từ đã học có trong bài', '本课出现的已学词', 'Words from your list'],
   shadowLongP: ['Nghe cả đoạn tự sự, câu chuyện hay podcast ở tốc độ chậm. Sau mỗi câu máy dừng lại để bạn đọc theo, rảnh tay khi đang làm việc khác.', '慢速收听整段自述、故事或播客。每句后自动停顿，留时间跟读，适合边做事边练。', 'Listen to whole stories and podcasts slowly; it pauses after each sentence for you to repeat.'],
-  shLong: ['Đoạn dài', '长段落', 'Long passages'], shShort: ['Câu ngắn', '短句', 'Short lines'], sentences: ['câu', '句', 'sentences'], translation: ['Bản dịch', '翻译', 'Translation'],
+  shLong: ['Đoạn dài', '长段落', 'Long passages'], shVideo: ['Theo video', '跟视频', 'From a video'], shadowVideoP: ['Dán link YouTube và script của video. Script chạy theo người đang nói, có pinyin và bản dịch; máy dừng sau mỗi câu để bạn nói theo.', '粘贴 YouTube 链接和字幕文本，字幕随说话人滚动，带拼音和翻译，每句后暂停让你跟读。', 'Paste a YouTube link and its transcript; lines follow the speaker with pinyin and translation, pausing after each line.'],
+  vsLink: ['Dán link video YouTube', '粘贴 YouTube 视频链接', 'Paste a YouTube link'], vsOpen: ['Mở video', '打开', 'Open'], vsBad: ['Link chưa đúng — cần link video YouTube', '链接不对，请粘贴 YouTube 视频链接', 'Not a YouTube link'],
+  vsScript: ['Script', '字幕文本', 'Transcript'], vsEditScript: ['Dán / sửa script', '粘贴/修改字幕', 'Paste / edit'], vsUse: ['Dùng script này', '使用这段字幕', 'Use this transcript'], vsEmpty: ['Chưa có nội dung', '没有内容', 'Empty'],
+  vsHow: ['Cách lấy script: trên YouTube, bấm “…Thêm” dưới video → “Hiện bản chép lời” (Show transcript) → bôi đen toàn bộ, chép rồi dán vào đây (có cả mốc giờ). Cũng dán được file phụ đề .srt, .vtt, .lrc. Nếu chỉ có chữ (mỗi câu một dòng), dán vào rồi bấm từng câu khi nghe để gắn giờ. Viết “Tên: câu” để hiện người nói.', '获取字幕：在 YouTube 视频下点“…更多”→“显示文字稿”，全选复制后粘贴（带时间）。也可粘贴 .srt/.vtt/.lrc。只有文字的话，每行一句，播放时逐句点击来加时间。用“名字：句子”显示说话人。', 'On YouTube: “…more” → “Show transcript”, select all, copy and paste here (with timestamps). SRT/VTT/LRC also work. Plain lines: tap each line while listening to time it. Use “Name: line” to show speakers.'],
+  vsTapP: ['Script chưa có mốc giờ. Bấm phát video, mỗi khi người nói bắt đầu câu tiếp theo thì bấm nút dưới đây.', '字幕没有时间。播放视频，每当说话人开始下一句时点下面的按钮。', 'No timestamps yet. Play the video and press the button whenever the next line starts.'], vsTapBtn: ['Câu tiếp theo bắt đầu', '下一句开始', 'Next line starts'], vsTapHint: ['Bấm “Câu tiếp theo bắt đầu” khi nghe để gắn giờ cho từng câu', '播放时点“下一句开始”给每句加时间', 'Tap “Next line starts” while listening'],
+  vsFlow: ['Nghe liền', '连续', 'Continuous'], vsPause: ['Dừng sau mỗi câu', '每句暂停', 'Pause each line'], vsLoop: ['Lặp mỗi câu ×2', '每句重复×2', 'Repeat each ×2'], vsNoPlay: ['Video này không cho phát trên web khác. Thử video khác.', '这个视频不允许外部播放，请换一个。', 'This video cannot be embedded.'], vsNoYT: ['Không kết nối được YouTube (mạng chặn?). Bạn vẫn đọc script được, nhưng không phát video ở đây.', '无法连接 YouTube（网络受限？）。可以看字幕，但无法播放。', 'YouTube unreachable; you can read the transcript but not play here.'], shShort: ['Câu ngắn', '短句', 'Short lines'], sentences: ['câu', '句', 'sentences'], translation: ['Bản dịch', '翻译', 'Translation'],
   gapNone: ['Nghe liền', '不停顿', 'No pause'], gap1: ['Dừng ×1', '停顿 ×1', 'Pause ×1'], gap15: ['Dừng ×1.5', '停顿 ×1.5', 'Pause ×1.5'], gap2: ['Dừng ×2', '停顿 ×2', 'Pause ×2'],
   yourTurnShort: ['đến lượt bạn đọc', '轮到你读', 'your turn'], passDone: ['Xong cả đoạn. +15 XP', '整段完成 +15 XP', 'Passage done. +15 XP'],
   shadowP: ['Chọn một câu. Nghe, nhại theo ngay sau giọng đọc, rồi ghi âm để so.', '选一句。听，紧跟着读，再录音对比。', 'Pick a line, shadow it, record and compare.'],
@@ -1076,16 +1081,111 @@ function vTalk(main) {
 /* ---------- shadowing ---------- */
 function vShadow(main) {
   let mode = S.seen.shMode || 'long';
-  main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('shadow')}</h1><p>${t(mode === 'long' ? 'shadowLongP' : 'shadowP')}</p></div>
-    <div class="tabs" id="shT"><button data-m="long" aria-pressed="${mode === 'long'}">${t('shLong')}</button><button data-m="short" aria-pressed="${mode === 'short'}">${t('shShort')}</button></div><div id="shB"></div></div>`;
+  main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('shadow')}</h1><p>${t(mode === 'long' ? 'shadowLongP' : mode === 'video' ? 'shadowVideoP' : 'shadowP')}</p></div>
+    <div class="tabs" id="shT"><button data-m="long" aria-pressed="${mode === 'long'}">${t('shLong')}</button><button data-m="video" aria-pressed="${mode === 'video'}">${t('shVideo')}</button><button data-m="short" aria-pressed="${mode === 'short'}">${t('shShort')}</button></div><div id="shB"></div></div>`;
   $('#shT').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.seen.shMode = b.dataset.m; save(); stopAll(); vShadow(main); };
-  (mode === 'long' ? shadowLong : shadowShort)($('#shB'));
+  (mode === 'long' ? shadowLong : mode === 'video' ? shadowVideo : shadowShort)($('#shB'));
+}
+/* ---------- shadowing theo video: dán link YouTube + script (bản chép lời / SRT / VTT / LRC / chữ thường) ---------- */
+const ytIdOf = u => (String(u).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(String(u).trim()) ? String(u).trim() : null);
+function parseScript(txt) {
+  const T = s => { const p = s.replace(',', '.').split(':').map(Number); return p.reduce((a, x) => a * 60 + x, 0); };
+  const raw = String(txt || '').replace(/\r/g, '').trim(); if (!raw) return [];
+  const out = [];
+  if (/-->/.test(raw)) { /* SRT / VTT */
+    for (const b of raw.split(/\n\s*\n/)) { const m = b.match(/(\d{1,2}:)?(\d{1,2}):(\d{2})[.,](\d{1,3})\s*-->\s*(\d{1,2}:)?(\d{1,2}):(\d{2})[.,](\d{1,3})/); if (!m) continue;
+      const t = (+(m[1] || '0:').slice(0, -1)) * 3600 + +m[2] * 60 + +m[3] + +('0.' + m[4]), e = (+(m[5] || '0:').slice(0, -1)) * 3600 + +m[6] * 60 + +m[7] + +('0.' + m[8]);
+      const a = b.split('\n').filter(l => !/-->/.test(l) && !/^\d+$/.test(l.trim()) && !/^WEBVTT/.test(l)).join(' ').replace(/<[^>]+>/g, '').trim(); if (a) out.push({ t, e, a }); }
+    return out;
+  }
+  if (/^\[\d{1,2}:\d{2}/m.test(raw)) return parseLRC(raw).filter(l => l.a);
+  const lines = raw.split('\n').map(l => l.trim()).filter(Boolean), ts = /^(\d{1,2}:)?\d{1,2}:\d{2}$/;
+  if (lines.some(l => ts.test(l) || /^(\d{1,2}:)?\d{1,2}:\d{2}\s+\S/.test(l))) { /* bản chép lời YouTube: "0:03" rồi câu, hoặc "0:03 câu" */
+    let cur = null;
+    for (const l of lines) { const m = l.match(/^((?:\d{1,2}:)?\d{1,2}:\d{2})\s*(.*)$/);
+      if (m) { cur = { t: T(m[1]), a: m[2] || '' }; out.push(cur); } else if (cur) cur.a = (cur.a ? cur.a + (/[㐀-鿿]$/.test(cur.a) ? '' : ' ') : '') + l; }
+    return out.filter(x => x.a);
+  }
+  return lines.map(a => ({ t: null, a }));
+}
+function shadowVideo(root) {
+  let P = null, vid = '', lines = [], cur = -1, raf = 0, alive = true, mode = 'pause', reps = 2, repLeft = 0, waiting = false, showPy = true, showTr = true, hide = false, tapI = -1;
+  cleanup.push(() => { alive = false; cancelAnimationFrame(raf); P?.destroy?.(); });
+  const saved = (() => { try { return JSON.parse(localStorage.getItem('cq-vshadow') || '[]'); } catch { return []; } })();
+  root.innerHTML = `<div class="card vsbox"><form id="vsf" class="chatf"><input id="vsu" placeholder="${t('vsLink')}" autocomplete="off" inputmode="url"><button class="btn sm">${t('vsOpen')}</button></form>
+      ${saved.length ? `<div class="chips" id="vsSaved" style="margin-top:12px">${saved.map(x => `<button data-v="${esc(x.v)}">${esc(x.title || x.v)}</button>`).join('')}</div>` : ''}</div>
+    <div id="vsMain"></div>`;
+  const main = $('#vsMain');
+  const store = (title) => { try { const all = saved.filter(x => x.v !== vid); all.unshift({ v: vid, title }); localStorage.setItem('cq-vshadow', JSON.stringify(all.slice(0, 20))); localStorage.setItem('cq-vs:' + vid, JSON.stringify(lines)); } catch {} };
+  const open = async u => {
+    vid = ytIdOf(u); if (!vid) { toast(t('vsBad')); return; }
+    let keep = null; try { keep = JSON.parse(localStorage.getItem('cq-vs:' + vid) || 'null'); } catch {}
+    main.innerHTML = `<div class="vsgrid"><div class="vsleft"><div class="vsvid" id="vsv"><div id="vsyt"></div></div><div class="vscap" id="vscap"></div>
+        <div class="pbar vsbar"><button class="icon-btn play" id="vsp" aria-label="${t('listen')}">${ICON.play}</button>
+          <span class="speed" id="vsr">${[.5, .75, 1].map(r => `<button data-r="${r}" aria-pressed="${r === 1}">${r}×</button>`).join('')}</span>
+          <span class="speed" id="vsm">${[['flow', 'vsFlow'], ['pause', 'vsPause'], ['loop', 'vsLoop']].map(([k, l]) => `<button data-m="${k}" aria-pressed="${k === mode}">${t(l)}</button>`).join('')}</span>
+          <label class="chk"><input type="checkbox" id="vsPy" checked> Pinyin</label><label class="chk"><input type="checkbox" id="vsTr" checked> ${t('translation')}</label><label class="chk"><input type="checkbox" id="vsH"> ${t('hideText')}</label></div></div>
+      <div class="vsright"><div class="ctrl" style="justify-content:space-between;margin-bottom:8px"><h3>${t('vsScript')}</h3><button class="linkbtn" id="vsEdit">${t('vsEditScript')}</button></div><div class="slist vslist" id="vsl"></div></div></div>`;
+    try { const YT = await Promise.race([loadYT(), new Promise((_, r) => setTimeout(() => r(), 9000))]);
+      await new Promise(res => { const yp = new YT.Player('vsyt', { videoId: vid, playerVars: { playsinline: 1, rel: 0, controls: 1, cc_load_policy: 0 }, events: { onReady: () => { P = { play: () => yp.playVideo(), pause: () => yp.pauseVideo(), time: () => yp.getCurrentTime?.() || 0, seek: x => yp.seekTo(x, true), rate: r => yp.setPlaybackRate(r), paused: () => yp.getPlayerState?.() !== 1, destroy: () => { try { yp.destroy(); } catch {} } }; res(); }, onStateChange: e => { $('#vsp').innerHTML = e.data === 1 ? ICON.stop : ICON.play; if (e.data === 1) loop(); }, onError: () => { toast(t('vsNoPlay')); res(); } } }); });
+    } catch { $('#vsv').innerHTML = `<div class="ytoff"><p>${t('vsNoYT')}</p></div>`; }
+    if (keep?.length) { lines = keep; paint(); } else scriptForm();
+    $('#vsp').onclick = () => { if (!P) return; if (P.paused()) P.play(); else P.pause(); };
+    $('#vsr').onclick = e => { const b = e.target.closest('button'); if (!b) return; P?.rate(+b.dataset.r); $$('#vsr button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+    $('#vsm').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; repLeft = 0; $$('#vsm button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+    $('#vsPy').onchange = e => { showPy = e.target.checked; paint(); }; $('#vsTr').onchange = e => { showTr = e.target.checked; paint(); }; $('#vsH').onchange = e => { hide = e.target.checked; paint(); };
+    $('#vsEdit').onclick = scriptForm;
+  };
+  function scriptForm() {
+    const bg = sheet(`<h2 style="font-size:26px;margin-bottom:8px">${t('vsScript')}</h2><p class="muted" style="font-size:15px;line-height:1.6">${t('vsHow')}</p>
+      <form class="form" id="vssf" style="margin-top:12px"><textarea id="vsst" rows="10" placeholder="0:03\n大家好，欢迎来到我的频道。\n0:07\n今天我们聊一聊……">${esc(lines.map(l => (l.t != null ? fmtTs(l.t) + '\n' : '') + l.a).join('\n'))}</textarea><button class="btn">${t('vsUse')}</button></form>`);
+    $('#vssf', bg).onsubmit = async e => {
+      e.preventDefault(); let L = parseScript($('#vsst', bg).value); if (!L.length) { toast(t('vsEmpty')); return; }
+      /* gộp mẩu quá ngắn vào câu sau */
+      L = L.reduce((acc, l) => { const p = acc[acc.length - 1]; if (p && l.t != null && p.t != null && [...p.a].length < 3) { p.a += l.a; } else acc.push({ ...l }); return acc; }, []);
+      L.forEach((l, i) => { if (l.t != null && l.e == null) l.e = L[i + 1]?.t ?? l.t + 4; });
+      bg.close(); toast(t('preparing'));
+      try { const j = await (await fetch('/api/prepare', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lines: L.map(l => ({ t: l.t, a: l.a })), to: S.ui === 'en' ? 'en' : 'vi' }) })).json(); (j.lines || []).forEach((x, i) => { if (L[i]) L[i].b = x.b; }); } catch {}
+      lines = L; store(lines[0]?.a?.slice(0, 24)); paint();
+      if (lines.some(l => l.t == null)) toast(t('vsTapHint'));
+    };
+  }
+  const fmtTs = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function paint() {
+    const untimed = lines.some(l => l.t == null);
+    $('#vsl').innerHTML = (untimed ? `<div class="vstap card"><p>${t('vsTapP')}</p><button class="btn sm" id="vsTap">${t('vsTapBtn')}</button></div>` : '') + lines.map((l, i) => `<div class="srow"><button class="sline vsline" data-i="${i}" aria-pressed="${i === cur}"><span class="t han" style="${hide && i !== cur ? 'filter:blur(8px)' : ''}">${spk(l.a, showPy)}</span>${showTr && l.b ? `<span class="s">${esc(l.b)}</span>` : ''}<span class="s muted">${l.t != null ? fmtTs(l.t) : '—'}</span></button><button class="icon-btn cbtn" data-c="${i}" aria-label="${t('coachBtn')}">${ICON.mic.replace('<svg', '<svg width="18" height="18"')}</button></div>`).join('');
+    $$('#vsl .vsline').forEach(b => b.onclick = () => { const l = lines[+b.dataset.i]; if (!P || l.t == null) return; cur = +b.dataset.i; repLeft = mode === 'loop' ? reps : 0; waiting = false; P.seek(l.t); P.play(); });
+    $$('#vsl [data-c]').forEach(b => b.onclick = () => { P?.pause(); openCoach(lines[+b.dataset.c].a.replace(/^[^：:]{1,8}[：:]\s*/, ''), lines[+b.dataset.c].b || ''); });
+    $('#vsTap')?.addEventListener('click', () => { if (!P) return; if (P.paused()) P.play(); tapI = lines.findIndex(l => l.t == null); if (tapI < 0) return; lines[tapI].t = Math.max(0, P.time() - .3); if (tapI > 0 && lines[tapI - 1].e == null) lines[tapI - 1].e = lines[tapI].t; if (tapI === lines.length - 1) { lines[tapI].e = lines[tapI].t + 5; store(lines[0]?.a?.slice(0, 24)); } paint(); });
+    caption();
+  }
+  /* "Nhân vật: câu" → tên người nói tách riêng */
+  const spk = (a, py) => { const m = a.match(/^([^：:]{1,8})[：:]\s*(.+)$/); const body = m ? m[2] : a; return (m ? `<b class="vsspk">${esc(m[1])}</b>` : '') + (isZhText(body) && py ? ruby(body) : esc(body)); };
+  const caption = () => { const l = lines[cur], box = $('#vscap'); if (!box) return; box.innerHTML = l ? `<div class="han vsc1" style="${hide ? 'filter:blur(10px)' : ''}">${spk(l.a, showPy)}</div>${showTr && l.b ? `<div class="vsc2">${esc(l.b)}</div>` : ''}` : ''; };
+  function loop() {
+    cancelAnimationFrame(raf); if (!alive || !P) return;
+    const now = P.time(); let i = -1; lines.forEach((l, j) => { if (l.t != null && now >= l.t - .05 && now < (l.e ?? Infinity)) i = j; });
+    if (i !== cur && i >= 0 && !waiting) { const prev = cur; cur = i; $$('#vsl .vsline').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === cur)); $(`#vsl .vsline[data-i="${cur}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); caption(); if (mode === 'loop' && prev !== cur) repLeft = reps; }
+    const l = lines[cur];
+    if (l && l.e != null && now >= l.e - .08 && !waiting) {
+      if (mode === 'pause') { waiting = true; P.pause(); const ms = Math.min(12, (l.e - l.t)) * 1100 + 600; setTimeout(() => { if (!alive) return; waiting = false; cur = cur; P.seek(l.e); P.play(); }, ms); return; }
+      if (mode === 'loop' && repLeft > 1) { repLeft--; P.seek(l.t); }
+    }
+    if (!P.paused()) raf = requestAnimationFrame(loop);
+  }
+  $('#vsf').onsubmit = e => { e.preventDefault(); open($('#vsu').value.trim()); };
+  $('#vsSaved')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#vsu').value = 'https://youtu.be/' + b.dataset.v; open(b.dataset.v); });
 }
 function shadowLong(root) {
   let P = PASSAGES.find(p => p.id === pendingPassage) || PASSAGES[0], cur = -1, running = false, run = 0, gap = 1.5, reps = 1, showPy = true, showTr = true, blur = false;
   cleanup.push(() => { running = false; run++; });
   const kindL = p => S.ui === 'zh' ? p.kz : p.kind;
-  root.innerHTML = `<div class="plist" id="pl">${PASSAGES.map(p => `<button class="pcard" data-id="${p.id}" aria-pressed="${p === P}"><span class="pk">${esc(kindL(p))} · ${t('level')} ${p.lv}</span><b class="${isZh() && S.ui === 'zh' ? 'han' : ''}">${esc(S.ui === 'zh' ? p.tz : p.t)}</b><span class="muted">${p.s.length} ${t('sentences')}</span></button>`).join('')}</div>
+  let fLv = 'all', fK = 'all';
+  const kinds = [...new Map(PASSAGES.map(p => [p.kind, p])).values()];
+  const plHTML = () => PASSAGES.filter(p => (fLv === 'all' || String(p.lv) === fLv) && (fK === 'all' || p.kind === fK)).map(p => `<button class="pcard" data-id="${p.id}" aria-pressed="${p === P}"><span class="pk">${esc(kindL(p))} · ${t('level')} ${p.lv}</span><b class="${isZh() && S.ui === 'zh' ? 'han' : ''}">${esc(S.ui === 'zh' ? p.tz : p.t)}</b><span class="muted">${p.s.length} ${t('sentences')}</span></button>`).join('');
+  root.innerHTML = `<div class="chips" id="pfl" style="margin-bottom:8px">${['all', '1', '2', '3'].map(l => `<button data-l="${l}" aria-pressed="${l === 'all'}">${l === 'all' ? t('all') : t('level') + ' ' + l}</button>`).join('')}</div>
+    <div class="chips" id="pfk" style="margin-bottom:14px"><button data-k="all" aria-pressed="true">${t('all')}</button>${kinds.map(p => `<button data-k="${esc(p.kind)}" aria-pressed="false">${esc(kindL(p))}</button>`).join('')}</div>
+    <div class="plist" id="pl">${plHTML()}</div>
     <div class="pstage">
       <div class="pbar">
         <button class="icon-btn play" id="pp" aria-label="${t('listen')}">${ICON.play}</button>
@@ -1129,6 +1229,8 @@ function shadowLong(root) {
   $('#pPy').onchange = e => { showPy = e.target.checked; paint(); };
   $('#pTr').onchange = e => { showTr = e.target.checked; paint(); };
   $('#pBl').onchange = e => { blur = e.target.checked; paint(); };
+  $('#pfl').onclick = e => { const b = e.target.closest('button'); if (!b) return; fLv = b.dataset.l; $$('#pfl button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#pl').innerHTML = plHTML(); };
+  $('#pfk').onclick = e => { const b = e.target.closest('button'); if (!b) return; fK = b.dataset.k; $$('#pfk button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#pl').innerHTML = plHTML(); };
   $('#pl').onclick = e => { const b = e.target.closest('.pcard'); if (!b) return; stop(); P = PASSAGES.find(p => p.id === b.dataset.id); cur = -1; st.textContent = ''; paint(); };
   tx.onclick = e => { const b = e.target.closest('.psent'); if (!b) return; stop(); play(+b.dataset.i); };
   paint();
