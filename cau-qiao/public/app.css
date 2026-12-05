@@ -553,3 +553,13 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 
 .gcmp{margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--blue) 8%,transparent);font-size:15px}
 .gcmp b{color:var(--blue);font-weight:600;margin-right:4px}
+
+/* pronunciation coach */
+.srow{display:flex;gap:8px;align-items:stretch}.srow .sline{flex:1;min-width:0}.cbtn{align-self:center;flex:none}
+.coach-t{font-size:30px;line-height:1.9;margin:6px 0}
+.coach-live{min-height:24px;color:var(--muted);font-size:15px}
+.cscore{display:flex;align-items:baseline;gap:12px;margin:8px 0 12px}.cscore b{font-size:48px;font-weight:600;letter-spacing:-.02em}.cscore b.g{color:#1f9d55}.cscore b.m{color:#d97706}.cscore b.b{color:#d14343}
+.csyl{display:flex;flex-wrap:wrap;gap:8px}.csy{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:8px 10px;border-radius:12px;background:var(--card,#fff);border:2px solid transparent}
+.csy .cp{font-size:13px;color:var(--muted)}.csy .cc{font-size:24px}.csy .cw{font-size:11px;max-width:120px;text-align:center;color:var(--muted);margin-top:2px}
+.csy.ok{border-color:#1f9d55}.csy.ok.soft{border-color:#86d0a4}.csy.tone{border-color:#d97706;background:#fff7ed}.csy.bad{border-color:#d14343;background:#fef2f2}
+.coach .pitch{width:100%;height:120px;margin-top:14px}

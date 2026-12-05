@@ -117,7 +117,13 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], phonetics: ['Ngữ âm (học trước)', '语音（先学）', 'Pronunciation (start here)'], vsVi: ['So với tiếng Việt:', '与越南语对比：', 'Compared with Vietnamese:'], lsNote: ['Lưu ý cho người Việt', '给越南学习者的提示', 'Notes for Vietnamese learners'], goSounds: ['Luyện với hình miệng ở mục Phát âm ›', '去“发音”练习 ›', 'Practise in Pronunciation ›'], rulesN: ['quy tắc', '条规则', 'rules'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'], syncHint: ['Video này khác bản gốc. Nếu lời chạy lệch, bấm Khớp nhịp rồi chạm vào câu ca sĩ đang hát.', '这个视频和原版不同。歌词不同步的话，点“对齐节奏”，再点歌手正在唱的那句。', 'This video differs from the original. If the lyrics drift, press Sync and tap the line being sung.'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], coachBtn: ['Ghi âm & chấm điểm', '录音打分', 'Record & score'], coachT: ['Nghe mẫu, bấm Ghi âm rồi đọc to. Đọc xong máy tự dừng và chấm từng âm tiết.', '先听示范，点“录音”后大声读。读完会自动停止并逐字打分。', 'Listen, press Record and read aloud. It stops by itself and scores each syllable.'], again: ['Ghi âm lại', '再录一次', 'Record again'],
+  coachMiss: ['Máy không nghe ra âm này', '没听到这个音', 'Not heard'], coachTone: ['Sai thanh', '声调不对', 'Tone'], coachMark: ['Sai dấu thanh', '声调不对', 'Tone mark'], coachHeard: ['Nghe thành', '听成了', 'Heard as'], coachPitch: ['Cao độ giống', '音高像', 'Pitch sounds like'],
+  coachGreat: ['Rất tốt!', '非常好！', 'Great!'], coachGood: ['Khá tốt, sửa thêm chỗ màu cam/đỏ', '不错，再改改橙色/红色的地方', 'Good — fix the orange/red parts'], coachMore: ['Cần luyện thêm: nghe mẫu chậm rồi đọc lại', '还要多练：先听慢速示范再读', 'Keep practising: listen slowly and try again'],
+  coachNone: ['Máy chưa nghe được gì. Thử nói to, rõ và gần micro hơn.', '没听到声音，请大声、清楚地读。', 'Nothing was heard. Speak louder and closer to the mic.'], coachNoSR: ['Trình duyệt này không nhận dạng giọng nói, chỉ chấm được thanh điệu. Dùng Chrome hoặc Edge để chấm đầy đủ.', '这个浏览器不支持语音识别，只能看声调。请用 Chrome 或 Edge。', 'This browser has no speech recognition; only tones are checked. Use Chrome or Edge.'],
+  coachNote: ['Đường xám: thanh điệu chuẩn · đường xanh: giọng bạn. Điểm là ước lượng của máy, dùng để tự sửa, không phải điểm thi.', '灰线：标准声调 · 蓝线：你的声音。分数是机器估计，仅供自我纠正。', 'Grey: model tones · blue: your voice. The score is an estimate for self-correction.'],
+  coachT3: ['Thanh 3: hạ thấp và giữ thấp, đừng lượn như dấu hỏi.', '第三声：低下去并保持低，不要拐弯。', 'Tone 3: go low and stay low.'], coachT2: ['Thanh 2: đi lên đều từ giữa, đừng gãy như dấu hỏi hay ngắn như dấu sắc.', '第二声：从中间平稳上升。', 'Tone 2: rise steadily from the middle.'], coachNng: ['Chú ý âm cuối -n (lưỡi chạm lợi) và -ng (lưỡi rút về sau).', '注意前鼻音 -n 和后鼻音 -ng。', 'Mind the -n / -ng endings.'],
+  tone1s: ['thanh 1', '一声', 'tone 1'], tone2s: ['thanh 2', '二声', 'tone 2'], tone3s: ['thanh 3', '三声', 'tone 3'], tone4s: ['thanh 4', '四声', 'tone 4'], tone5s: ['thanh nhẹ', '轻声', 'neutral'], phonetics: ['Ngữ âm (học trước)', '语音（先学）', 'Pronunciation (start here)'], vsVi: ['So với tiếng Việt:', '与越南语对比：', 'Compared with Vietnamese:'], lsNote: ['Lưu ý cho người Việt', '给越南学习者的提示', 'Notes for Vietnamese learners'], goSounds: ['Luyện với hình miệng ở mục Phát âm ›', '去“发音”练习 ›', 'Practise in Pronunciation ›'], rulesN: ['quy tắc', '条规则', 'rules'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'], syncHint: ['Video này khác bản gốc. Nếu lời chạy lệch, bấm Khớp nhịp rồi chạm vào câu ca sĩ đang hát.', '这个视频和原版不同。歌词不同步的话，点“对齐节奏”，再点歌手正在唱的那句。', 'This video differs from the original. If the lyrics drift, press Sync and tap the line being sung.'],
   lineHelp: ['Chạm một dòng để nghe và lặp lại dòng đó. Nút cờ đặt đoạn 60 giây bắt đầu từ dòng ấy. Lời chạy sớm hay muộn thì chỉnh ±0.5s.', '点击一行可循环播放；旗子按钮把 60 秒片段设为从该行开始；歌词快慢可用 ±0.5s 调整。', 'Tap a line to loop it; the flag sets the 60-second part to start there; use ±0.5s if lyrics drift.'],
   setStart: ['Bắt đầu đoạn học từ dòng này', '从这一行开始', 'Start the part here'], startSet: ['Đã đặt điểm bắt đầu', '已设置起点', 'Start point set'],
   library: ['Kho bài hát chung', '公共曲库', 'Shared library'], libSearch: ['Tìm trong kho…', '在曲库中搜索…', 'Search the library…'], onDevice: ['trên máy', '本机', 'on device'],
@@ -735,7 +741,7 @@ function openWord(w) {
       </dl>
       ${radHTML(w.zh)}
       <div class="mouths" id="dM"></div>
-      <div class="ctrl" style="margin-top:14px"><button class="icon-btn play" id="dP" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="dSl" aria-label="${t('slow')}">${ICON.slow}</button><button class="btn" id="dAdd">${t('addCard')}</button></div>
+      <div class="ctrl" style="margin-top:14px"><button class="icon-btn play" id="dP" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="dSl" aria-label="${t('slow')}">${ICON.slow}</button><button class="btn" id="dAdd">${t('addCard')}</button><button class="btn soft" id="dCoach">${ICON.mic.replace('<svg', '<svg width="18" height="18"')} ${t('coachBtn')}</button></div>
     </div></div>`);
   const m = mouth($('#dM', bg)); const host = $('#dS', bg); let ci = 0, wr;
   const mk = () => { host.innerHTML = ''; const s = host.clientWidth || 240; wr = HW(host, [...w.zh][ci], writerOpts({ width: s, height: s })); };
@@ -744,6 +750,7 @@ function openWord(w) {
   $('#dAnim', bg).onclick = () => { mk(); wr.animateCharacter(); };
   $('#dQuiz', bg).onclick = () => { mk(); wr.hideCharacter(); wr.quiz({ onComplete: () => { addXP(5); toast(t('right')); } }); };
   const say = r => speakMouth(wText(w), m, { rate: r, py: isZh() ? w.py.replace(/'/g, ' ') : undefined });
+  $('#dCoach', bg).onclick = () => { bg.close(); setTimeout(() => openCoach(wText(w), gloss(w)), 240); };
   $('#dP', bg).onclick = () => say(S.rate); $('#dSl', bg).onclick = () => say(.6);
   $('#dAdd', bg).onclick = () => addCard(w);
   $$('[data-rad]', bg).forEach(b => b.onclick = () => { pendingQuery = 'bộ:' + b.dataset.rad; bg.close(); if (route() === 'words') render(); else location.hash = 'words'; });
@@ -1137,24 +1144,12 @@ function shadowShort(root) {
       <div class="ctrl"><button class="icon-btn play" id="sp" aria-label="${t('listen')}">${ICON.play}</button>
         <span class="speed" id="ssp">${[.5, .75, 1].map(r => `<button data-r="${r}" aria-pressed="${S.rate == r}">${r}×</button>`).join('')}</span></div>
       <div class="ctrl"><span class="speed" id="srep">${[1, 3, 5].map(r => `<button data-r="${r}" aria-pressed="${reps == r}">${t('repeat')} ${r}</button>`).join('')}</span><button class="btn soft sm" id="sh" style="background:#3a3a3c;color:#f5f5f7">${t('hideText')}</button></div>
-      <div class="rec"><button class="btn sm" id="srec">${ICON.mic.replace('<svg', '<svg width="16" height="16"')} ${t('record')}</button><span id="sinfo"></span></div><div class="rec" id="sout"></div>`;
+      <div class="rec"><button class="btn sm" id="srec">${ICON.mic.replace('<svg', '<svg width="16" height="16"')} ${t('coachBtn')}</button><span id="sinfo"></span></div><div class="rec" id="sout"></div>`;
     $('#sp').onclick = () => { let k = 0; const go = () => { if (!alive || k++ >= reps) return; speak(T(l), { onend: () => setTimeout(go, 1200 / S.rate + T(l).length * 90) }); }; go(); };
     $('#ssp').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.rate = +b.dataset.r; save(); paint(); };
     $('#srep').onclick = e => { const b = e.target.closest('button'); if (!b) return; reps = +b.dataset.r; paint(); };
     $('#sh').onclick = () => { hide = !hide; paint(); };
-    $('#srec').onclick = async () => {
-      if (rec && rec.state === 'recording') { rec.stop(); return; }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        rec = new MediaRecorder(stream); chunks = [];
-        rec.ondataavailable = e => chunks.push(e.data);
-        rec.onstop = () => { stream.getTracks().forEach(x => x.stop()); const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); $('#sout').innerHTML = `<span>${t('yours')}</span><audio controls src="${url}"></audio>`; $('#srec').innerHTML = `${ICON.mic.replace('<svg', '<svg width="16" height="16"')} ${t('record')}`; addXP(5); };
-        rec.start(); $('#srec').innerHTML = `${ICON.stop.replace('<svg', '<svg width="16" height="16"')} ${t('stopBtn')}`;
-        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SR) { const r = new SR(); r.lang = LANG(); r.onresult = e => { const a = e.results[0][0].transcript; $('#sinfo').textContent = `${t('heard')}: "${a}" · ${Math.round(sim(clean(a), clean(T(l))) * 100)}% ${t('match')}`; }; r.onend = () => { if (rec?.state === 'recording') rec.stop(); }; try { r.start(); } catch {} }
-        else setTimeout(() => { if (rec?.state === 'recording') rec.stop(); }, 6000);
-      } catch { toast(t('noMic')); }
-    };
+    $('#srec').onclick = () => openCoach(T(l), isZh() ? (S.ui === 'en' ? l[3] : l[2]) : l[0]);
   };
   $('#sl').onclick = e => { const b = e.target.closest('.sline'); if (!b) return; idx = +b.dataset.i; $$('#sl .sline').forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); speak(T(lines[idx])); };
   paint();
@@ -1188,8 +1183,8 @@ function vLessons(main) {
     <a class="btn soft sm" href="#lessons">‹ ${t('lessons')}</a>
     <div class="page-head" style="margin-top:18px"><h1>${esc(L.t)}</h1><p class="han" style="font-size:20px;color:var(--ink)">${ruby(L.tz)}</p><p>${esc(L.goal)}</p></div>
     <section class="lsec"><h2>${t('lsWords')}</h2><div class="words">${words.map(w => `<button class="word" data-id="${esc(w.id)}"><span class="w">${big(w)}</span><span class="r">${reading(w)}</span><span class="m">${esc(gloss(w))}</span>${w.hv ? `<span class="hv">${t('hv')} · ${esc(w.hv)}</span>` : ''}</button>`).join('')}</div></section>
-    <section class="lsec"><h2>${t('lsPhrases')}</h2><div class="slist">${L.phrases.map((p, i) => `<button class="sline" data-ph="${i}"><span class="t han">${ruby(p[0])}</span><span class="s">${esc(p[1])}</span></button>`).join('')}</div></section>
-    <section class="lsec"><h2>${t('lsGrammar')}</h2><div class="gram">${L.grammar.map(g => `<div class="gcard"><h3>${esc(g.p)}</h3><p>${esc(g.vi)}</p>${g.cmp ? `<p class="gcmp"><b>${t('vsVi')}</b> ${esc(g.cmp)}</p>` : ''}<div class="slist">${g.ex.map(e => `<button class="sline" data-say="${esc((e[0].match(/^[\u4e00-\u9fff，。？！]+/) || [e[0]])[0])}"><span class="t han">${isZhText(e[0]) && !/[a-z]/i.test(e[0]) ? ruby(e[0]) : esc(e[0])}</span><span class="s">${esc(e[1])}</span></button>`).join('')}</div></div>`).join('')}</div></section>
+    <section class="lsec"><h2>${t('lsPhrases')}</h2><div class="slist">${L.phrases.map((p, i) => `<div class="srow"><button class="sline" data-ph="${i}"><span class="t han">${ruby(p[0])}</span><span class="s">${esc(p[1])}</span></button><button class="icon-btn cbtn" data-coach="${esc(p[0])}" data-mean="${esc(p[1])}" aria-label="${t('coachBtn')}">${ICON.mic.replace('<svg', '<svg width="18" height="18"')}</button></div>`).join('')}</div></section>
+    <section class="lsec"><h2>${t('lsGrammar')}</h2><div class="gram">${L.grammar.map(g => `<div class="gcard"><h3>${esc(g.p)}</h3><p>${esc(g.vi)}</p>${g.cmp ? `<p class="gcmp"><b>${t('vsVi')}</b> ${esc(g.cmp)}</p>` : ''}<div class="slist">${g.ex.map(e => { const say = (e[0].match(/^[\u4e00-\u9fff，。？！、]+/) || [e[0]])[0]; return `<div class="srow"><button class="sline" data-say="${esc(say)}"><span class="t han">${isZhText(e[0]) && !/[a-z]/i.test(e[0]) ? ruby(e[0]) : esc(e[0])}</span><span class="s">${esc(e[1])}</span></button>${/[\u4e00-\u9fff]/.test(say) ? `<button class="icon-btn cbtn" data-coach="${esc(say)}" data-mean="${esc(e[1])}" aria-label="${t('coachBtn')}">${ICON.mic.replace('<svg', '<svg width="18" height="18"')}</button>` : ''}</div>`; }).join('')}</div></div>`).join('')}</div></section>
     ${L.note ? `<section class="lsec"><h2>${t('lsNote')}</h2><div class="tips">${L.note.map(([h, x]) => `<div><b>${esc(h)}</b><p>${esc(x)}</p></div>`).join('')}</div></section>` : ''}
     ${L.go ? `<section class="lsec"><a class="btn ghost" href="#${L.go}">${t('goSounds')}</a></section>` : ''}
     ${dlg || psg ? `<section class="lsec"><h2>${t('lsApply')}</h2><div class="ctrl">${dlg ? `<button class="btn ghost" id="goTalk">${t('talk')}: ${esc(dlg.t)}</button>` : ''}${psg ? `<button class="btn ghost" id="goRead">${t('shadow')}: ${esc(psg.t)}</button>` : ''}</div></section>` : ''}
@@ -1198,6 +1193,7 @@ function vLessons(main) {
   $$('.word', main).forEach(b => b.onclick = () => openWord(V.find(w => w.id === b.dataset.id)));
   $$('[data-ph]', main).forEach(b => b.onclick = () => speak(L.phrases[+b.dataset.ph][0], { lang: 'zh-CN' }));
   $$('[data-say]', main).forEach(b => b.onclick = () => speak(b.dataset.say, { lang: 'zh-CN' }));
+  $$('[data-coach]', main).forEach(b => b.onclick = () => openCoach(b.dataset.coach, b.dataset.mean));
   $('#goTalk')?.addEventListener('click', () => { pendingTalk = dlg.id; location.hash = 'talk'; });
   $('#goRead')?.addEventListener('click', () => { pendingPassage = psg.id; S.seen.shMode = 'long'; location.hash = 'shadow'; });
   $$('[data-ex]', main).forEach(b => b.onclick = () => { LP = words; LPH = L.phrases.concat(L.grammar.flatMap(g => g.ex.filter(e => !/[a-z]/i.test(e[0])))).map(p => ({ zh: p[0], vi: p[1], en: '' })); pendingEx = b.dataset.ex; location.hash = 'practice'; });
@@ -1431,6 +1427,122 @@ function vProgress(main) {
     <button class="btn soft" id="rst" style="margin-top:24px">${t('reset')}</button></div></div></div>`;
   let armed = false;
   $('#rst').onclick = () => { if (!armed) { armed = true; toast(t('resetQ')); return; } Object.assign(S, { xp: 0, streak: 0, last: 0, log: {}, srs: {} }); save(); render(); };
+}
+
+/* ---------- pronunciation coach: record → recognise → score each syllable + tone contour ---------- */
+const TONE_SHAPE = { 1: [[0, .85], [1, .85]], 2: [[0, .45], [1, .9]], 3: [[0, .35], [.5, .08], [1, .25]], 4: [[0, .95], [1, .15]], 5: [[0, .45], [1, .4]] };
+const pyArr = (s, pattern) => { try { return pinyinPro.pinyin(s, { type: 'array', toneType: 'num', toneSandhi: false, pattern: pattern || 'pinyin', nonZh: 'removed' }); } catch { return []; } };
+const zhSyl = s => { const zh = [...s].filter(c => /[㐀-鿿]/.test(c)).join(''); const py = pyArr(zh), ini = pyArr(zh, 'initial'), fin = pyArr(zh, 'final'), sandhi = (() => { try { return pinyinPro.pinyin(zh, { type: 'array', toneType: 'num', toneSandhi: true }); } catch { return py; } })(); return [...zh].map((c, i) => { const p = py[i] || ''; const tone = +(p.match(/\d$/)?.[0] || 5); return { c, p: p.replace(/\d$/, ''), tone: tone === 0 ? 5 : tone, spoken: +((sandhi[i] || '').match(/\d$/)?.[0] || tone) || 5, ini: (ini[i] || '').replace(/\d$/, ''), fin: (fin[i] || '').replace(/\d$/, ''), mark: pyAll(c)[0]?.pinyin || p }; }).map((x, i, A) => (x.tone === 3 && A[i + 1]?.tone === 3 && x.spoken === 3 ? { ...x, spoken: 2 } : x)); };
+const viSyl = s => s.toLowerCase().replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean).map(w => ({ c: w, p: w.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'), tone: w.normalize('NFD').match(/[̣̀́̃̉]/)?.[0] || '', mark: w }));
+/* global alignment of two syllable lists on their toneless sound */
+function alignSyl(A, B) {
+  const m = A.length, n = B.length, D = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => i + j ? (i ? (j ? 0 : i) : j) : 0));
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (A[i - 1].p === B[j - 1].p ? 0 : A[i - 1].ini === B[j - 1].ini || A[i - 1].fin === B[j - 1].fin ? .6 : 1));
+  const out = Array(m).fill(null); let i = m, j = n;
+  while (i > 0 && j > 0) {
+    const c = A[i - 1].p === B[j - 1].p ? 0 : A[i - 1].ini === B[j - 1].ini || A[i - 1].fin === B[j - 1].fin ? .6 : 1;
+    if (D[i][j] === D[i - 1][j - 1] + c) { out[i - 1] = c < 1 ? B[j - 1] : null; i--; j--; } else if (D[i][j] === D[i - 1][j] + 1) i--; else j--;
+  }
+  return out;
+}
+const SOUND_TIPS = [
+  [['zh', 'z'], ['Uốn lưỡi cho zh: đầu lưỡi cong lên phía sau lợi trên.', '“zh”要卷舌。']], [['ch', 'c'], ['Uốn lưỡi cho ch và bật hơi.', '“ch”要卷舌并送气。']], [['sh', 's'], ['Uốn lưỡi cho sh, đừng đọc thành s.', '“sh”要卷舌。']],
+  [['z', 'zh'], ['z không uốn lưỡi: đầu lưỡi thẳng, sát răng.', '“z”不卷舌。']], [['c', 'ch'], ['c không uốn lưỡi: đầu lưỡi thẳng, bật hơi.', '“c”不卷舌。']], [['s', 'sh'], ['s không uốn lưỡi.', '“s”不卷舌。']],
+  [['x', 's'], ['x: mặt lưỡi áp vòm cứng, môi bành như cười — không phải s.', '“x”是舌面音。']], [['x', 'sh'], ['x không uốn lưỡi; mặt lưỡi phẳng, môi bành.', '“x”不卷舌。']], [['r', 'l'], ['r: uốn lưỡi, không chạm lợi như l.', '“r”要卷舌。']],
+  [['q', 'j'], ['q phải bật hơi mạnh.', '“q”要送气。']], [['p', 'b'], ['p phải bật hơi (giấy trước miệng phải bay).', '“p”要送气。']], [['t', 'd'], ['t phải bật hơi.', '“t”要送气。']], [['k', 'g'], ['k phải bật hơi.', '“k”要送气。']],
+];
+const toneName = n => ({ 1: t('tone1s'), 2: t('tone2s'), 3: t('tone3s'), 4: t('tone4s'), 5: t('tone5s') }[n] || '');
+/* classify one syllable's pitch (semitones around the speaker's median) into a Mandarin tone */
+function guessTone(st) {
+  const v = st.filter(x => x != null); if (v.length < 4) return 0;
+  const k = Math.max(1, Math.floor(v.length / 4)), a = v.slice(0, k).reduce((x, y) => x + y) / k, b = v.slice(-k).reduce((x, y) => x + y) / k;
+  const lo = Math.min(...v), mean = v.reduce((x, y) => x + y) / v.length, li = v.indexOf(lo) / (v.length - 1);
+  if (a - b > 2.5) return 4; if (b - a > 2) return li < .45 ? 2 : 3;
+  if (mean < -1.5 || (li > .25 && li < .75 && Math.min(a, b) - lo > 1.5)) return 3;
+  return Math.abs(b - a) < 2 && mean > -1 ? 1 : 0;
+}
+function openCoach(text, meaning = '') {
+  const zh = isZh() || /[㐀-鿿]/.test(text) && !/[a-zàáảãạăâđêôơư]/i.test(text);
+  const lang = zh ? 'zh-CN' : 'vi-VN', target = zh ? zhSyl(text) : viSyl(text);
+  let SRi = null, rec = null, stream = null, ac = null, raf = 0, url = '', heard = '', frames = [], busy = false;
+  const bg = sheet(`<div class="coach">
+    <p class="muted" style="font-size:15px">${t('coachT')}</p>
+    <div class="coach-t ${zh ? 'han' : ''}">${zh ? ruby(text) : colorVi(text)}</div>
+    ${meaning ? `<p class="muted">${esc(meaning)}</p>` : ''}
+    <div class="ctrl" style="margin:16px 0"><button class="icon-btn play" id="cMod" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="cSlow" aria-label="${t('slow')}">${ICON.slow}</button>
+      <button class="btn" id="cRec">${ICON.mic.replace('<svg', '<svg width="18" height="18"')} ${t('record')}</button><button class="btn soft" id="cMine" hidden>${t('yours')}</button></div>
+    <div class="coach-live" id="cLive"></div>
+    <div id="cOut"></div>
+    <canvas class="pitch" id="cPitch" ${zh ? '' : 'hidden'}></canvas>
+    <p class="muted" style="font-size:13px;margin-top:8px">${t('coachNote')}</p></div>`, () => stopAll());
+  const live = $('#cLive', bg), out = $('#cOut', bg), cv = $('#cPitch', bg);
+  const stopAll = () => { cancelAnimationFrame(raf); try { SRi?.abort(); } catch {} try { rec?.state === 'recording' && rec.stop(); } catch {} stream?.getTracks().forEach(x => x.stop()); try { ac?.close(); } catch {} };
+  $('#cMod', bg).onclick = () => speak(text, { lang }); $('#cSlow', bg).onclick = () => speak(text, { lang, rate: .6 });
+  $('#cMine', bg).onclick = () => url && new Audio(url).play();
+  const drawPitch = (sy = []) => {
+    if (!zh) return; const W = cv.clientWidth || 300, H = cv.clientHeight || 120, d = devicePixelRatio || 1; cv.width = W * d; cv.height = H * d; const c = cv.getContext('2d'); c.scale(d, d);
+    const n = target.length || 1, cw = (W - 20) / n;
+    target.forEach((s, i) => { const sh = TONE_SHAPE[s.spoken] || TONE_SHAPE[5]; c.strokeStyle = 'rgba(134,134,139,.45)'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); sh.forEach(([x, y], k) => { const X = 10 + i * cw + 6 + x * (cw - 12), Y = 10 + (1 - y) * (H - 20); k ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.stroke(); });
+    if (sy.length) { c.strokeStyle = getComputedStyle(document.body).getPropertyValue('--blue') || '#0066cc'; c.lineWidth = 3;
+      sy.forEach((seg, i) => { const v = seg.map((x, k) => [k, x]).filter(p => p[1] != null); if (v.length < 2) return; c.beginPath(); v.forEach(([k, x], j) => { const X = 10 + i * cw + 6 + k / (seg.length - 1) * (cw - 12), Y = 10 + (1 - Math.max(0, Math.min(1, (x + 7) / 14))) * (H - 20); j ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.stroke(); }); }
+  };
+  requestAnimationFrame(() => drawPitch());
+  const finish = () => {
+    stopAll(); busy = false; live.textContent = ''; $('#cRec', bg).innerHTML = `${ICON.mic.replace('<svg', '<svg width="18" height="18"')} ${t('again')}`;
+    /* pitch → semitones around the median, cut the voiced span into one slice per syllable */
+    let segs = [];
+    if (zh && frames.length) {
+      const v = frames.map(f => f.f).filter(Boolean).sort((a, b) => a - b), med = v[Math.floor(v.length / 2)] || 200;
+      const first = frames.findIndex(f => f.f), last = frames.length - 1 - [...frames].reverse().findIndex(f => f.f);
+      if (first >= 0 && last > first) { const span = frames.slice(first, last + 1).map(f => f.f ? 12 * Math.log2(f.f / med) : null), n = target.length; segs = target.map((_, i) => span.slice(Math.floor(i * span.length / n), Math.floor((i + 1) * span.length / n))); }
+    }
+    const got = zh ? zhSyl(heard) : viSyl(heard), al = heard ? alignSyl(target, got) : target.map(() => null);
+    let sum = 0; const tips = new Set();
+    const cells = target.map((s, i) => {
+      const g = al[i], pt = segs[i] && target.length <= 12 ? guessTone(segs[i]) : 0;
+      let cls = 'bad', why = heard ? t('coachMiss') : '';
+      if (g && g.p === s.p && (zh ? g.tone === s.tone : g.tone === s.tone)) { cls = 'ok'; why = ''; sum += 1; }
+      else if (g && g.p === s.p) { cls = 'tone'; sum += .6; why = zh ? `${t('coachTone')}: ${toneName(g.tone)} → ${toneName(s.tone)}` : t('coachMark'); }
+      else if (g) { cls = 'bad'; sum += .3; why = `${t('coachHeard')} ${g.mark}`; const tip = SOUND_TIPS.find(([[a, b]]) => s.ini === a && g.ini === b); if (tip) tips.add(tip[1][S.ui === 'zh' ? 1 : 0]); if (s.fin !== g.fin && /n$/.test(s.fin) !== /n$/.test(g.fin)) tips.add(t('coachNng')); }
+      if (!heard && pt) { const okT = pt === s.spoken || s.spoken === 5; cls = okT ? 'ok' : 'tone'; sum += okT ? 1 : .5; why = okT ? '' : `${t('coachPitch')}: ${toneName(pt)}`; }
+      else if (zh && cls === 'ok' && pt && s.spoken !== 5 && pt !== s.spoken && !(s.spoken === 3 && pt === 2)) { why = `${t('coachPitch')}: ${toneName(pt)}?`; cls = 'ok soft'; }
+      if (zh && cls === 'tone' && s.tone === 3) tips.add(t('coachT3'));
+      if (zh && cls === 'tone' && s.tone === 2) tips.add(t('coachT2'));
+      return `<span class="csy ${cls}" title="${esc(why)}"><span class="cp">${esc(s.mark)}</span><span class="${zh ? 'han' : ''} cc">${esc(zh ? s.c : s.c)}</span>${why ? `<span class="cw">${esc(why)}</span>` : ''}</span>`;
+    });
+    const score = Math.round(sum / Math.max(1, target.length) * 100);
+    const lab = score >= 85 ? t('coachGreat') : score >= 65 ? t('coachGood') : t('coachMore');
+    out.innerHTML = `<div class="cscore"><b class="${score >= 85 ? 'g' : score >= 65 ? 'm' : 'b'}">${score}</b><span>${lab}</span></div>
+      <div class="csyl">${cells.join('')}</div>
+      ${heard ? `<p class="muted" style="font-size:14px;margin-top:10px">${t('heard')}: <span class="${zh ? 'han' : ''}">${esc(heard)}</span></p>` : `<p class="muted" style="font-size:14px;margin-top:10px">${t(window.SpeechRecognition || window.webkitSpeechRecognition ? 'coachNone' : 'coachNoSR')}</p>`}
+      ${tips.size ? `<div class="tips" style="margin-top:12px">${[...tips].map(x => `<div><p>${esc(x)}</p></div>`).join('')}</div>` : ''}`;
+    drawPitch(segs); if (score >= 65) addXP(score >= 85 ? 10 : 5);
+    S.coach ||= {}; S.coach[text] = Math.max(S.coach[text] || 0, score); save();
+  };
+  $('#cRec', bg).onclick = async () => {
+    if (busy) { finish(); return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    } catch { toast(t('noMic')); return; }
+    stopSpeak(); busy = true; heard = ''; frames = []; out.innerHTML = ''; $('#cMine', bg).hidden = true;
+    $('#cRec', bg).innerHTML = `${ICON.stop.replace('<svg', '<svg width="18" height="18"')} ${t('stopBtn')}`; live.textContent = t('listening');
+    const chunks = []; rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = () => { url && URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); $('#cMine', bg).hidden = false; };
+    rec.start();
+    ac = new AudioContext(); const an = ac.createAnalyser(); an.fftSize = 2048; ac.createMediaStreamSource(stream).connect(an);
+    const buf = new Float32Array(an.fftSize), t0 = performance.now(); let lastVoice = t0;
+    const maxMs = 2500 + target.length * 650;
+    const tick = () => { an.getFloatTimeDomainData(buf); const f = pitchOf(buf, ac.sampleRate); frames.push({ f: f > 60 && f < 500 ? f : 0 }); if (f) lastVoice = performance.now();
+      const now = performance.now(); if (now - t0 > maxMs || (frames.some(x => x.f) && now - lastVoice > 1300)) { if (!SRi) finish(); else { try { SRi.stop(); } catch {} cancelAnimationFrame(raf); } return; }
+      raf = requestAnimationFrame(tick); };
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; SRi = null;
+    if (SR) { SRi = new SR(); SRi.lang = lang; SRi.interimResults = true; SRi.maxAlternatives = 1;
+      SRi.onresult = e => { heard = [...e.results].map(r => r[0].transcript).join(''); live.textContent = heard; };
+      SRi.onerror = () => {}; SRi.onend = () => { if (busy) finish(); };
+      try { SRi.start(); } catch { SRi = null; } }
+    tick();
+  };
+  return bg;
 }
 
 render();
