@@ -36,10 +36,11 @@ const L = {
   home: ['Trang chủ', '首页', 'Home'], sounds: ['Bảng chữ cái', '字母与发音', 'Alphabet & sounds'], words: ['Từ vựng', '词汇', 'Words'], practice: ['Bài tập củng cố', '巩固练习', 'Review exercises'],
   class: ['Lớp học', '课堂', 'Classes'], mClass: ['Lịch học, vào lớp trực tuyến với giáo viên', '课表，和老师在线上课', 'Timetable and live classes'], talk: ['Giao tiếp', '会话', 'Conversation'], shadow: ['Shadowing', '跟读', 'Shadowing'], sing: ['Học hát', '学唱歌', 'Sing along'], lessons: ['Giáo trình', '课程', 'Lessons'], progress: ['Tiến độ', '进度', 'Progress'],
   streak: ['ngày liên tiếp', '天连续', 'day streak'],
-  heroZh: ['Tiếng Trung, bắt đầu từ âm đầu tiên.', '从第一个音开始学中文。', 'Chinese, from the very first sound.'],
-  heroVi: ['Tiếng Việt, bắt đầu từ âm đầu tiên.', '越南语，从第一个音开始。', 'Vietnamese, from the very first sound.'],
-  leadZh: ['Pinyin, bốn thanh điệu và 1000 từ HSK 3.0 cấp 1–3, có khẩu hình miệng cho từng âm và chấm điểm phát âm. Khoảng 60% từ đã có sẵn trong đầu bạn dưới dạng Hán-Việt.', '拼音、四个声调和 HSK 3.0 一至三级 1000 词，每个音都有口型演示和发音打分。', 'Pinyin, four tones and 200 beginner words (HSK 1–3), with a mouth animation for every sound.'],
-  leadVi: ['29 chữ cái, 6 thanh điệu và 200 từ sơ cấp, có khẩu hình miệng cho từng âm.', '29 个字母、6 个声调和 200 个初级词，每个音都有口型演示。大部分汉越词你一听就懂。', '29 letters, six tones and 200 beginner words, with a mouth animation for every sound.'],
+  heroZh: ['Cây cầu từ tiếng Việt sang tiếng Trung.', '从越南语通往中文的桥。', 'Your bridge from Vietnamese to Chinese.'],
+  heroVi: ['Cây cầu từ tiếng Trung sang tiếng Việt.', '从中文通往越南语的桥。', 'Your bridge from Chinese to Vietnamese.'],
+  eyeZh: ['Khóa tiếng Trung · Pinyin → HSK 7–9', '中文课程 · 拼音 → HSK 7–9', 'Chinese course · Pinyin → HSK 7–9'], eyeVi: ['Khóa tiếng Việt · Ngữ âm → Cao cấp', '越南语课程 · 语音 → 高级', 'Vietnamese course · Sounds → Advanced'],
+  leadZh: ['Từ pinyin, thanh điệu đến HSK 7–9: bài học theo lộ trình, bài tập về nhà chấm ngay, dịch viết hai chiều có giải thích, shadowing với giọng đọc chuẩn, học qua bài hát và lớp học trực tuyến cùng giáo viên. Tận dụng vốn Hán-Việt bạn đã có sẵn.', '从拼音、声调到 HSK 7–9：按部就班的课程、即时批改的作业、带讲解的双向笔译、标准发音的跟读、学唱歌，还有和老师一起的在线课堂。', 'From pinyin to HSK 7–9: lessons, homework, translation, shadowing, songs and live classes.'],
+  leadVi: ['Từ ngữ âm, thanh điệu đến đọc hiểu cao cấp: bài học theo lộ trình, bài tập về nhà chấm ngay, dịch Trung–Việt có giải thích, shadowing tiếng Việt, học hát và lớp học trực tuyến cùng giáo viên.', '从语音、声调到高级阅读：按部就班的课程、即时批改的作业、带讲解的中越互译、越南语跟读、学唱越南歌，还有和老师一起的在线课堂。', 'From sounds to advanced reading: lessons, homework, translation, shadowing, songs and live classes.'],
   start: ['Bắt đầu với phát âm', '从发音开始', 'Start with sounds'], cont: ['Ôn thẻ hôm nay', '复习今天的卡片', 'Review today\'s cards'],
   wotd: ['Từ của hôm nay', '今日一词', 'Word of the day'],
   fWords: ['từ sơ cấp', '个初级词', 'beginner words'], fDue: ['thẻ đến hạn ôn', '张卡待复习', 'cards due'], fLearned: ['từ đã thuộc', '个已掌握', 'words learned'],
@@ -122,7 +123,27 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], hotP: ['Mỗi lần bạn quay lại là một bộ câu mới. Chạm vào từ hoặc câu ví dụ để nghe.', '每次回来都会换一组新词。点词语或例句听发音。', 'A new set every session. Tap to listen.'], hotMore: ['Đổi bộ khác', '换一组', 'Show more'], etyT: ['Chữ Hán kể chuyện', '汉字的故事', 'Character stories'], etyP: ['Chữ Hán bắt đầu từ hình vẽ. Xem nét vẽ cổ biến thành chữ, hoặc ghép các bộ phận thành chữ mới — nhớ nét lâu hơn nhiều.', '汉字从图画开始。看古老的图画怎样变成今天的字，或者部件怎样组成新字。', 'See how pictures became characters.'], advIntro: ['Phó bản cao cấp: mỗi bài là một đoạn văn theo chủ đề — luyện dịch (gợi ý ẩn, lật dần) và shadowing cả đoạn ở mục Shadowing › Cao cấp.', '高级副本：每篇是一段主题文章——可做翻译练习（提示先隐藏，逐个翻开），也可在“跟读 › 高级”里整段跟读。', 'Advanced: topic passages for translation and shadowing.'], advLv: ['Cao cấp (HSK 5–9)', '高级（HSK 5–9）', 'Advanced'], advShort: ['Cao cấp', '高级', 'Advanced'], autoNext: ['Tự sang bài tiếp', '自动播放下一篇', 'Auto-next'], nextIn: ['bài tiếp theo sau 2 giây…', '2 秒后播放下一篇……', 'next in 2s…'], glossT: ['Từ vựng của bài', '本篇词汇', 'Glossary'], translate: ['Dịch viết Trung Việt / Việt Trung', '中越 / 越中笔译', 'Translation'], trT: ['Dịch viết Trung Việt / Việt Trung', '中越 / 越中笔译', 'Translation practice'], trP: ['Dịch câu và đoạn văn hai chiều. Từ gợi ý được ẩn, bí thì lật dần từng thẻ. Nộp bài là chấm ngay: chỉ chỗ thiếu, cấu trúc nên dùng, giải thích và bản dịch mẫu.', '句子和段落双向翻译。提示词先隐藏，写不出来时再一张张翻开。提交后立即批改：指出遗漏、应该用的结构、解释和参考译文。', 'Translate both ways; hints are hidden until you flip them; instant marking with explanations.'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
+  pathE: ['Lộ trình', '学习路线', 'Path'], pathT: ['Đi từng bước, từ âm đầu tiên đến cao cấp', '一步一步，从第一个音到高级', 'Step by step'], pathP: ['Mỗi cấp có bài học, từ vựng, ngữ pháp và bài tập về nhà. Cấp cao có đoạn văn theo chủ đề để dịch và shadowing.', '每一级都有课文、词汇、语法和作业；高级有主题文章，可以笔译和跟读。', 'Lessons, words, grammar and homework at every level.'],
+  featE: ['Học gì ở Cầu · 桥', '在 Cầu · 桥 学什么', 'What you get'], featT: ['Mọi kỹ năng trong một nơi', '所有技能，一个地方', 'Every skill in one place'],
+  f1: ['Giáo trình theo cấp, mỗi bài có từ vựng, mẫu câu, ngữ pháp so sánh Việt–Trung và bài tập về nhà nhiều dạng.', '按级别的课程，每课有词汇、句型、中越对比语法和多种作业。', 'Graded lessons with homework.'], f2: ['Thẻ nhớ lặp lại ngắt quãng, nghe – chọn – điền – sắp xếp câu, ôn đúng từ sắp quên.', '间隔重复卡片，听、选、填、排序，复习快忘的词。', 'Spaced review.'],
+  f3: ['Khẩu hình miệng cho từng âm, ghi âm và máy chấm điểm phát âm, nhận diện thanh điệu.', '每个音都有口型动画，录音后自动评分并识别声调。', 'Mouth animations and scoring.'], f4: ['Dịch câu và đoạn văn hai chiều, gợi ý ẩn lật dần, chấm ngay kèm cấu trúc nên dùng và bản dịch mẫu.', '句子和段落双向翻译，提示可逐个翻开，提交即批改，附结构讲解与参考译文。', 'Two-way translation with marking.'],
+  f5: ['Đọc nhại theo từng câu, chỉnh tốc độ, khoảng nghỉ, tự sang bài tiếp; dán link video để shadow theo nhân vật.', '逐句跟读，调速度和停顿，自动播放下一篇；也可贴视频链接跟着角色读。', 'Shadowing with auto-next.'], f6: ['Dán link bài hát: lời chạy theo nhạc, có phiên âm và nghĩa từng từ.', '贴上歌曲链接：歌词跟着音乐走，有拼音和每个词的意思。', 'Learn with songs.'],
+  f7: ['Lớp học trực tuyến: gọi video, bảng trắng, bài tập chấm đúng sai ngay, lịch học và nhắc lịch.', '在线课堂：视频通话、白板、即时判对错的练习、课表和提醒。', 'Live classes.'], f8: ['Kho từ vựng có nét bút động, bộ thủ, chiết tự và âm Hán-Việt.', '词汇库有笔顺动画、部首、字源和汉越音。', 'Dictionary with strokes and stories.'],
+  stepE: ['Một buổi học', '一节课', 'A session'], stepT: ['Mỗi bài học trong 4 bước', '每课四步', 'Four steps per lesson'],
+  s1T: ['Nghe và nhìn khẩu hình', '听音，看口型', 'Listen'], s1P: ['Nghe giọng chuẩn, xem miệng – lưỡi chuyển động, rồi tự ghi âm để máy chấm.', '听标准发音，看口型和舌位，再录音让系统打分。', ''],
+  s2T: ['Học từ và mẫu câu', '学词语和句型', 'Learn'], s2P: ['Từ vựng có nét bút, bộ thủ, chuyện chữ Hán; ngữ pháp có so sánh với tiếng mẹ đẻ.', '词语有笔顺、部首和字源故事；语法和母语对比讲解。', ''],
+  s3T: ['Làm bài tập về nhà', '做课后作业', 'Practise'], s3P: ['Nghe chọn, điền từ, sắp xếp câu, dịch — chấm ngay, giải thích chỗ sai.', '听选、填空、排序、翻译——立即批改，解释错误。', ''],
+  s4T: ['Nói to và ôn lại', '开口说，再复习', 'Speak & review'], s4P: ['Shadowing đoạn văn, hát theo bài hát, thẻ nhớ tự nhắc từ sắp quên.', '跟读课文、跟唱歌曲，卡片自动提醒快忘的词。', ''],
+  teachE: ['Cho giáo viên', '给老师', 'For teachers'], teachT: ['Dạy trực tuyến ngay trên Cầu · 桥', '直接在 Cầu · 桥 上课', 'Teach live on Cầu · 桥'], teachP: ['Học viên tự đăng ký, giáo viên duyệt. Xếp thời khóa biểu, mở phòng học có video, bảng trắng và bài tập tương tác.', '学生自己注册，老师审核。排课表，开设有视频、白板和互动练习的教室。', 'Students sign up, teachers approve.'], teachCta: ['Mở Lớp học', '进入课堂', 'Open Class'],
+  t1: ['Duyệt học viên, chia lớp', '审核学生，分班', 'Approve students'], t2: ['Thời khóa biểu và nhắc lịch trong web', '课表与网页提醒', 'Timetable and reminders'], t3: ['Gọi video, bảng trắng, con trỏ chung', '视频通话、白板、共享光标', 'Video, whiteboard'], t4: ['Bài tập trong lớp, chấm đúng sai tức thì', '课堂练习，即时判对错', 'Live exercises'],
+  faqT: ['Câu hỏi thường gặp', '常见问题', 'FAQ'],
+  q1: ['Tôi chưa biết gì, bắt đầu từ đâu?', '零基础从哪里开始？', 'Where do I start?'], q1a: ['Vào Bảng chữ cái để học âm và thanh điệu, rồi mở Giáo trình bài đầu tiên. Mỗi bài có bài tập về nhà để kiểm tra.', '先在“字母与发音”学发音和声调，再打开课程第一课。每课都有作业检查。', 'Start with the sounds, then lesson one.'],
+  q2: ['Có mất phí không?', '要收费吗？', 'Is it free?'], q2a: ['Toàn bộ bài học và bài tập trên web hiện dùng miễn phí. Lớp học trực tuyến do giáo viên của bạn tổ chức.', '网站上的课程和练习目前免费使用。在线课堂由你的老师组织。', 'Lessons and exercises are free.'],
+  q3: ['Tiến độ học được lưu ở đâu?', '学习进度保存在哪里？', 'Where is progress saved?'], q3a: ['Tiến độ cá nhân lưu ngay trên trình duyệt của bạn. Lớp học và lịch học lưu trong tài khoản khi bạn đăng nhập.', '个人进度保存在你的浏览器里；课堂和课表在登录后保存在账户中。', 'In your browser; classes in your account.'],
+  q4: ['Máy chấm phát âm và bài dịch có chính xác không?', '发音和翻译评分准确吗？', 'How accurate is the marking?'], q4a: ['Máy chấm giúp bạn luyện nhanh và chỉ ra lỗi thường gặp, nhưng không thay được giáo viên. Bài dịch dài nên nhờ giáo viên xem lại.', '自动评分能帮你快速练习、指出常见错误，但不能代替老师。长篇翻译建议请老师再看。', 'Helpful, but not a teacher.'],
+  q5: ['Dùng trên điện thoại được không?', '手机能用吗？', 'Does it work on phones?'], q5a: ['Được. Giao diện tự co giãn theo màn hình; ghi âm cần cho phép micro.', '可以，界面会自动适应屏幕；录音需要允许使用麦克风。', 'Yes.'],
+  endT: ['Bắt đầu bài đầu tiên hôm nay', '今天就开始第一课', 'Start your first lesson today'], hotP: ['Mỗi lần bạn quay lại là một bộ câu mới. Chạm vào từ hoặc câu ví dụ để nghe.', '每次回来都会换一组新词。点词语或例句听发音。', 'A new set every session. Tap to listen.'], hotMore: ['Đổi bộ khác', '换一组', 'Show more'], etyT: ['Chữ Hán kể chuyện', '汉字的故事', 'Character stories'], etyP: ['Chữ Hán bắt đầu từ hình vẽ. Xem nét vẽ cổ biến thành chữ, hoặc ghép các bộ phận thành chữ mới — nhớ nét lâu hơn nhiều.', '汉字从图画开始。看古老的图画怎样变成今天的字，或者部件怎样组成新字。', 'See how pictures became characters.'], advIntro: ['Phó bản cao cấp: mỗi bài là một đoạn văn theo chủ đề — luyện dịch (gợi ý ẩn, lật dần) và shadowing cả đoạn ở mục Shadowing › Cao cấp.', '高级副本：每篇是一段主题文章——可做翻译练习（提示先隐藏，逐个翻开），也可在“跟读 › 高级”里整段跟读。', 'Advanced: topic passages for translation and shadowing.'], advLv: ['Cao cấp (HSK 5–9)', '高级（HSK 5–9）', 'Advanced'], advShort: ['Cao cấp', '高级', 'Advanced'], autoNext: ['Tự sang bài tiếp', '自动播放下一篇', 'Auto-next'], nextIn: ['bài tiếp theo sau 2 giây…', '2 秒后播放下一篇……', 'next in 2s…'], glossT: ['Từ vựng của bài', '本篇词汇', 'Glossary'], translate: ['Dịch viết Trung Việt / Việt Trung', '中越 / 越中笔译', 'Translation'], trT: ['Dịch viết Trung Việt / Việt Trung', '中越 / 越中笔译', 'Translation practice'], trP: ['Dịch câu và đoạn văn hai chiều. Từ gợi ý được ẩn, bí thì lật dần từng thẻ. Nộp bài là chấm ngay: chỉ chỗ thiếu, cấu trúc nên dùng, giải thích và bản dịch mẫu.', '句子和段落双向翻译。提示词先隐藏，写不出来时再一张张翻开。提交后立即批改：指出遗漏、应该用的结构、解释和参考译文。', 'Translate both ways; hints are hidden until you flip them; instant marking with explanations.'],
   trHsk2T: ['30 câu dịch Việt → Trung (HSK 2) — mỗi lần 10 câu', '越译汉 30 句（HSK 2）——每次 10 句', '30 Vietnamese → Chinese sentences (HSK 2)'], trHowZh: ['Gõ bản dịch tiếng Trung (chữ Hán) dưới từng câu, rồi bấm Nộp bài ở cuối trang.', '在每句下面写出中文译文，然后点页面最下方的“提交”。', 'Type your Chinese translation under each sentence, then submit.'], trHowVi: ['Gõ bản dịch tiếng Việt (có dấu) dưới từng câu, rồi bấm Nộp bài ở cuối trang.', '在每句下面写出越南语译文（带声调），然后点页面最下方的“提交”。', 'Type your Vietnamese translation under each sentence, then submit.'],
   trHints: ['Từ vựng & cấu trúc gợi ý', '提示词与结构', 'Hints'], trHintsP: ['Đang ẩn. Chạm vào từng thẻ để lật khi bí.', '已隐藏。写不出来时点一张卡片翻开。', 'Hidden — tap a card to reveal.'], trShowAll: ['Lật hết', '全部翻开', 'Reveal all'], trStruct: ['Gợi ý cấu trúc', '结构提示', 'Structure hint'],
   trPhZh: ['Bản dịch tiếng Trung…', '中文译文……', 'Chinese translation…'], trPhVi: ['Bản dịch tiếng Việt…', '越南语译文……', 'Vietnamese translation…'], trSubmit: ['Nộp bài', '提交', 'Submit'], trEmpty: ['Chưa làm câu này.', '这句还没写。', 'Not answered.'],
@@ -171,7 +192,7 @@ const L = {
   noMic: ['Không mở được micro ở đây. Hãy mở file index.html trực tiếp bằng Chrome để dùng ghi âm.', '这里无法使用麦克风。请用 Chrome 直接打开 index.html。', 'Microphone is blocked here. Open index.html directly in Chrome.'],
   noSR: ['Trình duyệt chưa hỗ trợ nhận diện giọng nói. Dùng Chrome hoặc Edge.', '浏览器不支持语音识别，请用 Chrome 或 Edge。', 'Speech recognition needs Chrome or Edge.'],
   listening: ['Đang nghe…', '正在听…', 'Listening…'],
-  foot: ['Cầu · 桥: học Trung ⇄ Việt sơ cấp. Tiến độ lưu trên trình duyệt này.', '桥 · Cầu：中越双向初级学习。进度保存在本浏览器。', 'Cầu · 桥: beginner Chinese ⇄ Vietnamese.'],
+  foot: ['Cầu · 桥: học Trung ⇄ Việt từ nhập môn đến cao cấp. Tiến độ lưu trên trình duyệt này.', 'Cầu · 桥：中越双语，从入门到高级。进度保存在本浏览器。', 'Cầu · 桥: Chinese ⇄ Vietnamese from beginner to advanced. Progress is saved in this browser.'],
   topic: { greet: ['Chào hỏi', '问候', 'Greetings'], people: ['Con người', '人物', 'People'], family: ['Gia đình', '家庭', 'Family'], num: ['Số đếm', '数字', 'Numbers'], shop: ['Mua sắm', '购物', 'Shopping'], food: ['Ăn uống', '饮食', 'Food'], place: ['Địa điểm', '地点', 'Places'], time: ['Thời gian', '时间', 'Time'], thing: ['Đồ vật', '事物', 'Things'], verb: ['Động từ', '动词', 'Verbs'], adj: ['Tính từ', '形容词', 'Adjectives'], q: ['Từ để hỏi', '疑问词', 'Questions'], hsk: ['Từ HSK 3.0', 'HSK 3.0 词汇', 'HSK 3.0 words'] },
   shapeHint: {
     lips: ['Hai môi khép lại rồi bật ra.', '双唇闭合后打开。', 'Lips close, then release.'],
@@ -608,10 +629,12 @@ function vHome(main) {
   main.innerHTML = `
   <section class="tile parch"><div class="wrap hero">
     <div>
+      <img class="hero-logo" src="logo.svg?v=1" alt="Cầu · 桥" width="268" height="128">
+      <span class="eyebrow">${t(isZh() ? 'eyeZh' : 'eyeVi')}</span>
       <h1>${t(isZh() ? 'heroZh' : 'heroVi')}</h1>
       <p class="lead">${t(isZh() ? 'leadZh' : 'leadVi')}</p>
-      <div class="cta"><a class="btn" href="#sounds">${t('start')}</a><a class="btn ghost" href="#practice" data-flash>${t('cont')}</a></div>
-      <div class="facts"><div><b>${VV().length}</b>${t('fWords')}</div><div><b>${dueWords(VV()).length}</b>${t('fDue')}</div><div><b>${learned(VV()).length}</b>${t('fLearned')}</div></div>
+      <div class="cta"><a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#sounds">${t('sounds')}</a></div>
+      <div class="facts"><div><b>${(isZh() ? window.LESSONS_ZH : window.LESSONS_VI || []).length}</b>${t('fLessons')}</div><div><b>${VV().length}</b>${t('fWords')}</div><div><b>${(window.PASSAGES || []).length + (window.ADV_ZH || []).length + (window.ADV_VI || []).length}</b>${t('fPass')}</div><div><b>${trItems().length}</b>${t('fTr')}</div></div>
     </div>
     <div class="wotd">
       <span class="k">${t('wotd')}</span>
@@ -622,11 +645,18 @@ function vHome(main) {
     </div>
   </div></section>
   <section class="tile light"><div class="wrap">
-    <div class="head"><h2>${t('modsT')}</h2></div>
-    <div class="mods">
-      ${[['lessons', isZh() ? '<span class="han">课</span>' : 'Bài', 'mLessons'], ['sounds', isZh() ? 'ā á ǎ à' : 'à á ả ã', 'mSounds'], ['words', isZh() ? '<span class="han">学</span>' : 'học', 'mWords'], ['practice', '11', 'mPractice'], ['talk', isZh() ? '<span class="han">你好</span>' : 'Chào', 'mTalk'], ['shadow', '0.6×', 'mShadow'], ['sing', '♪', 'mKara']]
-        .map(([k, g, p]) => `<a class="mod" href="#${k}"><span class="glyph">${g}</span><h3>${t(k)}</h3><p>${t(p)}</p><span class="go">${t('open')} ›</span></a>`).join('')}
-    </div>
+    <div class="head"><div><span class="eyebrow">${t('pathE')}</span><h2>${t('pathT')}</h2><p class="lead" style="margin-top:10px">${t('pathP')}</p></div></div>
+    <ol class="path">${(isZh() ? (window.COURSE_LEVELS?.zh || []) : (window.COURSE_LEVELS?.vi || [])).map(L => { const n = (isZh() ? LESSONS_ZH : (window.LESSONS_VI || [])).filter(x => String(x.lv) === L.id).length; const adv = isZh() ? (window.ADV_ZH || []).filter(x => x.lv === L.name).length + (L.id === '7-9' ? (window.ADV_VI || []).length : 0) : (L.id === '5' ? (window.ADV_ZH || []).length + (window.ADV_VI || []).length : 0);
+      return `<li class="${n || adv ? 'on' : ''}"><a href="#lessons"><span class="pn">${esc(L.id)}</span><b>${esc(isZh() && L.id === '0' ? t('phonetics') : L.name)}</b><small>${n ? n + ' ' + t('lessonsN') : adv ? adv + ' ' + t('passN') : t('soon')}</small></a></li>`; }).join('')}</ol>
+  </div></section>
+  <section class="tile parch"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">${t('featE')}</span><h2>${t('featT')}</h2></div></div>
+    <div class="feats">${[['lessons', '📘', 'f1'], ['practice', '🧩', 'f2'], ['sounds', '🎙️', 'f3'], ['translate', '✍️', 'f4'], ['shadow', '🗣️', 'f5'], ['sing', '🎵', 'f6'], ['class', '👩‍🏫', 'f7'], ['words', isZh() ? '字' : 'Aa', 'f8']]
+      .map(([k, g, f]) => `<a class="feat" href="#${k}"><span class="fg">${g}</span><h3>${t(k)}</h3><p>${t(f)}</p><span class="go">${t('open')} ›</span></a>`).join('')}</div>
+  </div></section>
+  <section class="tile light"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">${t('stepE')}</span><h2>${t('stepT')}</h2></div></div>
+    <div class="steps">${['s1', 's2', 's3', 's4'].map((k, i) => `<div class="step"><span class="sn">${i + 1}</span><h3>${t(k + 'T')}</h3><p>${t(k + 'P')}</p></div>`).join('')}</div>
   </div></section>
   <section class="tile dark"><div class="wrap">
     <div class="head"><div><h2>${t('bridgeT')}</h2><p class="lead" style="margin-top:12px">${t('bridgeP')}</p></div></div>
@@ -641,7 +671,16 @@ function vHome(main) {
   ${isZh() ? `<section class="tile light"><div class="wrap">
     <div class="head"><div><h2>${t('etyT')}</h2><p class="lead" style="margin-top:10px">${t('etyP')}</p></div><button class="btn soft sm" id="etyMore">${t('hotMore')}</button></div>
     <div class="ety-row big" id="etyG"></div>
-  </div></section>` : ''}`;
+  </div></section>` : ''}
+  <section class="tile parch"><div class="wrap teach">
+    <div><span class="eyebrow">${t('teachE')}</span><h2>${t('teachT')}</h2><p class="lead" style="margin-top:12px">${t('teachP')}</p><div class="cta" style="margin-top:24px"><a class="btn" href="#class">${t('teachCta')}</a></div></div>
+    <ul class="tlist">${['t1', 't2', 't3', 't4'].map(k => `<li>${t(k)}</li>`).join('')}</ul>
+  </div></section>
+  <section class="tile light"><div class="wrap">
+    <div class="head"><h2>${t('faqT')}</h2></div>
+    <div class="faq">${['q1', 'q2', 'q3', 'q4', 'q5'].map(k => `<details><summary>${t(k)}</summary><p>${t(k + 'a')}</p></details>`).join('')}</div>
+  </div></section>
+  <section class="tile light"><div class="wrap endcta"><img src="logo.svg?v=1" alt="" width="200" height="96"><h2>${t('endT')}</h2><div class="cta"><a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#translate">${t('translate')}</a></div></div></section>`;
   /* mỗi phiên làm việc một bộ mới; bấm "Đổi bộ khác" để xem tiếp */
   const sess = k => { try { let v = sessionStorage.getItem(k); if (v == null) { v = String(Math.random() * 1e9 | 0); sessionStorage.setItem(k, v); } return +v; } catch { return Date.now(); } };
   const seeded = (arr, seed) => { let x = seed || 1; const r = () => (x = (x * 16807) % 2147483647) / 2147483647; const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -659,7 +698,7 @@ function vHome(main) {
   const mouthless = () => {};
   $('#wotdP').onclick = () => play(S.rate); $('#wotdSl').onclick = () => play(.6); $('#wotdA').onclick = () => addCard(w);
   $$('[data-say]', main).forEach(b => b.onclick = () => speak(b.dataset.say, { lang: b.dataset.lang }));
-  $('[data-flash]', main).onclick = () => { pendingEx = 'flash'; };
+  const fl = $('[data-flash]', main); if (fl) fl.onclick = () => { pendingEx = 'flash'; };
   if (isZh()) {
     const host = $('#wotdS'); const chars = [...w.zh]; let i = 0, alive = true; cleanup.push(() => alive = false);
     const size = host.clientWidth || 280;

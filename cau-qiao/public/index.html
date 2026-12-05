@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+SC:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="app.css?v=y1">
+<link rel="stylesheet" href="app.css?v=y2">
 <link rel="stylesheet" href="skin-pastel.css?v=p5">
 <script src="skin.js?v=p5"></script>
 </head>
@@ -17,7 +17,7 @@
 <a class="sr" href="#main">Bỏ qua điều hướng</a>
 <header class="gnav">
   <div class="wrap">
-    <a class="brand" href="#home">Cầu <span class="han">桥</span></a>
+    <a class="brand" href="#home" aria-label="Cầu · 桥"><img class="brand-logo" src="logo.svg?v=1" alt="Cầu · 桥" width="71" height="34"></a>
     <div class="seg" role="group" aria-label="Chế độ học" id="modeSeg">
       <button data-mode="zh" aria-pressed="true">Học tiếng Trung</button>
       <button data-mode="vi" aria-pressed="false">学越南语</button>
@@ -33,7 +33,7 @@
 </header>
 <nav class="snav" aria-label="Mục"><div class="wrap" id="snav"></div></nav>
 <main id="main"><div class="page wrap"><p class="muted">Đang tải…</p></div></main>
-<footer><div class="wrap"><span id="footL">Cầu · 桥: học Trung ⇄ Việt sơ cấp. Dùng nội bộ.</span><span id="footR">Nét chữ Hán: Make Me a Hanzi (Arphic PL). Pinyin: pinyin-pro. Giọng đọc tiếng Việt: Piper vi_VN-vais1000, dữ liệu VAIS-1000 (CC BY 4.0). Giọng đọc tiếng Trung: Kokoro-82M v1.1-zh (Apache 2.0).</span></div></footer>
+<footer><div class="wrap"><span id="footL">Cầu · 桥: học Trung ⇄ Việt từ nhập môn đến cao cấp. Dùng nội bộ.</span><span id="footR">Nét chữ Hán: Make Me a Hanzi (Arphic PL). Pinyin: pinyin-pro. Giọng đọc tiếng Việt: Piper vi_VN-vais1000, dữ liệu VAIS-1000 (CC BY 4.0). Giọng đọc tiếng Trung: Kokoro-82M v1.1-zh (Apache 2.0).</span></div></footer>
 <nav class="tabbar" id="tabbar" aria-label="Tab"></nav>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 <script src="data.js"></script>
@@ -53,7 +53,7 @@
 <script src="hanzi-data.js"></script>
 <script src="radicals.js"></script>
 <script src="config.js?v=h1"></script>
-<script src="app.js?v=y1"></script>
+<script src="app.js?v=y2"></script>
 <script src="classroom.js?v=x1"></script>
 </body>
 </html>
