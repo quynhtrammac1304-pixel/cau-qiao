@@ -117,7 +117,7 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'],
   lineHelp: ['Chạm một dòng để nghe và lặp lại dòng đó. Nút cờ đặt đoạn 60 giây bắt đầu từ dòng ấy. Lời chạy sớm hay muộn thì chỉnh ±0.5s.', '点击一行可循环播放；旗子按钮把 60 秒片段设为从该行开始；歌词快慢可用 ±0.5s 调整。', 'Tap a line to loop it; the flag sets the 60-second part to start there; use ±0.5s if lyrics drift.'],
   setStart: ['Bắt đầu đoạn học từ dòng này', '从这一行开始', 'Start the part here'], startSet: ['Đã đặt điểm bắt đầu', '已设置起点', 'Start point set'],
   library: ['Kho bài hát chung', '公共曲库', 'Shared library'], libSearch: ['Tìm trong kho…', '在曲库中搜索…', 'Search the library…'], onDevice: ['trên máy', '本机', 'on device'],
@@ -1244,7 +1244,7 @@ function vSing(main) {
     <div class="wrap kside">
       <div class="ctrl" style="justify-content:space-between;margin:24px 0 10px"><h3 id="stitle">${t('lyrics')}</h3>
         <span class="ctrl"><span class="speed" id="kseg"><button data-w="0" aria-pressed="true">${t('seg60')}</button><button data-w="1" aria-pressed="false">${t('segAll')}</button></span>
-        <span class="speed" id="koff"><button data-d="-500">−0.5s</button><button data-d="500">+0.5s</button></span></span></div>
+        <span class="speed" id="koff"><button data-sync="1">${t('syncBtn')}</button><button data-d="-500">−0.5s</button><button data-d="500">+0.5s</button></span></span></div>
       <p class="muted" style="font-size:14px;margin-bottom:10px">${t('lineHelp')}</p>
       <div class="slist" id="klist"></div>
       <div class="newwords" id="nw"></div></div></div>`;
@@ -1278,6 +1278,10 @@ function vSing(main) {
     $('#nw').innerHTML = ws.length && !song.tts ? `<h3 style="margin:28px 0 12px">${t('songWords')} <span class="muted" style="font-size:15px;font-weight:400">${ws.length}</span></h3><div class="words">${ws.map(x => { const inV = V.find(v => v.zh === x.w); return `<button class="word" data-w="${esc(x.w)}"><span class="w han">${colorHan(x.w)}</span><span class="r">${colorPy(x.w)}</span><span class="m">${esc(x.m)}</span>${inV ? `<span class="hv">${t('inCourse')}</span>` : ''}</button>`; }).join('')}</div>` : '';
     $$('#nw .word').forEach(b => b.onclick = () => { const v = V.find(x => x.zh === b.dataset.w); v ? openWord(v) : speak(b.dataset.w, { lang: 'zh-CN' }); });
   };
+  let syncing = false;
+  const offKey = () => 'cq-off:' + song.video_id;
+  const saveOff = () => { try { localStorage.setItem(offKey(), String(song.offset_ms || 0)); } catch {} };
+  const offS = () => (song?.offset_ms || 0) / 1000;
   /* ---- players ---- */
   const ytPlayer = async (videoId, start) => {
     const YT = await loadYT(); $('#kvid').hidden = false; $('#kvid').innerHTML = '<div id="ytp"></div>';
@@ -1293,11 +1297,11 @@ function vSing(main) {
     if (song.tts) { if (ttsI >= 0) { showLine(ttsI); fillLine(Math.min(1, (performance.now() - ttsT0) / ttsDur)); raf = requestAnimationFrame(tick); } return; }
     if (!P) return;
     const now = P.time() - (song.offset_ms || 0) / 1000, E = ends(), st = song.start_sec || 0;
-    if (!whole && P.time() >= st + 60) { P.pause(); P.seek(st); }
+    if (!whole && P.time() >= st + offS() + 60) { P.pause(); P.seek(st + offS()); }
     if (loop && now >= loop[1]) P.seek(loop[0] + (song.offset_ms || 0) / 1000);
     let i = -1; song.lines.forEach((l, j) => { if (l.t != null && now >= l.t && now < E[j]) i = j; });
     showLine(i); if (i >= 0) fillLine((now - song.lines[i].t) / Math.max(.3, E[i] - song.lines[i].t));
-    $('#ktime').textContent = whole ? fmt(P.time()) : `${fmt(Math.max(0, P.time() - st))} / 01:00`;
+    $('#ktime').textContent = whole ? fmt(P.time()) : `${fmt(Math.max(0, P.time() - st - offS()))} / 01:00`;
     if (!P.paused()) raf = requestAnimationFrame(tick);
   };
   const ttsPlay = (from = 0) => {
@@ -1311,23 +1315,37 @@ function vSing(main) {
   const load = async s => {
     stopSpeak(); P?.destroy(); P = null; loop = null; ttsI = -1; curLine = -2; song = s;
     $('#kvid').hidden = true; paintList(); showLine(-1);
-    if (s.video_id) P = await ytPlayer(s.video_id, s.start_sec || 0).catch(() => { toast(t('ytFail')); return null; });
+    let saved = null; try { saved = localStorage.getItem('cq-off:' + s.video_id); } catch {}
+    if (saved != null) s.offset_ms = +saved || 0;
+    if (s.video_id) P = await ytPlayer(s.video_id, Math.max(0, (s.start_sec || 0) + offS())).catch(() => { toast(t('ytFail')); return null; });
+    /* video re-uploads often cut or add a few seconds of intro: guess the shift from the two lengths */
+    if (P && saved == null && s.lyDur && s.lines.some(l => l.t != null)) {
+      let vd = 0; for (let k = 0; k < 20 && !(vd = P.duration()); k++) await new Promise(r => setTimeout(r, 150));
+      const d = vd - s.lyDur;
+      if (vd && Math.abs(d) >= 1.5 && Math.abs(d) <= 25) { s.offset_ms = Math.round(d * 10) * 100; P.seek(Math.max(0, (s.start_sec || 0) + offS())); P.pause?.(); toast(`${t('autoSync')}: ${d > 0 ? '+' : ''}${(s.offset_ms / 1000).toFixed(1)}s`); }
+    }
     tick();
   };
   $('#kp').onclick = () => {
     if (!song) return;
     if (song.tts) { if (ttsI >= 0) { stopSpeak(); ttsI = -1; $('#kp').innerHTML = ICON.play; } else ttsPlay(0); return; }
     if (!P) return;
-    if (P.paused()) { const st = song.start_sec || 0; if (!whole && (P.time() < st - .5 || P.time() > st + 60)) P.seek(st); P.play(); } else P.pause();
+    if (P.paused()) { const st = (song.start_sec || 0) + offS(); if (!whole && (P.time() < st - .5 || P.time() > st + 60)) P.seek(Math.max(0, st)); P.play(); } else P.pause();
   };
   $('#ksp').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.rate = +b.dataset.r; P?.rate(+b.dataset.r); $$('#ksp button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
   $('#kview').onclick = e => { const b = e.target.closest('button'); if (!b) return; stage.classList.remove('hide-py', 'hide-tr', 'hide-all'); if (b.dataset.v !== 'full') stage.classList.add(b.dataset.v); $$('#kview button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
   $('#kseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; whole = b.dataset.w === '1'; $$('#kseg button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (song) paintList(); };
-  $('#koff').onclick = e => { const b = e.target.closest('button'); if (!b || !song || song.tts) return; song.offset_ms = (song.offset_ms || 0) + +b.dataset.d; toast(`${t('offset')}: ${(song.offset_ms / 1000).toFixed(1)}s`); tick(); };
+  $('#koff').onclick = e => { const b = e.target.closest('button'); if (!b || !song || song.tts) return; if (b.dataset.sync) { syncing = !syncing; b.setAttribute('aria-pressed', syncing); if (syncing) toast(t('syncHelp')); return; } song.offset_ms = (song.offset_ms || 0) + +b.dataset.d; saveOff(); toast(`${t('offset')}: ${(song.offset_ms / 1000).toFixed(1)}s`); tick(); };
   $('#klist').onclick = e => {
     const sb = e.target.closest('[data-start]');
-    if (sb) { const l = song.lines[+sb.dataset.start]; song.start_sec = Math.max(0, l.t - 1); paintList(); P?.seek(song.start_sec + (song.offset_ms || 0) / 1000); toast(t('startSet')); return; }
+    if (sb) { const l = song.lines[+sb.dataset.start]; song.start_sec = Math.max(0, l.t - 1); paintList(); P?.seek(Math.max(0, song.start_sec + offS())); toast(t('startSet')); return; }
     const b = e.target.closest('.kitem'); if (!b || !song) return; const i = +b.dataset.i;
+    if (syncing && P && !song.tts && song.lines[i].t != null) {
+      /* the tap comes ~0.25 s after the singer starts the line */
+      song.offset_ms = Math.round((P.time() - .25 - song.lines[i].t) * 10) * 100; saveOff();
+      syncing = false; $('#koff [data-sync]').setAttribute('aria-pressed', 'false'); curLine = -2; tick();
+      toast(`${t('synced2')}: ${(song.offset_ms / 1000).toFixed(1)}s`); return;
+    }
     const same = song.tts ? loop === i : loop && loop[0] === song.lines[i].t;
     $$('.kitem').forEach(x => x.classList.remove('loop'));
     if (same) { loop = null; return; }
@@ -1366,7 +1384,7 @@ function vSing(main) {
       lines.forEach((l, i) => { const s = sim(clean(l.a.replace(/=[^/]*/g, '').replace(/[\s/]/g, '')), goal.slice(0, Math.max(4, clean(l.a).length))); if (s > bs && l.t != null) { bs = s; best = i; } });
       if (best >= 0 && bs > .4) start = lines[best].t;
     }
-    const s = { title: ly?.title || cleanTitleC(v.title || ''), artist: ly?.artist || v.channel || '', video_id: v.videoId, start_sec: Math.max(0, start - 1), offset_ms: 0, lines: lines.length ? lines : [{ t: null, a: '…', b: t('noLyrics') }] };
+    const s = { title: ly?.title || cleanTitleC(v.title || ''), artist: ly?.artist || v.channel || '', video_id: v.videoId, lyDur: approx ? 0 : (ly?.duration || 0), start_sec: Math.max(0, start - 1), offset_ms: 0, lines: lines.length ? lines : [{ t: null, a: '…', b: t('noLyrics') }] };
     sst.innerHTML = `${esc(s.title)}${s.artist ? ' · ' + esc(s.artist) : ''}${approx ? ' · ' + t('approxTiming') : ''} · <button class="linkbtn" id="swap">${t('wrongSong')}</button>`;
     $('#swap').onclick = () => pickPanel(res, vi, li, input);
     await load(s); stage.scrollIntoView({ behavior: 'smooth' });
