@@ -126,7 +126,7 @@ const L = {
   needServer: ['Phần tìm bài chỉ chạy khi web được đăng trên máy chủ (xem hướng dẫn README).', '搜歌功能需要部署到服务器后才能使用（见 README）。', 'Search needs the site running on its server (see README).'],
   searching: ['Đang tìm nhạc và lời…', '正在查找歌曲和歌词…', 'Searching…'], preparing: ['Đang tách cụm từ và dịch lời…', '正在分词并翻译歌词…', 'Preparing lyrics…'],
   inLibrary: ['Đã có trong kho', '曲库里已有', 'Already in the library'], pickVideo: ['Chọn bản nhạc', '选择音乐', 'Pick the track'], pickLyrics: ['Chọn lời bài hát', '选择歌词', 'Pick the lyrics'],
-  synced: ['có mốc thời gian', '带时间轴', 'synced'], plainOnly: ['chỉ có lời', '无时间轴', 'plain'], noLyrics: ['Không tìm thấy lời. Bạn có thể dán lời vào mục tải file.', '没找到歌词。', 'No lyrics found.'],
+  synced: ['có mốc thời gian', '带时间轴', 'synced'], plainOnly: ['chỉ có lời', '无时间轴', 'plain'], noLyrics: ['Không tìm thấy lời. Thử dán tên bài kèm ca sĩ, hoặc vài câu lời bài hát.', '没找到歌词。试试输入歌名加歌手，或粘贴几句歌词。', 'No lyrics found.'],
   noVideo: ['Không tìm thấy video.', '没找到视频。', 'No video found.'], ytOff: ['Máy chủ chưa có khóa YouTube API.', '服务器缺少 YouTube API 密钥。', 'YouTube API key missing.'],
   source: ['Nguồn', '来源', 'Source'], learnIt: ['Học bài này', '学这首歌', 'Learn this song'], savedShared: ['Đã lưu vào kho chung', '已存入公共曲库', 'Saved to the shared library'],
   ytFail: ['Không tải được trình phát YouTube.', '无法加载 YouTube 播放器。', 'YouTube player failed to load.'], loadFail: ['Không mở được bài này.', '无法打开这首歌。', 'Could not open this song.'], bgFile: ['Ảnh nền (tùy chọn)', '背景图片（可选）', 'Background image (optional)'], more: ['Thêm', '更多', 'More'],

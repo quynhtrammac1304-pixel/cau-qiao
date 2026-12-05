@@ -1,6 +1,6 @@
 import { json, limited, getJSON } from '../../../lib/util.js';
 import { youtubeId, searchVideos } from '../../../lib/youtube.js';
-import { searchLyrics, cleanTitle, splitArtist } from '../../../lib/lyrics.js';
+import { searchLyrics, cleanTitle, splitArtist, titleCandidates } from '../../../lib/lyrics.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,6 +50,13 @@ export async function POST(req) {
 
 async function findLyrics(query, source) {
   const tries = [];
+  if (source.title) {
+    const { titles, artists } = titleCandidates(source.title, source.author || '');
+    for (const ti of titles.slice(0, 3)) {
+      for (const a of artists.slice(0, 2)) tries.push(searchLyrics({ title: ti, artist: a }));
+      tries.push(searchLyrics({ q: [ti, artists[0] || ''].join(' ').trim() }));
+    }
+  }
   for (const g of splitArtist(query)) tries.push(searchLyrics(g));
   tries.push(searchLyrics({ q: query }));
   if (source.author) tries.push(searchLyrics({ q: `${query} ${source.author}` }));
