@@ -1,0 +1,117 @@
+/* Cầu · 桥 — giao diện "Vườn hoa pastel". Chỉ áp dụng khi <html data-skin="pastel">.
+   Màu: kem hồng, hồng đào, bạc hà, oải hương, vàng bơ; chữ nâu ấm. Hoa lá là SVG tự vẽ. */
+:root[data-skin=pastel]{
+  color-scheme:light;
+  --bg:#fff7f3; --canvas:#ffffff; --tile:#c9b8e8; --tile2:#a8d8c8;
+  --ink:#4a3b3b; --muted:#8a7676; --hair:#f1dcd6; --chip:#fdebe6;
+  --blue:#e46f93; --blue-ink:#fff; --good:#3f9a6e; --bad:#d9576f;
+  --peach:#f4a7b9; --mint:#a8d8c8; --lav:#c9b8e8; --butter:#ffe3a3; --sky:#b9dcf2;
+  --t1:#e0607e; --t2:#e08a2e; --t3:#3f9a6e; --t4:#4f86d0; --t5:#a99393; --t6:#a06b45;
+  --r-sm:12px; --r-md:18px; --r-lg:26px;
+  --sans:"Nunito","Quicksand",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --han:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --shadow:0 6px 20px rgba(228,111,147,.10),0 1px 3px rgba(74,59,59,.06);
+  /* hoa 5 cánh, lá, cỏ */
+  --flower:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f4a7b9'%3E%3Ccircle cx='20' cy='10' r='7'/%3E%3Ccircle cx='29.5' cy='17' r='7'/%3E%3Ccircle cx='26' cy='28' r='7'/%3E%3Ccircle cx='14' cy='28' r='7'/%3E%3Ccircle cx='10.5' cy='17' r='7'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23ffe3a3'/%3E%3C/svg%3E");
+  --flower2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23c9b8e8'%3E%3Cellipse cx='20' cy='9' rx='5' ry='8'/%3E%3Cellipse cx='20' cy='31' rx='5' ry='8'/%3E%3Cellipse cx='9' cy='20' rx='8' ry='5'/%3E%3Cellipse cx='31' cy='20' rx='8' ry='5'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23fff'/%3E%3C/svg%3E");
+  --sprig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath d='M30 78 C30 55 28 35 34 6' stroke='%2384c2a6' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cg fill='%23a8d8c8'%3E%3Cpath d='M31 60 C18 58 10 48 12 40 C22 42 30 50 31 60Z'/%3E%3Cpath d='M31 46 C44 44 50 34 48 26 C38 28 31 36 31 46Z'/%3E%3Cpath d='M32 30 C22 28 17 20 19 13 C27 15 32 22 32 30Z'/%3E%3C/g%3E%3C/svg%3E");
+  --grass:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q10 14 14 40 Q20 6 28 40 Q34 18 40 40 Q48 2 54 40 Q60 20 66 40 Q74 10 80 40 Q88 22 94 40 Q100 4 108 40 Q116 16 122 40 Q128 8 136 40 Q142 24 148 40 Q156 6 162 40 Q170 18 176 40 Q182 10 190 40 Q198 22 204 40 Q210 4 218 40 Q226 16 232 40 Q236 26 240 40Z' fill='%23a8d8c8' opacity='.55'/%3E%3C/svg%3E");
+}
+:root[data-skin=pastel] body{background:var(--bg);font-weight:500;letter-spacing:0;
+  background-image:radial-gradient(circle at 8% 12%,rgba(244,167,185,.14) 0 120px,transparent 121px),radial-gradient(circle at 92% 30%,rgba(201,184,232,.16) 0 150px,transparent 151px),radial-gradient(circle at 15% 85%,rgba(168,216,200,.16) 0 140px,transparent 141px);background-attachment:fixed}
+:root[data-skin=pastel] h1,:root[data-skin=pastel] h2,:root[data-skin=pastel] h3{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+:root[data-skin=pastel] a{color:var(--blue)}
+
+/* top bars: kem thay đen */
+:root[data-skin=pastel] .gnav{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--hair)}
+:root[data-skin=pastel] .gnav select{background:var(--chip);color:var(--ink)}
+:root[data-skin=pastel] .gnav a,:root[data-skin=pastel] .gnav .brand{color:var(--ink)}
+:root[data-skin=pastel] .gnav [aria-pressed=true],:root[data-skin=pastel] .gnav .seg [aria-checked=true],:root[data-skin=pastel] .gnav .seg button[aria-pressed=true]{background:var(--peach)!important;color:#fff!important}
+:root[data-skin=pastel] .gnav .seg{background:var(--chip)!important}
+:root[data-skin=pastel] .gnav .seg button{color:var(--ink)}
+:root[data-skin=pastel] .snav{background:color-mix(in srgb,#fff7f3 85%,transparent);border-bottom:1px dashed var(--hair)}
+:root[data-skin=pastel] .snav a{font-weight:700}
+:root[data-skin=pastel] .snav a[aria-current=page]{background:var(--peach);color:#fff}
+
+/* buttons */
+:root[data-skin=pastel] .btn{font-weight:800;box-shadow:0 4px 0 color-mix(in srgb,var(--blue) 55%,#7a3a4d 20%);transform:translateY(0);transition:transform 140ms var(--ease),box-shadow 140ms var(--ease)}
+:root[data-skin=pastel] .btn:active{transform:translateY(3px) scale(.98);box-shadow:0 1px 0 color-mix(in srgb,var(--blue) 55%,#7a3a4d 20%)}
+:root[data-skin=pastel] .btn.soft{background:var(--chip);color:var(--ink);box-shadow:0 3px 0 #f1d3cb}
+:root[data-skin=pastel] .btn.ghost{background:#fff;box-shadow:0 3px 0 #f1d3cb}
+:root[data-skin=pastel] .icon-btn{background:var(--chip);box-shadow:0 3px 0 #f1d3cb}
+:root[data-skin=pastel] .icon-btn.play{background:var(--blue);color:#fff;box-shadow:0 3px 0 #c4577a}
+:root[data-skin=pastel] .chips button,:root[data-skin=pastel] .speed button{font-weight:700}
+:root[data-skin=pastel] .chips button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#2f5e4c}
+:root[data-skin=pastel] .speed{background:var(--chip)}
+:root[data-skin=pastel] .speed button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(228,111,147,.18)}
+
+/* cards: bo tròn, bóng hồng, hoa nhỏ ở góc */
+:root[data-skin=pastel] .card,:root[data-skin=pastel] .lcard,:root[data-skin=pastel] .gcard,:root[data-skin=pastel] .word,:root[data-skin=pastel] .sline,:root[data-skin=pastel] .wday,:root[data-skin=pastel] .sheet{box-shadow:var(--shadow);border-radius:var(--r-lg)}
+:root[data-skin=pastel] .sline{border-radius:20px}
+:root[data-skin=pastel] .lcard,:root[data-skin=pastel] .gcard,:root[data-skin=pastel] .card{position:relative;overflow:hidden}
+:root[data-skin=pastel] .lcard::after,:root[data-skin=pastel] .gcard::after{content:"";position:absolute;right:-6px;top:-6px;width:44px;height:44px;background:var(--flower) center/contain no-repeat;opacity:.9;transform:rotate(-12deg);transition:transform 400ms var(--ease);pointer-events:none}
+:root[data-skin=pastel] .lcard:nth-child(3n+2)::after,:root[data-skin=pastel] .gcard:nth-child(2n)::after{background-image:var(--flower2)}
+:root[data-skin=pastel] .lcard:nth-child(3n)::after{background-image:var(--sprig);width:36px;height:48px;top:-4px}
+@media (hover:hover){:root[data-skin=pastel] .lcard:hover::after{transform:rotate(18deg) scale(1.12)}:root[data-skin=pastel] .lcard:hover{transform:translateY(-3px)}}
+:root[data-skin=pastel] .lcard{border:2px solid transparent}
+:root[data-skin=pastel] .lcard:nth-child(4n+1){background:linear-gradient(180deg,#fff 70%,#fff0f4)}
+:root[data-skin=pastel] .lcard:nth-child(4n+2){background:linear-gradient(180deg,#fff 70%,#eef9f4)}
+:root[data-skin=pastel] .lcard:nth-child(4n+3){background:linear-gradient(180deg,#fff 70%,#f4f0fb)}
+:root[data-skin=pastel] .lcard:nth-child(4n){background:linear-gradient(180deg,#fff 70%,#fff8e6)}
+:root[data-skin=pastel] .lcard .ln{color:var(--blue);font-weight:700}
+:root[data-skin=pastel] .group-t{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);background:#fff;padding:6px 14px 6px 10px;border-radius:999px;box-shadow:var(--shadow)}
+:root[data-skin=pastel] .group-t::before{content:"";width:18px;height:18px;background:var(--flower) center/contain no-repeat}
+:root[data-skin=pastel] .word:nth-child(5n+1){background:#fff8fa}:root[data-skin=pastel] .word:nth-child(5n+2){background:#f6fcf9}:root[data-skin=pastel] .word:nth-child(5n+3){background:#faf7fe}:root[data-skin=pastel] .word:nth-child(5n+4){background:#fffcf2}
+:root[data-skin=pastel] .hv{background:var(--chip);color:#a0566d}
+:root[data-skin=pastel] .gcmp{background:#fff4d6;border-left:4px solid var(--butter)}
+:root[data-skin=pastel] .gcmp b{color:#b07a18}
+:root[data-skin=pastel] .gcard h3{color:var(--blue)}
+:root[data-skin=pastel] .gcard .sline{background:var(--bg)}
+:root[data-skin=pastel] .tips>div{background:#fff;border-radius:20px;box-shadow:var(--shadow)}
+
+/* page heads: cành lá + cỏ */
+:root[data-skin=pastel] .page-head{position:relative;padding-top:8px}
+:root[data-skin=pastel] .page-head h1{position:relative;display:inline-block}
+:root[data-skin=pastel] .page-head h1::after{content:"";position:absolute;right:-46px;top:-14px;width:40px;height:54px;background:var(--sprig) center/contain no-repeat;transform-origin:bottom center;animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+:root[data-skin=pastel] .lsec h2{display:flex;align-items:center;gap:10px}
+:root[data-skin=pastel] .lsec h2::before{content:"";width:26px;height:26px;flex:none;background:var(--flower2) center/contain no-repeat}
+
+/* home tiles: dark → pastel */
+:root[data-skin=pastel] .tile.dark{background:linear-gradient(160deg,#efe7fb,#e3f4ee);color:var(--ink)}
+:root[data-skin=pastel] .tile.dark .muted,:root[data-skin=pastel] .tile.dark .lead{color:var(--muted)}
+:root[data-skin=pastel] .tile.dark a{color:var(--blue)}
+:root[data-skin=pastel] .tile.dark .btn.ghost{color:var(--blue);border-color:var(--blue)}
+:root[data-skin=pastel] .tile.dark *{--tile:#fff}
+:root[data-skin=pastel] .tile{position:relative}
+:root[data-skin=pastel] .tile.parch::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--grass) bottom/100% 100% no-repeat;pointer-events:none}
+:root[data-skin=pastel] .hero h1 .w{display:inline-block;animation:pop 700ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}
+
+/* dark stages (karaoke, shadow viewer) → oải hương nhạt */
+:root[data-skin=pastel] .stage,:root[data-skin=pastel] .kstage{background:linear-gradient(170deg,#f3ecff,#e9f6f1)!important;color:var(--ink)!important}
+:root[data-skin=pastel] .stage .speed button,:root[data-skin=pastel] .kbar .speed button{color:var(--ink)}
+:root[data-skin=pastel] .stage .icon-btn{background:#fff;color:var(--ink)}
+
+/* mobile tab bar */
+:root[data-skin=pastel] .tabbar{background:color-mix(in srgb,#fff 92%,transparent);border-top:1px dashed var(--hair)}
+:root[data-skin=pastel] .tb[aria-current=page]{color:var(--blue)}
+:root[data-skin=pastel] .toast{background:var(--ink);color:#fff}
+
+/* falling petals when something goes right */
+.petal{position:fixed;z-index:90;width:18px;height:18px;pointer-events:none;background:var(--flower) center/contain no-repeat;animation:petal 1400ms cubic-bezier(.2,.7,.3,1) forwards}
+.petal.b{background-image:var(--flower2)}
+@keyframes petal{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
+:root[data-skin=pastel] a.btn{color:var(--blue-ink)}
+:root[data-skin=pastel] a.btn.soft{color:var(--ink)}
+:root[data-skin=pastel] a.btn.ghost{color:var(--blue)}
+:root[data-skin=pastel] .page-head h1{justify-self:start}
+:root[data-skin=pastel] body{background-image:radial-gradient(circle at 6% 10%,rgba(244,167,185,.10) 0 110px,transparent 111px),radial-gradient(circle at 94% 28%,rgba(201,184,232,.12) 0 140px,transparent 141px),radial-gradient(circle at 12% 88%,rgba(168,216,200,.12) 0 130px,transparent 131px)}
+/* hero: chùm hoa quanh thẻ "từ của hôm nay", cỏ dưới chân */
+:root[data-skin=pastel] .hero>div:last-child{position:relative}
+:root[data-skin=pastel] .hero>div:last-child::before{content:"";position:absolute;left:-34px;top:-30px;width:86px;height:86px;background:var(--flower) 0 0/52px no-repeat,var(--flower2) 40px 38px/40px no-repeat;z-index:1;animation:sway 6s ease-in-out infinite;transform-origin:30% 80%}
+:root[data-skin=pastel] .hero>div:last-child::after{content:"";position:absolute;right:-22px;bottom:-26px;width:70px;height:96px;background:var(--sprig) center/contain no-repeat;z-index:1;animation:sway 5s ease-in-out infinite reverse;transform-origin:bottom center}
+:root[data-skin=pastel] .hero h1{color:var(--ink)}
+:root[data-skin=pastel] .hero h1 .w:nth-child(4n+1){color:#e46f93}
+:root[data-skin=pastel] .tile.parch::after{height:44px}
+@media (max-width:860px){:root[data-skin=pastel] .hero>div:last-child::before{left:-10px;top:-24px}:root[data-skin=pastel] .hero>div:last-child::after{right:-6px}}
