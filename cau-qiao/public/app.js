@@ -122,7 +122,13 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], viLessonsP: ['Giáo trình tiếng Việt cho người Trung Quốc: 9 bài ngữ âm, 12 bài sơ cấp (theo khung VSL 1) và 10 bài trung cấp (theo khung VSL 3). Giải thích bằng tiếng Trung, có so sánh với tiếng Trung.', '给中文母语者的越南语教程：9 课语音、12 课初级（参照 VSL 1）、10 课中级（参照 VSL 3）。用中文讲解，并与汉语对比。', 'Vietnamese for Chinese speakers: 9 pronunciation units, 12 beginner (VSL 1 outline) and 10 intermediate lessons (VSL 3 outline).'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], advIntro: ['Phó bản cao cấp: mỗi bài là một đoạn văn theo chủ đề — luyện dịch (gợi ý ẩn, lật dần) và shadowing cả đoạn ở mục Shadowing › Cao cấp.', '高级副本：每篇是一段主题文章——可做翻译练习（提示先隐藏，逐个翻开），也可在“跟读 › 高级”里整段跟读。', 'Advanced: topic passages for translation and shadowing.'], advLv: ['Cao cấp (HSK 5–9)', '高级（HSK 5–9）', 'Advanced'], advShort: ['Cao cấp', '高级', 'Advanced'], autoNext: ['Tự sang bài tiếp', '自动播放下一篇', 'Auto-next'], nextIn: ['bài tiếp theo sau 2 giây…', '2 秒后播放下一篇……', 'next in 2s…'], glossT: ['Từ vựng của bài', '本篇词汇', 'Glossary'], translate: ['Luyện dịch', '翻译练习', 'Translation'], trT: ['Luyện dịch Việt ⇄ Trung', '越汉互译练习', 'Translation practice'], trP: ['Dịch câu và đoạn văn hai chiều. Từ gợi ý được ẩn, bí thì lật dần từng thẻ. Nộp bài là chấm ngay: chỉ chỗ thiếu, cấu trúc nên dùng, giải thích và bản dịch mẫu.', '句子和段落双向翻译。提示词先隐藏，写不出来时再一张张翻开。提交后立即批改：指出遗漏、应该用的结构、解释和参考译文。', 'Translate both ways; hints are hidden until you flip them; instant marking with explanations.'],
+  trHsk2T: ['30 câu dịch Việt → Trung (HSK 2) — mỗi lần 10 câu', '越译汉 30 句（HSK 2）——每次 10 句', '30 Vietnamese → Chinese sentences (HSK 2)'], trHowZh: ['Gõ bản dịch tiếng Trung (chữ Hán) dưới từng câu, rồi bấm Nộp bài ở cuối trang.', '在每句下面写出中文译文，然后点页面最下方的“提交”。', 'Type your Chinese translation under each sentence, then submit.'], trHowVi: ['Gõ bản dịch tiếng Việt (có dấu) dưới từng câu, rồi bấm Nộp bài ở cuối trang.', '在每句下面写出越南语译文（带声调），然后点页面最下方的“提交”。', 'Type your Vietnamese translation under each sentence, then submit.'],
+  trHints: ['Từ vựng & cấu trúc gợi ý', '提示词与结构', 'Hints'], trHintsP: ['Đang ẩn. Chạm vào từng thẻ để lật khi bí.', '已隐藏。写不出来时点一张卡片翻开。', 'Hidden — tap a card to reveal.'], trShowAll: ['Lật hết', '全部翻开', 'Reveal all'], trStruct: ['Gợi ý cấu trúc', '结构提示', 'Structure hint'],
+  trPhZh: ['Bản dịch tiếng Trung…', '中文译文……', 'Chinese translation…'], trPhVi: ['Bản dịch tiếng Việt…', '越南语译文……', 'Vietnamese translation…'], trSubmit: ['Nộp bài', '提交', 'Submit'], trEmpty: ['Chưa làm câu này.', '这句还没写。', 'Not answered.'],
+  trUse: ['Nên dùng', '应该用', 'Use'], trNotZh: ['Bản dịch cần viết bằng chữ Hán.', '译文要用汉字写。', 'Write in Chinese characters.'], trShort: ['Bản dịch có vẻ thiếu ý (quá ngắn so với câu gốc).', '译文好像漏了内容（比原文短太多）。', 'Looks incomplete.'],
+  trGood: ['Tốt — đúng ý và đúng cấu trúc.', '很好——意思和结构都对。', 'Good.'], trMid: ['Gần đúng — xem các ghi chú bên dưới.', '基本正确——看看下面的提示。', 'Close — see notes.'], trBad: ['Chưa đạt — so với bản mẫu và các cấu trúc cần dùng.', '还不行——对照参考译文和应该用的结构。', 'Not yet — compare with the model.'],
+  trRef: ['Bản dịch mẫu:', '参考译文：', 'Model:'], trNoRef: ['Bài này chưa có bản dịch mẫu: máy chấm theo các từ/cấu trúc gợi ý và độ đầy đủ của câu. Nên nhờ giáo viên xem lại.', '本篇暂无参考译文：按提示词、结构和完整度评分，建议请老师再看一遍。', 'No model translation: marked by hint words and completeness.'], trSumP: ['Điểm trung bình của bài. Xem từng câu ở trên để sửa.', '本篇平均分。往上看每一句的批改。', 'Average score; see each sentence above.'], trRetry: ['Làm lại', '重做', 'Redo'], viLessonsP: ['Giáo trình tiếng Việt cho người Trung Quốc: 9 bài ngữ âm, 12 bài sơ cấp (theo khung VSL 1) và 10 bài trung cấp (theo khung VSL 3). Giải thích bằng tiếng Trung, có so sánh với tiếng Trung.', '给中文母语者的越南语教程：9 课语音、12 课初级（参照 VSL 1）、10 课中级（参照 VSL 3）。用中文讲解，并与汉语对比。', 'Vietnamese for Chinese speakers: 9 pronunciation units, 12 beginner (VSL 1 outline) and 10 intermediate lessons (VSL 3 outline).'],
   vsZh: ['So với tiếng Trung:', '与汉语对比：', 'Compared with Chinese:'], lsNoteZh: ['Lưu ý cho người Trung', '给中国学习者的提示', 'Notes for Chinese speakers'],
   hwT: ['Bài tập về nhà', '课后作业', 'Homework'], hwP: ['Đề mới mỗi lần làm, tạo từ chính từ vựng, mẫu câu và ngữ pháp của bài: chọn nghĩa, nghe chọn, điền từ, sắp xếp câu, chọn câu dịch đúng, tự gõ từ. Chấm ngay sau mỗi câu.', '每次都是新题，来自本课的词汇、句型和语法：选意思、听音选词、填空、排序、选正确翻译、写词。每题立即批改。', 'A fresh set each time, built from this lesson: meanings, listening, cloze, word order, translation and typing — marked instantly.'],
   hwBest: ['Điểm cao nhất', '最高分', 'Best score'], hwStart: ['Làm bài tập', '开始做作业', 'Start homework'], hwAgain: ['Làm đề khác', '再做一套', 'Try another set'], hwShort: ['BTVN', '作业', 'HW'], hwFinish: ['Xem kết quả', '看结果', 'See result'],
@@ -516,7 +522,7 @@ const charLoader = (c, ok, fail) => { const d = window.HANZI_DATA?.[c]; if (d) r
 const writerOpts = (extra = {}) => ({ width: 300, height: 300, padding: 18, showOutline: true, strokeAnimationSpeed: 1.1, delayBetweenStrokes: 160, strokeColor: getComputedStyle(document.body).color, outlineColor: 'rgba(128,128,128,.25)', radicalColor: '#0066cc', drawingColor: '#0066cc', charDataLoader: charLoader, ...extra });
 
 /* ---------- nav ---------- */
-const ROUTES = ['home', 'lessons', 'class', 'sounds', 'words', 'practice', 'talk', 'shadow', 'sing', 'progress'];
+const ROUTES = ['home', 'lessons', 'class', 'sounds', 'words', 'practice', 'translate', 'talk', 'shadow', 'sing', 'progress'];
 function paintNav() {
   const r = route();
   $('#snav').innerHTML = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('') + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
@@ -536,15 +542,15 @@ const TAB_ICON = {
   more: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
 };
 function paintTabs() {
-  const r = route(); const inMore = ['home', 'sounds', 'talk', 'shadow', 'sing', 'progress'].includes(r);
+  const r = route(); const inMore = ['home', 'sounds', 'translate', 'talk', 'shadow', 'sing', 'progress'].includes(r);
   $('#tabbar').innerHTML = ['lessons', 'class', 'practice', 'words', 'more'].map(k => `<${k === 'more' ? 'button type="button" id="tbMore"' : `a href="#${k}"`} class="tb" ${(k === r || (k === 'more' && inMore)) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TAB_ICON[k]}</svg><span>${k === 'more' && inMore ? t(r) : t(k)}</span></${k === 'more' ? 'button' : 'a'}>`).join('');
   $('#tbMore').onclick = () => {
-    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'sounds', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', sounds: 'mSounds', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
+    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'sounds', 'translate', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', sounds: 'mSounds', translate: 'trP', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
     $$('.morelist a', bg).forEach(a => a.addEventListener('click', () => bg.close()));
   };
 }
 const paintXP = () => { const n = $('#xpN'); if (n) n.textContent = S.xp; };
-const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-') || h.startsWith('hw-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; return ROUTES.includes(h) ? h : 'home'; };
+const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-') || h.startsWith('hw-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; if (h.startsWith('tr-')) return 'translate'; return ROUTES.includes(h) ? h : 'home'; };
 
 $('#modeSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -560,7 +566,7 @@ function stopAll() { stopSpeak(); cleanup.forEach(f => { try { f(); } catch {} }
 function render() {
   stopAll(); paintNav();
   const main = $('#main'); const r = route();
-  ({ home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
+  ({ home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, translate: vTranslate, class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
   const first = main.querySelector('h1'); document.title = (r === 'home' ? '' : t(r) + ' · ') + 'Cầu · 桥';
   if (first && r !== 'home') first.setAttribute('tabindex', '-1');
 }
@@ -1214,13 +1220,17 @@ function shadowVideo(root) {
   $('#vsSaved')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#vsu').value = 'https://youtu.be/' + b.dataset.v; open(b.dataset.v); });
 }
 function shadowLong(root) {
-  let P = PASSAGES.find(p => p.id === pendingPassage) || PASSAGES[0], cur = -1, running = false, run = 0, gap = 1.5, reps = 1, showPy = true, showTr = true, blur = false;
+  const advP = x => ({ id: x.id, lv: 'C', lvl: x.lv, kind: 'adv', kz: '高级', t: x.title, tz: x.tz || x.title, s: x.s.map(y => Array.isArray(y) ? [y[0], y[1], ''] : ['', y, '']), gloss: x.h && Array.isArray(x.h) ? x.h : null });
+  const POOL = [...PASSAGES, ...(window.ADV_ZH || []).map(advP), ...(isZh() ? [] : (window.ADV_VI || []).map(advP))];
+  let auto = S.seen.pAuto !== false;
+  let P = POOL.find(p => p.id === pendingPassage) || POOL[0], cur = -1, running = false, run = 0, gap = 1.5, reps = 1, showPy = true, showTr = true, blur = false;
   cleanup.push(() => { running = false; run++; });
   const kindL = p => S.ui === 'zh' ? p.kz : p.kind;
   let fLv = 'all', fK = 'all';
-  const kinds = [...new Map(PASSAGES.map(p => [p.kind, p])).values()];
-  const plHTML = () => PASSAGES.filter(p => (fLv === 'all' || String(p.lv) === fLv) && (fK === 'all' || p.kind === fK)).map(p => `<button class="pcard" data-id="${p.id}" aria-pressed="${p === P}"><span class="pk">${esc(kindL(p))} · ${t('level')} ${p.lv}</span><b class="${isZh() && S.ui === 'zh' ? 'han' : ''}">${esc(S.ui === 'zh' ? p.tz : p.t)}</b><span class="muted">${p.s.length} ${t('sentences')}</span></button>`).join('');
-  root.innerHTML = `<div class="chips" id="pfl" style="margin-bottom:8px">${['all', '1', '2', '3'].map(l => `<button data-l="${l}" aria-pressed="${l === 'all'}">${l === 'all' ? t('all') : t('level') + ' ' + l}</button>`).join('')}</div>
+  const kinds = [...new Map(POOL.filter(p => p.kind !== 'adv').map(p => [p.kind, p])).values()];
+  const plList = () => POOL.filter(p => (fLv === 'all' || String(p.lv) === fLv) && (fK === 'all' || p.kind === fK));
+  const plHTML = () => plList().map(p => `<button class="pcard" data-id="${p.id}" aria-pressed="${p === P}"><span class="pk">${p.kind === 'adv' ? esc(p.lvl) + ' · ' + t('advShort') : esc(kindL(p)) + ' · ' + t('level') + ' ' + p.lv}</span><b class="${isZh() && S.ui === 'zh' ? 'han' : ''}">${esc(S.ui === 'zh' ? p.tz : p.t)}</b><span class="muted">${p.s.length} ${t('sentences')}</span></button>`).join('');
+  root.innerHTML = `<div class="chips" id="pfl" style="margin-bottom:8px">${['all', '1', '2', '3', 'C'].map(l => `<button data-l="${l}" aria-pressed="${l === 'all'}">${l === 'all' ? t('all') : l === 'C' ? t('advLv') : t('level') + ' ' + l}</button>`).join('')}</div>
     <div class="chips" id="pfk" style="margin-bottom:14px"><button data-k="all" aria-pressed="true">${t('all')}</button>${kinds.map(p => `<button data-k="${esc(p.kind)}" aria-pressed="false">${esc(kindL(p))}</button>`).join('')}</div>
     <div class="plist" id="pl">${plHTML()}</div>
     <div class="pstage">
@@ -1232,6 +1242,7 @@ function shadowLong(root) {
         <label class="chk"><input type="checkbox" id="pPy" checked> ${isZh() ? 'Pinyin' : '中文'}</label>
         <label class="chk"><input type="checkbox" id="pTr" checked> ${t('translation')}</label>
         <label class="chk"><input type="checkbox" id="pBl"> ${t('hideText')}</label>
+        <label class="chk"><input type="checkbox" id="pAu" ${auto ? 'checked' : ''}> ${t('autoNext')}</label>
       </div>
       <p class="muted pstate" id="pst"></p>
       <div class="ptext" id="ptx"></div>
@@ -1242,7 +1253,7 @@ function shadowLong(root) {
   const paint = () => {
     $$('#pl .pcard').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === P.id));
     tx.className = 'ptext' + (showPy ? '' : ' no-py') + (showTr ? '' : ' no-tr') + (blur ? ' blur' : '');
-    tx.innerHTML = `<h2 class="${isZh() ? 'han' : ''}">${isZh() ? esc(P.tz) : esc(P.t)}</h2>` + P.s.map((s, i) => `<button class="psent ${i === cur ? 'on' : ''}" data-i="${i}"><span class="t ${isZh() ? 'han' : ''}">${isZh() ? ruby(s[0]) : colorVi(s[1])}</span><span class="s">${esc(isZh() ? (S.ui === 'en' ? s[2] : s[1]) : s[0])}${showEn() && S.ui !== 'en' ? ' · ' + esc(s[2]) : ''}</span></button>`).join('');
+    tx.innerHTML = `<h2 class="${isZh() ? 'han' : ''}">${isZh() ? esc(P.tz) : esc(P.t)}</h2>` + (P.gloss ? `<details class="pgloss"><summary>${t('glossT')} (${P.gloss.length})</summary><div>${P.gloss.map(([v, z, py]) => `<span><b>${esc(v)}</b> <span class="han">${esc(z)}</span> <small>${esc(py || '')}</small></span>`).join('')}</div></details>` : '') + P.s.map((s, i) => `<button class="psent ${i === cur ? 'on' : ''}" data-i="${i}"><span class="t ${isZh() ? 'han' : ''}">${isZh() ? ruby(s[0]) : colorVi(s[1])}</span><span class="s ${isZh() ? '' : 'han'}">${esc(isZh() ? (S.ui === 'en' && s[2] ? s[2] : s[1]) : s[0])}${showEn() && S.ui !== 'en' ? ' · ' + esc(s[2]) : ''}</span></button>`).join('');
   };
   const hi = i => { cur = i; $$('.psent', tx).forEach((b, j) => b.classList.toggle('on', j === i)); const b = $$('.psent', tx)[i]; b?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const sayP = text => new Promise(res => { const t0 = performance.now(); speak(text, { onend: () => res(performance.now() - t0) }); });
@@ -1256,7 +1267,8 @@ function shadowLong(root) {
         if (gap > 0) { st.textContent = `${i + 1}/${P.s.length} · ${t('yourTurnShort')}`; await wait(Math.max(900, ms * gap)); } else await wait(250);
       }
     }
-    if (id === run) { running = false; $('#pp').innerHTML = ICON.play; st.textContent = t('passDone'); addXP(15); }
+    if (id === run) { running = false; $('#pp').innerHTML = ICON.play; st.textContent = t('passDone'); addXP(15);
+      if (auto) { const L = plList(), k = L.indexOf(P), nx = L[(k + 1) % L.length]; if (nx && nx !== P) { st.textContent = t('passDone') + ' · ' + t('nextIn'); await wait(2500); if (id !== run) return; P = nx; cur = -1; paint(); play(0); } } }
   }
   const stop = () => { run++; running = false; stopSpeak(); $('#pp').innerHTML = ICON.play; };
   $('#pp').onclick = () => running ? stop() : play(Math.max(0, cur));
@@ -1266,9 +1278,10 @@ function shadowLong(root) {
   $('#pPy').onchange = e => { showPy = e.target.checked; paint(); };
   $('#pTr').onchange = e => { showTr = e.target.checked; paint(); };
   $('#pBl').onchange = e => { blur = e.target.checked; paint(); };
+  $('#pAu').onchange = e => { auto = S.seen.pAuto = e.target.checked; save(); };
   $('#pfl').onclick = e => { const b = e.target.closest('button'); if (!b) return; fLv = b.dataset.l; $$('#pfl button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#pl').innerHTML = plHTML(); };
   $('#pfk').onclick = e => { const b = e.target.closest('button'); if (!b) return; fK = b.dataset.k; $$('#pfk button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#pl').innerHTML = plHTML(); };
-  $('#pl').onclick = e => { const b = e.target.closest('.pcard'); if (!b) return; stop(); P = PASSAGES.find(p => p.id === b.dataset.id); cur = -1; st.textContent = ''; paint(); };
+  $('#pl').onclick = e => { const b = e.target.closest('.pcard'); if (!b) return; stop(); P = POOL.find(p => p.id === b.dataset.id); cur = -1; st.textContent = ''; paint(); };
   tx.onclick = e => { const b = e.target.closest('.psent'); if (!b) return; stop(); play(+b.dataset.i); };
   paint();
 }
@@ -1309,6 +1322,8 @@ function parseLyrics(txt) {
 const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = (s - m * 60).toFixed(1); return `${String(m).padStart(2, '0')}:${r.padStart(4, '0')}`; };
 /* ---------- lessons (curriculum) ---------- */
 let LP = null, LPH = null, pendingTalk = null, pendingPassage = null;
+const advCards = lvName => { const zhC = isZh(), L = [...(window.ADV_ZH || []).filter(x => !lvName || x.lv === lvName).map(x => ({ ...x, d: zhC ? 'zh-vi' : 'zh-vi' })), ...(zhC && lvName !== 'HSK 7–9' ? [] : (window.ADV_VI || []).filter(x => !lvName || x.lv === lvName).map(x => ({ ...x, tz: x.title, d: 'vi-zh' })))];
+  return L.length ? `<p class="muted" style="margin:-4px 0 10px;font-size:15px">${t('advIntro')}</p><div class="lgrid">${L.map(x => `<a class="lcard" href="#tr-${x.id}"><span class="ln">${esc(x.lv)} · ${x.d === 'vi-zh' ? 'Việt → 中文' : '中文 → Việt'}</span><b class="${S.ui === 'zh' && x.tz !== x.title ? 'han' : ''}">${esc(S.ui === 'zh' ? x.tz : x.title)}</b><span class="lmeta">${esc(x.topic)} · ${x.s.length} ${t('sentences')}${S.tr?.[x.id] != null ? ` · ${S.tr[x.id]}%` : ''}</span></a>`).join('')}</div>` : ''; };
 function vLessons(main) {
   if (location.hash.startsWith('#hw-')) return vHomework(main, location.hash.slice(4));
   const id = location.hash.startsWith('#lesson-') ? location.hash.slice(8) : null;
@@ -1317,7 +1332,7 @@ function vLessons(main) {
   S.done ||= {};
   if (!L) {
     main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('lessons')}</h1><p>${t('lessonsP')}</p></div>
-      ${(window.COURSE_LEVELS?.zh || [0, 1, 2, 3].map(i => ({ id: String(i), name: String(i) }))).map(L0 => { const lv = L0.id, ls = LESSONS_ZH.filter(x => String(x.lv) === lv); return `<p class="group-t">${lv === '0' ? t('phonetics') : esc(L0.name)}${ls.length ? '' : ` · <span class="muted">${t('soon')}</span>`}</p>${ls.length ? `<div class="lgrid">${ls.map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.tz)}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t)}</b><span class="muted">${esc(x.goal)}</span><span class="lmeta">${x.words.length} ${t('wordsN')} · ${x.grammar.length} ${x.lv ? t('grammarN') : t('rulesN')}</span></a>`).join('')}</div>` : ''}`; }).join('')}</div>`;
+      ${(window.COURSE_LEVELS?.zh || [0, 1, 2, 3].map(i => ({ id: String(i), name: String(i) }))).map(L0 => { const lv = L0.id, ls = LESSONS_ZH.filter(x => String(x.lv) === lv); return `<p class="group-t">${lv === '0' ? t('phonetics') : esc(L0.name)}${ls.length || advCards(L0.name) ? '' : ` · <span class="muted">${t('soon')}</span>`}</p>${!ls.length ? advCards(L0.name) : ''}${ls.length ? `<div class="lgrid">${ls.map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.tz)}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t)}</b><span class="muted">${esc(x.goal)}</span><span class="lmeta">${x.words.length} ${t('wordsN')} · ${x.grammar.length} ${x.lv ? t('grammarN') : t('rulesN')}</span></a>`).join('')}</div>` : ''}`; }).join('')}</div>`;
     return;
   }
   const words = L.words.map(z => V.find(w => w.zh === z)).filter(Boolean);
@@ -1350,7 +1365,7 @@ function vLessonsVi(main, id) {
   S.done ||= {}; S.hw ||= {};
   if (!L) {
     main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('lessons')}</h1><p>${t('viLessonsP')}</p></div>
-      ${(window.COURSE_LEVELS?.vi || []).map(L0 => { const ls = LS.filter(x => String(x.lv) === L0.id); return `<p class="group-t">${esc(L0.name)}${ls.length ? '' : ` · <span class="muted">${t('soon')}</span>`}</p>${ls.length ? `<div class="lgrid">${ls.map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.t.split(':')[0])}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t.replace(/^[^:]+:\s*/, ''))}</b><span class="lmeta">${x.vocab.length} ${t('wordsN')} · ${x.grammar.length} ${t('grammarN')}${S.hw[x.id] != null ? ` · ${t('hwShort')} ${S.hw[x.id]}%` : ''}</span></a>`).join('')}</div>` : ''}`; }).join('')}</div>`;
+      ${(window.COURSE_LEVELS?.vi || []).map(L0 => { const ls = LS.filter(x => String(x.lv) === L0.id), adv = !ls.length && L0.id === '5' ? advCards(null) : ''; return `<p class="group-t">${esc(L0.name)}${ls.length || adv ? '' : ` · <span class="muted">${t('soon')}</span>`}</p>${adv}${ls.length ? `<div class="lgrid">${ls.map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.t.split(':')[0])}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t.replace(/^[^:]+:\s*/, ''))}</b><span class="lmeta">${x.vocab.length} ${t('wordsN')} · ${x.grammar.length} ${t('grammarN')}${S.hw[x.id] != null ? ` · ${t('hwShort')} ${S.hw[x.id]}%` : ''}</span></a>`).join('')}</div>` : ''}`; }).join('')}</div>`;
     return;
   }
   const dlg = L.talk && DIALOGUES.concat(window.DIALOGUES_MORE || []).find(d => d.id === L.talk);
@@ -1436,6 +1451,85 @@ function vHomework(main, id) {
     }
   }
   show();
+}
+
+/* ---------- luyện dịch Việt ⇄ Trung ---------- */
+const trNorm = s => String(s || '').normalize('NFC').toLowerCase().replace(/[\s，。？！、,.!?…；;：:'"“”（）()\-–—]/g, '');
+const dice = (a, b) => { const g = s => { const m = new Map(); for (let i = 0; i < s.length - 1; i++) { const k = s.slice(i, i + 2); m.set(k, (m.get(k) || 0) + 1); } return m; }; if (a.length < 2 || b.length < 2) return a === b ? 1 : 0; const A = g(a), B = g(b); let n = 0; A.forEach((v, k) => n += Math.min(v, B.get(k) || 0)); return 2 * n / (a.length - 1 + b.length - 1); };
+const viTok = s => String(s || '').normalize('NFC').toLowerCase().split(/[^a-zà-ỹđ0-9]+/).filter(Boolean);
+const diceW = (a, b) => { const A = viTok(a), B = viTok(b); if (!A.length || !B.length) return 0; const m = new Map(); B.forEach(x => m.set(x, (m.get(x) || 0) + 1)); let n = 0; A.forEach(x => { if (m.get(x)) { n++; m.set(x, m.get(x) - 1); } }); return 2 * n / (A.length + B.length); };
+function trItems() {
+  const zhC = isZh();
+  const hsk2 = { id: 'hsk2', dir: 'vi-zh', lv: 'HSK 2', topic: 'Câu ngắn · 短句', title: t('trHsk2T'), n: (window.TRANS_HSK2 || []).length };
+  const v79 = (window.ADV_VI || []).map(x => ({ id: x.id, dir: 'vi-zh', lv: x.lv, topic: x.topic, title: x.title, n: x.s.length }));
+  const z = (window.ADV_ZH || []).map(x => ({ id: x.id, dir: 'zh-vi', lv: x.lv, topic: x.topic, title: S.ui === 'zh' ? x.tz : x.title, n: x.s.length }));
+  return zhC ? [hsk2, ...v79, ...z] : [...z, ...v79, hsk2];
+}
+function vTranslate(main) {
+  const id = location.hash.startsWith('#tr-') ? location.hash.slice(4) : null;
+  S.tr ||= {};
+  if (id) return trDo(main, id);
+  const items = trItems(); let dir = S.seen.trDir || 'all', topic = 'all';
+  const topics = [...new Set(items.map(x => x.topic.split(' · ')[0]))];
+  const draw = () => {
+    const list = items.filter(x => (dir === 'all' || x.dir === dir) && (topic === 'all' || x.topic.startsWith(topic)));
+    $('#trl').innerHTML = list.map(x => `<a class="lcard" href="#tr-${x.id}"><span class="ln">${x.dir === 'vi-zh' ? 'Việt → 中文' : '中文 → Việt'} · ${esc(x.lv)}</span><b class="${x.dir === 'zh-vi' && S.ui === 'zh' ? 'han' : ''}">${esc(x.title)}</b><span class="lmeta">${esc(x.topic)} · ${x.n} ${t('sentences')}${S.tr[x.id] != null ? ` · ${t('hwBest')} ${S.tr[x.id]}%` : ''}</span></a>`).join('');
+  };
+  main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('trT')}</h1><p>${t('trP')}</p></div>
+    <div class="chips" id="trd" style="margin-bottom:8px">${[['all', t('all')], ['vi-zh', 'Việt → 中文'], ['zh-vi', '中文 → Việt']].map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === dir}">${l}</button>`).join('')}</div>
+    <div class="chips" id="trt" style="margin-bottom:16px"><button data-k="all" aria-pressed="true">${t('all')}</button>${topics.map(k => `<button data-k="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join('')}</div>
+    <div class="lgrid" id="trl"></div></div>`;
+  $('#trd').onclick = e => { const b = e.target.closest('button'); if (!b) return; dir = S.seen.trDir = b.dataset.k; save(); $$('#trd button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
+  $('#trt').onclick = e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.k; $$('#trt button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
+  draw();
+}
+function trDo(main, id) {
+  let task;
+  if (id === 'hsk2') task = { dir: 'vi-zh', title: t('trHsk2T'), lv: 'HSK 2', items: shuffle(TRANS_HSK2).slice(0, 10).map(([src, refs, keys]) => ({ src, refs, keys })), hints: null };
+  else if (id.startsWith('v79')) { const x = ADV_VI.find(p => p.id === id); task = { dir: 'vi-zh', title: x.title, lv: x.lv, topic: x.topic, items: x.s.map(src => ({ src })), hints: x.h.map(([v, z, p]) => ({ v, z, p })) }; }
+  else { const x = ADV_ZH.find(p => p.id === id); task = { dir: 'zh-vi', title: S.ui === 'zh' ? x.tz : x.title, lv: x.lv, topic: x.topic, items: x.s.map(([src, ref]) => ({ src, refs: [ref] })), hints: x.h.split(/\s*·\s*/).map(p => { const [z, v] = p.split('='); return { z, v, p: pyAll(z).map(o => o.pinyin).join(' ') }; }) }; }
+  const toZh = task.dir === 'vi-zh', results = [];
+  main.innerHTML = `<div class="page wrap trdo"><a class="btn soft sm" href="#translate">‹ ${t('trT')}</a>
+    <div class="page-head" style="margin-top:14px"><p class="muted">${toZh ? 'Việt → 中文' : '中文 → Việt'} · ${esc(task.lv)}${task.topic ? ' · ' + esc(task.topic) : ''}</p><h1 class="${toZh ? '' : 'han'}">${esc(task.title)}</h1><p>${t(toZh ? 'trHowZh' : 'trHowVi')}</p></div>
+    ${task.hints ? `<section class="lsec"><div class="ctrl" style="justify-content:space-between"><h2>${t('trHints')}</h2><button class="linkbtn" id="trAll">${t('trShowAll')}</button></div><p class="muted" style="font-size:15px">${t('trHintsP')}</p><div class="trhints" id="trh">${task.hints.map((h, i) => `<button class="trhint" data-i="${i}" aria-pressed="false"><span class="q">${esc(toZh ? h.v : h.z)}</span><span class="a ${toZh ? 'han' : ''}">${esc(toZh ? h.z : h.v)}${toZh && h.p ? `<small>${esc(h.p)}</small>` : ''}</span></button>`).join('')}</div></section>` : ''}
+    <section class="lsec"><div class="trlist">${task.items.map((it, i) => `<div class="tritem card" data-i="${i}"><p class="trsrc ${toZh ? '' : 'han'}"><b>${i + 1}.</b> ${toZh ? esc(it.src) : ruby(it.src)}</p>
+      ${it.keys ? `<button class="linkbtn trk" data-i="${i}">${t('trStruct')}</button><p class="trkeys" hidden>${it.keys.map(k => `<span class="pill">${esc(k[1])}</span>`).join(' ')}</p>` : ''}
+      <textarea class="trin ${toZh ? 'han' : ''}" rows="2" lang="${toZh ? 'zh' : 'vi'}" placeholder="${t(toZh ? 'trPhZh' : 'trPhVi')}"></textarea><div class="trfb"></div></div>`).join('')}</div>
+      <button class="btn" id="trSub" style="margin-top:16px">${t('trSubmit')}</button><div id="trSum"></div></section></div>`;
+  $$('#trh .trhint').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', 'true'));
+  $('#trAll')?.addEventListener('click', () => $$('#trh .trhint').forEach(b => b.setAttribute('aria-pressed', 'true')));
+  $$('.trk').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); });
+  const grade = (it, ans) => {
+    const out = { score: 0, notes: [] }; const a = trNorm(ans);
+    if (!a) { out.notes.push(t('trEmpty')); return out; }
+    let sim = 0;
+    if (it.refs) sim = Math.max(...it.refs.map(r => toZh ? dice(a, trNorm(r)) : diceW(ans, r)));
+    let keyOk = 1;
+    if (it.keys) { let ok = 0; it.keys.forEach(([re, st, why]) => { if (new RegExp(re).test(ans.replace(/\s/g, ''))) ok++; else out.notes.push(`<b>${esc(st)}</b> — ${esc(why)}`); }); keyOk = ok / it.keys.length; }
+    /* từ gợi ý xuất hiện trong câu nguồn → nên có trong bản dịch */
+    const need = (task.hints || []).filter(h => (toZh ? it.src.toLowerCase().includes(h.v.toLowerCase().split(/[(/]/)[0].trim()) : it.src.includes(h.z)));
+    const used = need.filter(h => toZh ? h.z.split(/\s*\/\s*/).some(z => ans.includes(z.trim())) : viTok(h.v.split(/[,(]/)[0]).every(w => viTok(ans).includes(w)));
+    need.filter(h => !used.includes(h)).forEach(h => out.notes.push(`${t('trUse')} <b class="${toZh ? 'han' : ''}">${esc(toZh ? h.z : h.v)}</b> (${esc(toZh ? h.v : h.z)})`));
+    const cov = need.length ? used.length / need.length : 1;
+    if (toZh && !/[㐀-鿿]/.test(ans)) out.notes.unshift(t('trNotZh'));
+    if (it.refs && it.keys) out.score = Math.round((.55 * keyOk + .45 * Math.min(1, sim / .8)) * 100);
+    else if (it.refs) out.score = Math.round((.7 * Math.min(1, sim / .75) + .3 * cov) * 100);
+    else { const ratio = [...a].filter(c => /[㐀-鿿]/.test(c)).length / Math.max(1, viTok(it.src).length); out.score = Math.round((.75 * cov + .25 * Math.min(1, ratio / .6)) * 100); if (ratio < .35) out.notes.push(t('trShort')); }
+    if (toZh && !/[㐀-鿿]/.test(ans)) out.score = Math.min(out.score, 10);
+    return out;
+  };
+  $('#trSub').onclick = () => {
+    let total = 0;
+    $$('.tritem').forEach(box => {
+      const it = task.items[+box.dataset.i], ans = $('.trin', box).value.trim(), g = grade(it, ans); total += g.score;
+      const lvl = g.score >= 85 ? 'ok' : g.score >= 55 ? 'mid' : 'no';
+      $('.trfb', box).innerHTML = `<div class="trres ${lvl}"><b>${g.score}%</b> ${t(lvl === 'ok' ? 'trGood' : lvl === 'mid' ? 'trMid' : 'trBad')}</div>${g.notes.length ? `<ul class="trnotes">${g.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}${it.refs ? `<p class="trref"><span class="muted">${t('trRef')}</span> <span class="${toZh ? 'han' : ''}">${it.refs.map(esc).join(' <span class="muted">/</span> ')}</span></p>` : `<p class="muted" style="font-size:14px">${t('trNoRef')}</p>`}${toZh ? '' : ''}`;
+      const k = box.querySelector('.trkeys'); if (k) k.hidden = false;
+    });
+    const pct = Math.round(total / task.items.length); S.tr[id] = Math.max(S.tr[id] || 0, pct); addXP(pct >= 80 ? 20 : 8); save();
+    $('#trSum').innerHTML = `<div class="card hwdone" style="margin-top:16px"><b class="${pct >= 80 ? 'g' : pct >= 55 ? 'm' : 'b'}">${pct}%</b><p>${t('trSumP')}</p><div class="ctrl" style="justify-content:center"><button class="btn" id="trAgain">${t(id === 'hsk2' ? 'hwAgain' : 'trRetry')}</button><a class="btn soft" href="#translate">${t('trT')}</a></div></div>`;
+    $('#trAgain').onclick = () => trDo(main, id); $('#trSum').scrollIntoView({ behavior: 'smooth' });
+  };
 }
 
 /* ---------- learn to sing ---------- */
