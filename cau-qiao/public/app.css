@@ -681,3 +681,7 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 .faq{display:grid;gap:10px;max-width:860px}.faq details{background:var(--canvas);border-radius:18px;padding:16px 20px}.faq summary{cursor:pointer;font-weight:700;font-size:17px}.faq p{margin:10px 0 0;color:var(--muted);line-height:1.6}
 .endcta{display:grid;justify-items:center;text-align:center;gap:16px}.endcta .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .brand-logo{height:34px;width:auto;display:block}
+
+.pstage{scroll-margin-top:112px}.pstage.flash{animation:pFlash 900ms cubic-bezier(.23,1,.32,1)}
+@keyframes pFlash{0%{box-shadow:0 0 0 0 rgba(242,107,146,.55)}100%{box-shadow:0 0 0 14px rgba(242,107,146,0)}}
+.pback{margin-bottom:10px;font-size:14px}#pfl{scroll-margin-top:112px}
