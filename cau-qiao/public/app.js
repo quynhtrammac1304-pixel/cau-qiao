@@ -247,9 +247,15 @@ let viIdx = null;
 const viIndex = () => viIdx ||= fetch('tts/vi/index.json').then(r => r.ok ? r.json() : []).then(a => new Set(a)).catch(() => new Set());
 const viNorm = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').replace(/^[\s.,!?…;:"“”'()\-–—]+|[\s.,!?…;:"“”'()\-–—]+$/g, '');
 const sha1 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 10);
-async function viClips(text) {
+/* giọng tiếng Trung tạo sẵn (Kokoro-82M v1.1-zh, Apache-2.0) */
+let zhIdx = null;
+const zhIndex = () => zhIdx ||= fetch('tts/zh/index.json').then(r => r.ok ? r.json() : []).then(a => new Set(a)).catch(() => new Set());
+const zhNorm = s => String(s || '').normalize('NFC').replace(/\s+/g, '').replace(/^[，。！？、：；,.!?:;"“”'（）()…\-–—]+|[，。！？、：；,.!?:;"“”'（）()…\-–—]+$/g, '');
+async function zhClip(text) { const idx = await zhIndex(), k = await sha1(zhNorm(text)); return idx.has(k) ? [`tts/zh/${k}.mp3`] : null; }
+async function viClips(text, whole) {
   const idx = await viIndex(), k = await sha1(viNorm(text));
   if (idx.has(k)) return [`tts/vi/${k}.mp3`];
+  if (whole) return null;
   const parts = viNorm(text).split(/[^a-zà-ỹđ]+/).filter(Boolean); const out = [];
   for (const w of parts) { const kk = await sha1(w); if (!idx.has(kk)) return null; out.push(`tts/vi/${kk}.mp3`); }
   return out.length ? out : null;
@@ -294,9 +300,21 @@ function speak(text, opt = {}) {
   /* tiếng Việt: giọng tự nhiên của Edge nếu có → file tạo sẵn → giọng Việt khác của máy; không bao giờ dùng giọng ngôn ngữ khác */
   const viLocal = async () => {
     if (goodVi()) return browser();
-    const clips = await viClips(text).catch(() => null);
+    let clips = await viClips(text, true).catch(() => null);
     if (token !== speakToken) return;
-    if (!clips) { if (voiceFor(lang)) return browser(); toast(t('noViVoice')); opt.onend?.(); return; }
+    if (!clips && voiceFor(lang)) return browser();
+    if (!clips) clips = await viClips(text).catch(() => null);
+    if (token !== speakToken) return;
+    if (!clips) { toast(t('noViVoice')); opt.onend?.(); return; }
+    playClips(clips);
+  };
+  const zhLocal = async () => {
+    const clips = await zhClip(text).catch(() => null);
+    if (token !== speakToken) return;
+    if (!clips) return browser();
+    playClips(clips);
+  };
+  const playClips = clips => {
     let i = 0, total = 0;
     const next = () => {
       if (token !== speakToken) return; if (i >= clips.length) { if (curAudio) curAudio = null; opt.onend?.(); return; }
@@ -308,6 +326,7 @@ function speak(text, opt = {}) {
     next();
   };
   if (lang.startsWith('vi')) { apiReady.then(() => API.tts ? server() : viLocal()); return; }
+  if (lang.startsWith('zh')) { apiReady.then(() => API.tts ? server() : zhLocal()); return; }
   apiReady.then(() => API.tts ? server() : browser());
 }
 const stopSpeak = () => { speakToken = null; try { speechSynthesis.cancel(); } catch {} if (curAudio) { curAudio.pause(); curAudio = null; } };
@@ -1220,8 +1239,8 @@ function shadowVideo(root) {
   $('#vsSaved')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#vsu').value = 'https://youtu.be/' + b.dataset.v; open(b.dataset.v); });
 }
 function shadowLong(root) {
-  const advP = x => ({ id: x.id, lv: 'C', lvl: x.lv, kind: 'adv', kz: '高级', t: x.title, tz: x.tz || x.title, s: x.s.map(y => Array.isArray(y) ? [y[0], y[1], ''] : ['', y, '']), gloss: x.h && Array.isArray(x.h) ? x.h : null });
-  const POOL = [...PASSAGES, ...(window.ADV_ZH || []).map(advP), ...(isZh() ? [] : (window.ADV_VI || []).map(advP))];
+  const advP = x => ({ id: x.id, lv: 'C', lvl: x.lv, kind: 'adv', kz: '高级', t: x.title, tz: x.tz || x.title, s: x.s.map((y, i) => Array.isArray(y) ? [y[0], y[1], ''] : [x.zs?.[i] || '', y, '']), gloss: x.h && Array.isArray(x.h) ? x.h : null });
+  const POOL = [...PASSAGES, ...(window.ADV_ZH || []).map(advP), ...(window.ADV_VI || []).filter(x => x.zs || !isZh()).map(advP)];
   let auto = S.seen.pAuto !== false;
   let P = POOL.find(p => p.id === pendingPassage) || POOL[0], cur = -1, running = false, run = 0, gap = 1.5, reps = 1, showPy = true, showTr = true, blur = false;
   cleanup.push(() => { running = false; run++; });
@@ -1454,6 +1473,7 @@ function vHomework(main, id) {
 }
 
 /* ---------- luyện dịch Việt ⇄ Trung ---------- */
+(window.ADV_VI || []).forEach(x => { x.zs = window.ADV_VI_ZH?.[x.id] || null; x.tz = window.ADV_VI_ZT?.[x.id] || x.title; });
 const trNorm = s => String(s || '').normalize('NFC').toLowerCase().replace(/[\s，。？！、,.!?…；;：:'"“”（）()\-–—]/g, '');
 const dice = (a, b) => { const g = s => { const m = new Map(); for (let i = 0; i < s.length - 1; i++) { const k = s.slice(i, i + 2); m.set(k, (m.get(k) || 0) + 1); } return m; }; if (a.length < 2 || b.length < 2) return a === b ? 1 : 0; const A = g(a), B = g(b); let n = 0; A.forEach((v, k) => n += Math.min(v, B.get(k) || 0)); return 2 * n / (a.length - 1 + b.length - 1); };
 const viTok = s => String(s || '').normalize('NFC').toLowerCase().split(/[^a-zà-ỹđ0-9]+/).filter(Boolean);
@@ -1463,7 +1483,8 @@ function trItems() {
   const hsk2 = { id: 'hsk2', dir: 'vi-zh', lv: 'HSK 2', topic: 'Câu ngắn · 短句', title: t('trHsk2T'), n: (window.TRANS_HSK2 || []).length };
   const v79 = (window.ADV_VI || []).map(x => ({ id: x.id, dir: 'vi-zh', lv: x.lv, topic: x.topic, title: x.title, n: x.s.length }));
   const z = (window.ADV_ZH || []).map(x => ({ id: x.id, dir: 'zh-vi', lv: x.lv, topic: x.topic, title: S.ui === 'zh' ? x.tz : x.title, n: x.s.length }));
-  return zhC ? [hsk2, ...v79, ...z] : [...z, ...v79, hsk2];
+  const r79 = (window.ADV_VI || []).filter(x => x.zs).map(x => ({ id: 'r' + x.id.slice(1), dir: 'zh-vi', lv: x.lv, topic: x.topic, title: S.ui === 'zh' ? x.tz : x.title, n: x.s.length }));
+  return zhC ? [hsk2, ...v79, ...z, ...r79] : [...z, ...r79, ...v79, hsk2];
 }
 function vTranslate(main) {
   const id = location.hash.startsWith('#tr-') ? location.hash.slice(4) : null;
@@ -1486,7 +1507,8 @@ function vTranslate(main) {
 function trDo(main, id) {
   let task;
   if (id === 'hsk2') task = { dir: 'vi-zh', title: t('trHsk2T'), lv: 'HSK 2', items: shuffle(TRANS_HSK2).slice(0, 10).map(([src, refs, keys]) => ({ src, refs, keys })), hints: null };
-  else if (id.startsWith('v79')) { const x = ADV_VI.find(p => p.id === id); task = { dir: 'vi-zh', title: x.title, lv: x.lv, topic: x.topic, items: x.s.map(src => ({ src })), hints: x.h.map(([v, z, p]) => ({ v, z, p })) }; }
+  else if (id.startsWith('v79')) { const x = ADV_VI.find(p => p.id === id); task = { dir: 'vi-zh', title: x.title, lv: x.lv, topic: x.topic, items: x.s.map((src, i) => x.zs ? { src, refs: [x.zs[i]] } : { src }), hints: x.h.map(([v, z, p]) => ({ v, z, p })) }; }
+  else if (id.startsWith('r79')) { const x = ADV_VI.find(p => p.id === 'v' + id.slice(1)); task = { dir: 'zh-vi', title: S.ui === 'zh' ? x.tz : x.title, lv: x.lv, topic: x.topic, items: x.zs.map((src, i) => ({ src, refs: [x.s[i]] })), hints: x.h.map(([v, z, p]) => ({ v, z, p })) }; }
   else { const x = ADV_ZH.find(p => p.id === id); task = { dir: 'zh-vi', title: S.ui === 'zh' ? x.tz : x.title, lv: x.lv, topic: x.topic, items: x.s.map(([src, ref]) => ({ src, refs: [ref] })), hints: x.h.split(/\s*·\s*/).map(p => { const [z, v] = p.split('='); return { z, v, p: pyAll(z).map(o => o.pinyin).join(' ') }; }) }; }
   const toZh = task.dir === 'vi-zh', results = [];
   main.innerHTML = `<div class="page wrap trdo"><a class="btn soft sm" href="#translate">‹ ${t('trT')}</a>

@@ -1,0 +1,12 @@
+/* Gom mọi chữ/câu tiếng Trung mà web đọc lên, để tạo sẵn âm thanh (scripts/gen-zh-audio.py).
+   Chạy: node scripts/zh-texts.cjs > /tmp/zh-texts.json */
+const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
+const pub = path.join(__dirname, '..', 'public'), w = {};
+for (const f of ['data.js', 'content.js', 'passages-more.js', 'lessons.js', 'hsk3.js', 'lessons-vi.js', 'adv-zh.js', 'adv-vi-zh.js', 'trans-data.js']) { const p = path.join(pub, f); if (fs.existsSync(p)) try { vm.runInNewContext(fs.readFileSync(p, 'utf8'), { window: w, console }); } catch (e) { console.error(f, e.message); } }
+const norm = s => String(s || '').normalize('NFC').replace(/\s+/g, '').replace(/^[，。！？、：；,.!?:;"“”'（）()…\-–—]+|[，。！？、：；,.!?:;"“”'（）()…\-–—]+$/g, '');
+const key = s => crypto.createHash('sha1').update(norm(s)).digest('hex').slice(0, 10);
+const texts = new Map(), add = s => { s = String(s || '').trim(); if (!s || !/[㐀-鿿]/.test(s)) return; const k = key(s); if (!texts.has(k)) texts.set(k, s); };
+const walk = (o, d = 0) => { if (d > 8 || o == null) return; if (o === w.ADV_VI_ZT) { Object.values(o).forEach(add); return; } if (typeof o === 'string') { if (/[㐀-鿿]/.test(o) && !/[a-zà-ỹ]{2}/i.test(o) && o.length <= 120) add(o); return; } if (Array.isArray(o)) o.forEach(x => walk(x, d + 1)); else if (typeof o === 'object') Object.values(o).forEach(x => walk(x, d + 1)); };
+for (const l of (w.VOCAB_RAW || '').trim().split('\n')) add(l.split('|')[0]);
+for (const k of Object.keys(w)) if (k !== 'VOCAB_RAW') walk(w[k]);
+process.stdout.write(JSON.stringify([...texts].map(([k, s]) => ({ k, s }))));
