@@ -468,7 +468,7 @@ const shapesFor = w => isZh() ? zhShapes(w.py || '') : viShapes(w.vi);
 
 /* ---------- hanzi writer ---------- */
 const HW = (...a) => window.HanziWriter ? HanziWriter.create(...a) : { animateCharacter: o => o?.onComplete?.(), quiz() {}, hideCharacter() {} };
-const charLoader = (c, ok, fail) => { const d = window.HANZI_DATA?.[c]; d ? ok(d) : fail?.(); };
+const charLoader = (c, ok, fail) => { const d = window.HANZI_DATA?.[c]; if (d) return ok(d); fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(c)}.json`).then(r => r.ok ? r.json() : Promise.reject()).then(j => { (window.HANZI_DATA ||= {})[c] = j; ok(j); }).catch(() => fail?.()); };
 const writerOpts = (extra = {}) => ({ width: 300, height: 300, padding: 18, showOutline: true, strokeAnimationSpeed: 1.1, delayBetweenStrokes: 160, strokeColor: getComputedStyle(document.body).color, outlineColor: 'rgba(128,128,128,.25)', radicalColor: '#0066cc', drawingColor: '#0066cc', charDataLoader: charLoader, ...extra });
 
 /* ---------- nav ---------- */

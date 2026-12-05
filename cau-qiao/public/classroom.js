@@ -392,4 +392,5 @@ function endForm(cls, lessons, done) {
 }
 window.vClass = vClass;
 window.CQ_T = tr;
+if (/^#(class|room-)/.test(location.hash)) C.render();
 })();
