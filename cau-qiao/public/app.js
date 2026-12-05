@@ -117,7 +117,7 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'], syncHint: ['Video này khác bản gốc. Nếu lời chạy lệch, bấm Khớp nhịp rồi chạm vào câu ca sĩ đang hát.', '这个视频和原版不同。歌词不同步的话，点“对齐节奏”，再点歌手正在唱的那句。', 'This video differs from the original. If the lyrics drift, press Sync and tap the line being sung.'],
   lineHelp: ['Chạm một dòng để nghe và lặp lại dòng đó. Nút cờ đặt đoạn 60 giây bắt đầu từ dòng ấy. Lời chạy sớm hay muộn thì chỉnh ±0.5s.', '点击一行可循环播放；旗子按钮把 60 秒片段设为从该行开始；歌词快慢可用 ±0.5s 调整。', 'Tap a line to loop it; the flag sets the 60-second part to start there; use ±0.5s if lyrics drift.'],
   setStart: ['Bắt đầu đoạn học từ dòng này', '从这一行开始', 'Start the part here'], startSet: ['Đã đặt điểm bắt đầu', '已设置起点', 'Start point set'],
   library: ['Kho bài hát chung', '公共曲库', 'Shared library'], libSearch: ['Tìm trong kho…', '在曲库中搜索…', 'Search the library…'], onDevice: ['trên máy', '本机', 'on device'],
@@ -1322,7 +1322,8 @@ function vSing(main) {
     if (P && saved == null && s.lyDur && s.lines.some(l => l.t != null)) {
       let vd = 0; for (let k = 0; k < 20 && !(vd = P.duration()); k++) await new Promise(r => setTimeout(r, 150));
       const d = vd - s.lyDur;
-      if (vd && Math.abs(d) >= 1.5 && Math.abs(d) <= 25) { s.offset_ms = Math.round(d * 10) * 100; P.seek(Math.max(0, (s.start_sec || 0) + offS())); P.pause?.(); toast(`${t('autoSync')}: ${d > 0 ? '+' : ''}${(s.offset_ms / 1000).toFixed(1)}s`); }
+      if (vd && Math.abs(d) >= 1.5 && Math.abs(d) <= 6) { s.offset_ms = Math.round(d * 10) * 100; P.seek(Math.max(0, (s.start_sec || 0) + offS())); P.pause?.(); toast(`${t('autoSync')}: ${d > 0 ? '+' : ''}${(s.offset_ms / 1000).toFixed(1)}s`); }
+      else if (vd && Math.abs(d) > 6) toast(t('syncHint'));
     }
     tick();
   };
