@@ -583,6 +583,12 @@ const L = [
 今天没有昨天热。|Hôm nay không nóng bằng hôm qua.` },
   ] },
 ];
+/* Các cấp của khóa học. Muốn thêm cấp cao hơn (HSK 4–9): thêm một dòng ở đây và thêm bài có lv tương ứng
+   (có thể đặt ở file riêng, ví dụ lessons-hsk4.js, gọi window.addLessons('zh', [...])). Cấp chưa có bài sẽ hiện "Sắp có". */
+window.COURSE_LEVELS = {
+  zh: [{ id: '0', name: 'Ngữ âm' }, { id: '1', name: 'HSK 1' }, { id: '2', name: 'HSK 2' }, { id: '3', name: 'HSK 3' }, { id: '4', name: 'HSK 4' }, { id: '5', name: 'HSK 5' }, { id: '6', name: 'HSK 6' }, { id: '7-9', name: 'HSK 7–9' }],
+  vi: [{ id: '1', name: 'Sơ cấp 1' }, { id: '2', name: 'Sơ cấp 2' }, { id: '3', name: 'Sơ cấp 3' }, { id: '4', name: 'Trung cấp' }, { id: '5', name: 'Cao cấp' }],
+};
 /* chuẩn hóa sang dạng app.js đang dùng */
 const lines = s => (s || '').trim().split('\n').map(x => x.split('|').map(y => y.trim()));
 window.LESSONS_ZH = L.map(x => ({
@@ -591,4 +597,5 @@ window.LESSONS_ZH = L.map(x => ({
   phrases: lines(x.ph),
   grammar: x.g.map(g => ({ ...g, ex: lines(g.ex) })),
 }));
+window.addLessons = (course, list) => { const key = course === 'vi' ? 'LESSONS_VI' : 'LESSONS_ZH'; window[key] = (window[key] || []).concat(list.map(x => ({ ...x, words: Array.isArray(x.words) ? x.words : [...new Set((x.w || '').trim().split(/\s+/).filter(Boolean))], phrases: x.phrases || lines(x.ph), grammar: x.grammar || (x.g || []).map(g => ({ ...g, ex: lines(g.ex) })) }))); };
 })();

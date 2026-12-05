@@ -34,7 +34,7 @@ const addXP = n => {
 /* ---------- i18n: key: [vi, zh, en] ---------- */
 const L = {
   home: ['Tổng quan', '首页', 'Home'], sounds: ['Phát âm', '发音', 'Sounds'], words: ['Từ vựng', '词汇', 'Words'], practice: ['Luyện tập', '练习', 'Practice'],
-  talk: ['Giao tiếp', '会话', 'Conversation'], shadow: ['Shadowing', '跟读', 'Shadowing'], sing: ['Học hát', '学唱歌', 'Sing along'], lessons: ['Giáo trình', '课程', 'Lessons'], progress: ['Tiến độ', '进度', 'Progress'],
+  class: ['Lớp học', '课堂', 'Classes'], mClass: ['Lịch học, vào lớp trực tuyến với giáo viên', '课表，和老师在线上课', 'Timetable and live classes'], talk: ['Giao tiếp', '会话', 'Conversation'], shadow: ['Shadowing', '跟读', 'Shadowing'], sing: ['Học hát', '学唱歌', 'Sing along'], lessons: ['Giáo trình', '课程', 'Lessons'], progress: ['Tiến độ', '进度', 'Progress'],
   streak: ['ngày liên tiếp', '天连续', 'day streak'],
   heroZh: ['Tiếng Trung, bắt đầu từ âm đầu tiên.', '从第一个音开始学中文。', 'Chinese, from the very first sound.'],
   heroVi: ['Tiếng Việt, bắt đầu từ âm đầu tiên.', '越南语，从第一个音开始。', 'Vietnamese, from the very first sound.'],
@@ -123,7 +123,7 @@ const L = {
   coachNone: ['Máy chưa nghe được gì. Thử nói to, rõ và gần micro hơn.', '没听到声音，请大声、清楚地读。', 'Nothing was heard. Speak louder and closer to the mic.'], coachNoSR: ['Trình duyệt này không nhận dạng giọng nói, chỉ chấm được thanh điệu. Dùng Chrome hoặc Edge để chấm đầy đủ.', '这个浏览器不支持语音识别，只能看声调。请用 Chrome 或 Edge。', 'This browser has no speech recognition; only tones are checked. Use Chrome or Edge.'],
   coachNote: ['Đường xám: thanh điệu chuẩn · đường xanh: giọng bạn. Điểm là ước lượng của máy, dùng để tự sửa, không phải điểm thi.', '灰线：标准声调 · 蓝线：你的声音。分数是机器估计，仅供自我纠正。', 'Grey: model tones · blue: your voice. The score is an estimate for self-correction.'],
   coachT3: ['Thanh 3: hạ thấp và giữ thấp, đừng lượn như dấu hỏi.', '第三声：低下去并保持低，不要拐弯。', 'Tone 3: go low and stay low.'], coachT2: ['Thanh 2: đi lên đều từ giữa, đừng gãy như dấu hỏi hay ngắn như dấu sắc.', '第二声：从中间平稳上升。', 'Tone 2: rise steadily from the middle.'], coachNng: ['Chú ý âm cuối -n (lưỡi chạm lợi) và -ng (lưỡi rút về sau).', '注意前鼻音 -n 和后鼻音 -ng。', 'Mind the -n / -ng endings.'],
-  tone1s: ['thanh 1', '一声', 'tone 1'], tone2s: ['thanh 2', '二声', 'tone 2'], tone3s: ['thanh 3', '三声', 'tone 3'], tone4s: ['thanh 4', '四声', 'tone 4'], tone5s: ['thanh nhẹ', '轻声', 'neutral'], phonetics: ['Ngữ âm (học trước)', '语音（先学）', 'Pronunciation (start here)'], vsVi: ['So với tiếng Việt:', '与越南语对比：', 'Compared with Vietnamese:'], lsNote: ['Lưu ý cho người Việt', '给越南学习者的提示', 'Notes for Vietnamese learners'], goSounds: ['Luyện với hình miệng ở mục Phát âm ›', '去“发音”练习 ›', 'Practise in Pronunciation ›'], rulesN: ['quy tắc', '条规则', 'rules'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'], syncHint: ['Video này khác bản gốc. Nếu lời chạy lệch, bấm Khớp nhịp rồi chạm vào câu ca sĩ đang hát.', '这个视频和原版不同。歌词不同步的话，点“对齐节奏”，再点歌手正在唱的那句。', 'This video differs from the original. If the lyrics drift, press Sync and tap the line being sung.'],
+  tone1s: ['thanh 1', '一声', 'tone 1'], tone2s: ['thanh 2', '二声', 'tone 2'], tone3s: ['thanh 3', '三声', 'tone 3'], tone4s: ['thanh 4', '四声', 'tone 4'], tone5s: ['thanh nhẹ', '轻声', 'neutral'], phonetics: ['Ngữ âm (học trước)', '语音（先学）', 'Pronunciation (start here)'], soon: ['sắp có', '即将推出', 'coming soon'], vsVi: ['So với tiếng Việt:', '与越南语对比：', 'Compared with Vietnamese:'], lsNote: ['Lưu ý cho người Việt', '给越南学习者的提示', 'Notes for Vietnamese learners'], goSounds: ['Luyện với hình miệng ở mục Phát âm ›', '去“发音”练习 ›', 'Practise in Pronunciation ›'], rulesN: ['quy tắc', '条规则', 'rules'], syncBtn: ['Khớp nhịp', '对齐节奏', 'Sync'], syncHelp: ['Đang phát nhạc: chạm vào câu ca sĩ vừa bắt đầu hát.', '播放时，点一下歌手刚开始唱的那一句。', 'While it plays, tap the line the singer has just started.'], synced2: ['Đã khớp nhịp', '已对齐', 'Synced'], autoSync: ['Đã tự khớp nhịp theo video', '已按视频自动对齐', 'Auto-synced to the video'], syncHint: ['Video này khác bản gốc. Nếu lời chạy lệch, bấm Khớp nhịp rồi chạm vào câu ca sĩ đang hát.', '这个视频和原版不同。歌词不同步的话，点“对齐节奏”，再点歌手正在唱的那句。', 'This video differs from the original. If the lyrics drift, press Sync and tap the line being sung.'],
   lineHelp: ['Chạm một dòng để nghe và lặp lại dòng đó. Nút cờ đặt đoạn 60 giây bắt đầu từ dòng ấy. Lời chạy sớm hay muộn thì chỉnh ±0.5s.', '点击一行可循环播放；旗子按钮把 60 秒片段设为从该行开始；歌词快慢可用 ±0.5s 调整。', 'Tap a line to loop it; the flag sets the 60-second part to start there; use ±0.5s if lyrics drift.'],
   setStart: ['Bắt đầu đoạn học từ dòng này', '从这一行开始', 'Start the part here'], startSet: ['Đã đặt điểm bắt đầu', '已设置起点', 'Start point set'],
   library: ['Kho bài hát chung', '公共曲库', 'Shared library'], libSearch: ['Tìm trong kho…', '在曲库中搜索…', 'Search the library…'], onDevice: ['trên máy', '本机', 'on device'],
@@ -472,7 +472,7 @@ const charLoader = (c, ok, fail) => { const d = window.HANZI_DATA?.[c]; d ? ok(d
 const writerOpts = (extra = {}) => ({ width: 300, height: 300, padding: 18, showOutline: true, strokeAnimationSpeed: 1.1, delayBetweenStrokes: 160, strokeColor: getComputedStyle(document.body).color, outlineColor: 'rgba(128,128,128,.25)', radicalColor: '#0066cc', drawingColor: '#0066cc', charDataLoader: charLoader, ...extra });
 
 /* ---------- nav ---------- */
-const ROUTES = ['home', 'lessons', 'sounds', 'words', 'practice', 'talk', 'shadow', 'sing', 'progress'];
+const ROUTES = ['home', 'lessons', 'class', 'sounds', 'words', 'practice', 'talk', 'shadow', 'sing', 'progress'];
 function paintNav() {
   const r = route();
   $('#snav').innerHTML = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('') + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
@@ -488,18 +488,19 @@ const TAB_ICON = {
   words: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',
   practice: '<path d="M5 12l4 4 10-10"/>',
   lessons: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+  class: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/>',
   more: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
 };
 function paintTabs() {
-  const r = route(); const inMore = ['home', 'talk', 'shadow', 'sing', 'progress'].includes(r);
-  $('#tabbar').innerHTML = ['lessons', 'sounds', 'words', 'practice', 'more'].map(k => `<${k === 'more' ? 'button type="button" id="tbMore"' : `a href="#${k}"`} class="tb" ${(k === r || (k === 'more' && inMore)) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TAB_ICON[k]}</svg><span>${k === 'more' && inMore ? t(r) : t(k)}</span></${k === 'more' ? 'button' : 'a'}>`).join('');
+  const r = route(); const inMore = ['home', 'sounds', 'talk', 'shadow', 'sing', 'progress'].includes(r);
+  $('#tabbar').innerHTML = ['lessons', 'class', 'practice', 'words', 'more'].map(k => `<${k === 'more' ? 'button type="button" id="tbMore"' : `a href="#${k}"`} class="tb" ${(k === r || (k === 'more' && inMore)) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TAB_ICON[k]}</svg><span>${k === 'more' && inMore ? t(r) : t(k)}</span></${k === 'more' ? 'button' : 'a'}>`).join('');
   $('#tbMore').onclick = () => {
-    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
+    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'sounds', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', sounds: 'mSounds', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
     $$('.morelist a', bg).forEach(a => a.addEventListener('click', () => bg.close()));
   };
 }
 const paintXP = () => { const n = $('#xpN'); if (n) n.textContent = S.xp; };
-const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-')) return 'lessons'; return ROUTES.includes(h) ? h : 'home'; };
+const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; return ROUTES.includes(h) ? h : 'home'; };
 
 $('#modeSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -515,7 +516,7 @@ function stopAll() { stopSpeak(); cleanup.forEach(f => { try { f(); } catch {} }
 function render() {
   stopAll(); paintNav();
   const main = $('#main'); const r = route();
-  ({ home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress })[r](main);
+  ({ home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
   const first = main.querySelector('h1'); document.title = (r === 'home' ? '' : t(r) + ' · ') + 'Cầu · 桥';
   if (first && r !== 'home') first.setAttribute('tabindex', '-1');
 }
@@ -1174,7 +1175,7 @@ function vLessons(main) {
   S.done ||= {};
   if (!L) {
     main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('lessons')}</h1><p>${t('lessonsP')}</p></div>
-      ${[0, 1, 2, 3].map(lv => `<p class="group-t">${lv ? t('level') + ' ' + lv : t('phonetics')}</p><div class="lgrid">${LESSONS_ZH.filter(x => x.lv === lv).map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.tz)}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t)}</b><span class="muted">${esc(x.goal)}</span><span class="lmeta">${x.words.length} ${t('wordsN')} · ${x.grammar.length} ${x.lv ? t('grammarN') : t('rulesN')}</span></a>`).join('')}</div>`).join('')}</div>`;
+      ${(window.COURSE_LEVELS?.zh || [0, 1, 2, 3].map(i => ({ id: String(i), name: String(i) }))).map(L0 => { const lv = L0.id, ls = LESSONS_ZH.filter(x => String(x.lv) === lv); return `<p class="group-t">${lv === '0' ? t('phonetics') : esc(L0.name)}${ls.length ? '' : ` · <span class="muted">${t('soon')}</span>`}</p>${ls.length ? `<div class="lgrid">${ls.map(x => `<a class="lcard" href="#lesson-${x.id}"><span class="ln">${S.done[x.id] ? '✓ ' : ''}${esc(x.tz)}</span><b>${esc(S.ui === 'zh' ? x.tz : x.t)}</b><span class="muted">${esc(x.goal)}</span><span class="lmeta">${x.words.length} ${t('wordsN')} · ${x.grammar.length} ${x.lv ? t('grammarN') : t('rulesN')}</span></a>`).join('')}</div>` : ''}`; }).join('')}</div>`;
     return;
   }
   const words = L.words.map(z => V.find(w => w.zh === z)).filter(Boolean);
@@ -1544,6 +1545,8 @@ function openCoach(text, meaning = '') {
   };
   return bg;
 }
+
+window.CQ = { $, $$, esc, toast, sheet, S, save, UI, isZh, isZhText, ruby, colorVi, speak, openCoach, addXP, onCleanup: f => cleanup.push(f), render };
 
 render();
 }
