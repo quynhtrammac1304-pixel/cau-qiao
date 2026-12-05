@@ -1,6 +1,7 @@
 import { json, limited, getJSON } from '../../../lib/util.js';
 import { youtubeId, searchVideos } from '../../../lib/youtube.js';
 import { searchLyrics, cleanTitle, splitArtist, titleCandidates } from '../../../lib/lyrics.js';
+import { neteaseSearch } from '../../../lib/netease.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,12 +41,15 @@ export async function POST(req) {
   } catch (e) { source.error = String(e); }
 
   const query = cleanTitle(source.title || raw);
-  const [videos, lyrics] = await Promise.all([
+  const tc = source.title ? titleCandidates(source.title, source.author || '') : { titles: [], artists: [] };
+  const neQ = tc.titles[0] ? [tc.titles[0], tc.artists[0] || ''].join(' ').trim() : query.slice(0, 60);
+  const [videos, lyrics, netease] = await Promise.all([
     searchVideos(query + (source.kind === 'text' || source.videoId ? ' 歌词' : '')).catch(() => []),
     findLyrics(query, source).catch(() => []),
+    neteaseSearch(neQ).then(l => l.length ? l : neteaseSearch(query.slice(0, 60))).catch(() => []),
   ]);
   if (source.videoId) { for (let i = videos.length - 1; i >= 0; i--) if (videos[i].videoId === source.videoId) videos.splice(i, 1); videos.unshift({ videoId: source.videoId, title: source.title, channel: source.author }); }
-  return json({ source, query, videos, lyrics });
+  return json({ source, query, videos, lyrics, netease: netease.sort((a, b) => (a.vip ? 1 : 0) - (b.vip ? 1 : 0)) });
 }
 
 async function findLyrics(query, source) {

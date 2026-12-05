@@ -137,7 +137,7 @@ const L = {
   source: ['Nguồn', '来源', 'Source'], learnIt: ['Học bài này', '学这首歌', 'Learn this song'], savedShared: ['Đã lưu vào kho chung', '已存入公共曲库', 'Saved to the shared library'],
   ytFail: ['Không tải được trình phát YouTube.', '无法加载 YouTube 播放器。', 'YouTube player failed to load.'], ytTryNext: ['Video này không cho phát trên web khác, đang thử video khác của bài…', '这个视频不允许外部播放，正在换一个…', 'This video cannot be embedded, trying another…'],
   ytOffP: ['Không phát được video ở đây (video chặn phát trên web khác, hoặc mạng không vào được YouTube). Bạn mở nhạc ở tab/app khác rồi bấm ▶ cùng lúc: lời vẫn chạy theo đồng hồ, chỉnh khớp bằng nút Khớp nhịp.', '这里无法播放视频（视频禁止外部播放，或网络无法访问 YouTube）。请在别的标签页/应用播放音乐，同时点 ▶，歌词按时间滚动，可用“对齐节奏”调整。', 'The video cannot play here (embedding blocked or YouTube unreachable). Play the music elsewhere and press ▶ at the same time; lyrics follow a clock — use Sync to align.'],
-  openYT: ['Mở trên YouTube ↗', '在 YouTube 打开 ↗', 'Open on YouTube ↗'], ytOff2: ['Không phát được video — chuyển sang chạy lời theo đồng hồ', '无法播放视频，已改为按时间滚动歌词', 'Video unavailable — lyrics now follow a clock'], loadFail: ['Không mở được bài này.', '无法打开这首歌。', 'Could not open this song.'], bgFile: ['Ảnh nền (tùy chọn)', '背景图片（可选）', 'Background image (optional)'], more: ['Thêm', '更多', 'More'],
+  openYT: ['Mở trên YouTube ↗', '在 YouTube 打开 ↗', 'Open on YouTube ↗'], pickNe: ['Nhạc từ NetEase 网易云 (nghe được ở Trung Quốc, lời khớp sẵn)', '网易云音乐（国内可用，歌词自动对齐）', 'NetEase Music (works in China, lyrics pre-synced)'], neTryNext: ['Bản này không nghe được, đang thử bản khác…', '这首无法播放，正在换一首…', 'Not playable, trying another…'], toNe: ['Không mở được YouTube, chuyển sang nhạc NetEase', '无法打开 YouTube，已改用网易云音乐', 'YouTube unavailable — switched to NetEase'], tapPlay: ['Bấm ▶ trên thanh nhạc để bắt đầu', '请点播放条上的 ▶', 'Press ▶ on the audio bar'], ytOff2: ['Không phát được video — chuyển sang chạy lời theo đồng hồ', '无法播放视频，已改为按时间滚动歌词', 'Video unavailable — lyrics now follow a clock'], loadFail: ['Không mở được bài này.', '无法打开这首歌。', 'Could not open this song.'], bgFile: ['Ảnh nền (tùy chọn)', '背景图片（可选）', 'Background image (optional)'], more: ['Thêm', '更多', 'More'],
   lyricsHelp: ['Mỗi dòng một câu: [00:12.5] 我=tôi / 来不及=không kịp | bản dịch cả câu. Cụm từ tách bằng " / ", nghĩa sau dấu "=". Bỏ trống nghĩa thì máy tự tra trong từ điển. Chưa có mốc thời gian thì gõ lời rồi dùng "Bấm nhịp".', '每行一句：[00:12.5] xin chào=你好 / tôi=我 | 整句翻译。词组用 " / " 分开，"=" 后写意思。没有时间轴就只写歌词，再用"打拍子"。', 'One line each: [00:12.5] lyric | translation.'],
   startAt: ['Bắt đầu từ giây', '从第几秒开始', 'Start at second'], saveSong: ['Lưu bài', '保存', 'Save'],
   tapTime: ['Bấm nhịp', '打拍子', 'Tap timing'], tapHelp: ['Nhạc phát, mỗi lần một dòng bắt đầu thì nhấn "Dòng tiếp", phím cách, hoặc chạm vào khung hát trên điện thoại.', '音乐播放时，每句开始按"下一句"或空格键。', 'Press Next line or Space as each line starts.'],
@@ -1298,6 +1298,7 @@ function vSing(main) {
   const offS = () => (song?.offset_ms || 0) / 1000;
   /* ---- players ---- */
   let lastBuild = null, ytErrShown = false;
+  const ytReach = () => (vSing.ytp ||= Promise.race([loadYT().then(() => true, () => false), new Promise(r => setTimeout(() => r(false), 6000))])).then(ok => { if (!ok) vSing.ytp = null; return ok; });
   const ytPlayer = async (videoId, start) => {
     const YT = await Promise.race([loadYT(), new Promise((_, rej) => setTimeout(() => rej(new Error('yt-timeout')), 9000))]);
     $('#kvid').hidden = false; $('#kvid').innerHTML = '<div id="ytp"></div>';
@@ -1314,6 +1315,7 @@ function vSing(main) {
     if (!alive || !lastBuild) return;
     const { res, vi, li, input } = lastBuild, nextI = res.videos.findIndex((v, i) => i > vi && v.videoId !== videoId);
     if ([2, 5, 100, 101, 150, 153].includes(code) && nextI >= 0) { toast(t('ytTryNext')); build(res, nextI, li, input); return; }
+    if ((res.netease || []).length) { toast(t('toNe')); buildNe(res, 0, input); return; }
     useClock(videoId);
   };
   const useClock = videoId => {
@@ -1355,7 +1357,9 @@ function vSing(main) {
     $('#kvid').hidden = true; paintList(); showLine(-1);
     let saved = null; try { saved = localStorage.getItem('cq-off:' + s.video_id); } catch {}
     if (saved != null) s.offset_ms = +saved || 0;
-    if (s.video_id) P = await ytPlayer(s.video_id, Math.max(0, (s.start_sec || 0) + offS())).catch(() => { useClock(s.video_id); return P; });
+    if (s.audio) { P = await audioPlayer(s.audio).catch(() => null); if (!P) { onNeError(); return; } P.seek(Math.max(0, (s.start_sec || 0) + offS())); }
+    else if (s.video_id) P = await ytPlayer(s.video_id, Math.max(0, (s.start_sec || 0) + offS())).catch(() => { const lb = lastBuild; if (lb?.res?.netease?.length) { S.musicSrc = 'ne'; save(); toast(t('toNe')); buildNe(lb.res, 0, lb.input); return null; } useClock(s.video_id); return P; });
+    if (!P && s.audio === undefined && lastBuild?.res?.netease?.length && !s.tts && s.video_id) return;
     /* video re-uploads often cut or add a few seconds of intro: guess the shift from the two lengths */
     if (P && saved == null && s.lyDur && s.lines.some(l => l.t != null)) {
       let vd = 0; for (let k = 0; k < 20 && !(vd = P.duration()); k++) await new Promise(r => setTimeout(r, 150));
@@ -1400,9 +1404,52 @@ function vSing(main) {
     sst.textContent = t('searching');
     const res = await fetch('/api/resolve', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ input }) }).then(r => r.json()).catch(() => ({}));
     lastRes = { res, input };
-    if (!(res.videos || []).length) { sst.textContent = t(API.youtube ? 'noVideo' : 'ytOff'); return; }
-    const li = (res.lyrics || []).findIndex(x => x.synced);
-    await build(res, 0, li >= 0 ? li : 0, input);
+    const li = Math.max(0, (res.lyrics || []).findIndex(x => x.synced));
+    const yt = (res.videos || []).length && S.musicSrc !== 'ne' && await ytReach();
+    if (yt) { await build(res, 0, li, input); return; }
+    if ((res.netease || []).length) { await buildNe(res, 0, input); return; }
+    sst.textContent = t((res.videos || []).length ? 'ytOff' : 'noVideo');
+  };
+  async function lineify(lines, ly) {
+    let approx = false;
+    if (lines.length && lines.every(l => l.t == null) && ly?.duration) {
+      approx = true; const n = lines.length, s0 = Math.min(15, ly.duration * .08), span = ly.duration - s0 - 5;
+      lines.forEach((l, i) => l.t = Math.round((s0 + span * i / n) * 10) / 10);
+    }
+    if (lines.length && zhT) {
+      try { const j = await (await fetch('/api/prepare', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lines, to: S.ui === 'en' ? 'en' : 'vi' }) })).json(); if (j.lines?.length) lines = j.lines; } catch {}
+    }
+    return { lines, approx };
+  }
+  /* NetEase: nhạc phát bằng <audio> trong trình duyệt → lời khớp tuyệt đối với bản nhạc của chính NetEase */
+  async function buildNe(res, ni, input) {
+    lastBuild = { res, vi: -1, li: 0, input, ni };
+    const ne = res.netease[ni]; if (!ne) { sst.textContent = t('noVideo'); return; }
+    sst.textContent = t('preparing');
+    let lrc = ''; try { lrc = (await (await fetch('/api/netease?id=' + ne.id)).json()).lrc || ''; } catch {}
+    let ly = null, lines = parseLRC(lrc).filter(l => l.t != null);
+    if (!lines.length) { ly = (res.lyrics || []).find(x => x.synced) || res.lyrics?.[0]; lines = ly ? parseLRC(ly.synced || ly.plain) : []; }
+    const r = await lineify(lines, ly || { duration: ne.duration }); lines = r.lines;
+    const start = lines.find(l => l.t != null)?.t ?? 0;
+    const s = { title: ne.title, artist: ne.artist, audio: `https://music.163.com/song/media/outer/url?id=${ne.id}.mp3`, ne_id: ne.id, video_id: 'ne' + ne.id, lyDur: 0, start_sec: Math.max(0, start - 1), offset_ms: 0, lines: lines.length ? lines : [{ t: null, a: '…', b: t('noLyrics') }] };
+    sst.innerHTML = `${esc(s.title)} · ${esc(s.artist)} · <span class="pill">NetEase</span> · <button class="linkbtn" id="swap">${t('wrongSong')}</button>`;
+    $('#swap').onclick = () => pickPanel(res, -1, 0, input, ni);
+    await load(s); stage.scrollIntoView({ behavior: 'smooth' });
+  }
+  const audioPlayer = url => new Promise((res, rej) => {
+    $('#kvid').hidden = false; $('#kvid').innerHTML = `<audio id="kau" controls preload="auto" src="${esc(url)}" referrerpolicy="no-referrer"></audio>`;
+    const a = $('#kau'); let done = false;
+    const to = setTimeout(() => { if (!done) { done = true; rej(new Error('audio-timeout')); } }, 15000);
+    a.oncanplay = () => { if (done) return; done = true; clearTimeout(to); res({ play: () => a.play().catch(() => toast(t('tapPlay'))), pause: () => a.pause(), time: () => a.currentTime, seek: x => { a.currentTime = x; }, rate: r => { a.playbackRate = r; }, paused: () => a.paused, duration: () => a.duration || 0, destroy: () => { a.pause(); a.removeAttribute('src'); a.load(); } }); };
+    a.onerror = () => { if (done) { onNeError(); return; } done = true; clearTimeout(to); rej(new Error('audio-error')); };
+    a.onplay = () => { $('#kp').innerHTML = ICON.stop; tick(); }; a.onpause = a.onended = () => { $('#kp').innerHTML = ICON.play; };
+  });
+  const onNeError = () => {
+    if (!alive || !lastBuild) return; const { res, input, ni = -1 } = lastBuild;
+    const next = (res.netease || []).findIndex((x, i) => i > ni);
+    if (next >= 0) { toast(t('neTryNext')); buildNe(res, next, input); }
+    else if ((res.videos || []).length && lastBuild.vi < 0) { build(res, 0, Math.max(0, (res.lyrics || []).findIndex(x => x.synced)), input); }
+    else useClock(null);
   };
   async function build(res, vi, li, input) {
     lastBuild = { res, vi, li, input };
@@ -1429,15 +1476,16 @@ function vSing(main) {
     $('#swap').onclick = () => pickPanel(res, vi, li, input);
     await load(s); stage.scrollIntoView({ behavior: 'smooth' });
   }
-  function pickPanel(res, vSel, lSel, input) {
+  function pickPanel(res, vSel, lSel, input, nSel = -1) {
     const box = $('#sres');
     const draw = () => {
-      box.innerHTML = `<div class="rgrid"><div class="rgroup"><h3>${t('pickVideo')}</h3><div class="vlist">${res.videos.map((v, i) => `<button class="vitem" data-v="${i}" aria-pressed="${i === vSel}">${v.thumb && /^https:\/\//.test(v.thumb) ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : '<span class="vph"></span>'}<span><b>${esc(v.title || '')}</b><span class="muted">${esc(v.channel || '')}</span></span></button>`).join('')}</div></div>
+      box.innerHTML = `${(res.netease || []).length ? `<div class="rgroup" style="margin-bottom:16px"><h3>${t('pickNe')}</h3><div class="vlist">${res.netease.map((n, i) => `<button class="vitem" data-n="${i}" aria-pressed="${i === nSel}"><span class="vph ne">♫</span><span><b>${esc(n.title)}</b><span class="muted">${esc(n.artist)}${n.vip ? ' · VIP' : ''}</span></span></button>`).join('')}</div></div>` : ''}<div class="rgrid"><div class="rgroup"><h3>${t('pickVideo')}</h3><div class="vlist">${res.videos.map((v, i) => `<button class="vitem" data-v="${i}" aria-pressed="${i === vSel}">${v.thumb && /^https:\/\//.test(v.thumb) ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : '<span class="vph"></span>'}<span><b>${esc(v.title || '')}</b><span class="muted">${esc(v.channel || '')}</span></span></button>`).join('')}</div></div>
         <div class="rgroup"><h3>${t('pickLyrics')}</h3>${(res.lyrics || []).length ? `<div class="vlist">${res.lyrics.map((l, i) => `<button class="vitem" data-l="${i}" aria-pressed="${i === lSel}"><span><b>${esc(l.title)}</b><span class="muted">${esc(l.artist)} · ${l.synced ? t('synced') : t('plainOnly')}</span></span></button>`).join('')}</div>` : `<p class="muted">${t('noLyrics')}</p>`}</div></div>
         <button class="btn" id="learnIt">${t('learnIt')}</button>`;
-      $$('[data-v]', box).forEach(b => b.onclick = () => { vSel = +b.dataset.v; draw(); });
+      $$('[data-v]', box).forEach(b => b.onclick = () => { vSel = +b.dataset.v; nSel = -1; draw(); });
+      $$('[data-n]', box).forEach(b => b.onclick = () => { nSel = +b.dataset.n; vSel = -1; draw(); });
       $$('[data-l]', box).forEach(b => b.onclick = () => { lSel = +b.dataset.l; draw(); });
-      $('#learnIt', box).onclick = () => { box.innerHTML = ''; build(res, vSel, lSel, input); };
+      $('#learnIt', box).onclick = () => { box.innerHTML = ''; if (nSel >= 0) { S.musicSrc = 'ne'; save(); buildNe(res, nSel, input); } else { S.musicSrc = 'yt'; save(); build(res, Math.max(0, vSel), lSel, input); } };
     };
     draw();
   }
