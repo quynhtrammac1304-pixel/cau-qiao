@@ -636,3 +636,4 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 .trkeys{margin-top:6px}.trres{margin-top:10px;font-weight:700}.trres.ok{color:#1f9d55}.trres.mid{color:#d97706}.trres.no{color:#d14343}
 .trnotes{margin:6px 0 0 18px;font-size:15px;line-height:1.6}.trref{margin-top:8px;font-size:17px}
 .pgloss{margin:0 0 14px;font-size:15px}.pgloss summary{cursor:pointer;color:var(--muted)}.pgloss div{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.pgloss small{color:var(--muted)}
+.snav .wrap{max-width:none;padding-inline:20px;gap:2px}.snav a{padding:8px 10px}@media (max-width:1400px){.snav .xp span:last-child{display:none}}
