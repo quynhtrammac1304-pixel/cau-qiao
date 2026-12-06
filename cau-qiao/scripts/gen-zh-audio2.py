@@ -14,7 +14,7 @@ tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.Offl
     model=d + 'model.onnx', voices=d + 'voices.bin', tokens=d + 'tokens.txt', lexicon=d + 'lexicon-us-en.txt,' + d + 'lexicon-zh.txt',
     data_dir=d + 'espeak-ng-data', dict_dir=d + 'dict'), num_threads=2), rule_fsts=d + 'date-zh.fst,' + d + 'phone-zh.fst,' + d + 'number-zh.fst'))
 SID = 5
-def speed_for(n): return 0.75 if n <= 2 else 0.82 if n <= 4 else 0.88
+def speed_for(n): return 0.85 if n <= 4 else 0.88   # thử A/B bằng nhận dạng giọng nói: 0.85 rõ nhất cho từ ngắn
 def synth(text, speed):
     t = text.strip()
     if t[-1:] not in '。！？…；，': t += '。'
@@ -32,7 +32,7 @@ for it in items:
     if n <= 4:
         dsl = os.path.join(out, it['k'] + 's.mp3')
         if not os.path.exists(dsl):
-            y, sr = synth(it['s'], 0.6); to_mp3(y, sr, dsl); made += 1
+            y, sr = synth(it['s'], 0.65); to_mp3(y, sr, dsl); made += 1
 keys = sorted(f[:-4] for f in os.listdir(out) if f.endswith('.mp3'))
 json.dump(keys, open(os.path.join(out, 'index.json'), 'w'))
 print('made', made, 'files', len(keys))

@@ -5,8 +5,9 @@ import subprocess
 import numpy as np
 
 # lọc ù thấp, ấm nhẹ ở 200 Hz, tăng độ rõ ở 3 kHz, nén nhẹ cho đều tiếng, chặn đỉnh
-FX = ('highpass=f=70,equalizer=f=200:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1.4:g=2.5,'
-      'acompressor=threshold=-22dB:ratio=2.2:attack=8:release=120:makeup=1.5,alimiter=limit=0.93')
+# Bản trước có EQ + nén; thử bằng máy nhận dạng giọng nói (60 từ ngắn) thấy làm từ đơn kém rõ hơn (30/60 so với 34/60),
+# nên chỉ giữ lọc ù tần thấp và chặn đỉnh.
+FX = 'highpass=f=60,alimiter=limit=0.95'
 
 
 def tidy(y, sr, lead=0.06, tail=0.22):
