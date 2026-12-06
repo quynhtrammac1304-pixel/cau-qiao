@@ -34,7 +34,17 @@
   }
 
   /* ---------- phòng thi ---------- */
-  function room(main, E) {
+  /* xáo trộn thứ tự phương án (cố định theo đề) để đáp án không dồn vào một chữ cái */
+  function shuffled(E0) {
+    const E = JSON.parse(JSON.stringify(E0)); let x = [...E.id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 2147483647 || 1;
+    const r = () => (x = x * 16807 % 2147483647) / 2147483647;
+    E.sections.forEach(s => s.parts.forEach(p => { if (p.type !== 'mc' && p.type !== 'pic') return; p.items.forEach(it => {
+      const idx = it.opts.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      it.opts = idx.map(i => it.opts[i]); it.ans = idx.indexOf(it.ans); }); }));
+    return E;
+  }
+  function room(main, E0) {
+    const E = shuffled(E0);
     const st = { mode: null, sec: 0, ans: {}, done: false, timer: null, left: 0, playing: 0, showPy: E.py };
     const key = (s, p, i) => `${s}.${p}.${i}`;
     let qn = 0; const NUM = {};
@@ -54,8 +64,9 @@
     const bankHTML = p => `<div class="exbank">${p.bank.map((b, i) => `<div class="exb"><span class="l">${L[i]}</span>${typeof b === 'string' ? `<span class="han">${text(b)}</span>` : b.e ? `<span class="emo">${b.e}</span>` : `<span class="han">${text(b.t)}</span>`}</div>`).join('')}</div>`;
     const itemHTML = (si, pi, ii, p, it, listen) => {
       const k = key(si, pi, ii), n = NUM[k], a = st.ans[k], nm = 'q' + k.replace(/\./g, '_');
-      const play = listen ? (st.mode === 'prac' ? `<button class="icon-btn explay" data-k="${k}" aria-label="${T('Nghe', '听')}">▶</button>` : `<span class="exear">🎧</span>`) : '';
-      const tr = listen && st.mode === 'prac' ? `<details class="extr"><summary>${T('Xem lời', '原文')}</summary><div class="han">${it.a.map(([w, l]) => `${w ? w + '：' : ''}${text(l)}`).join('<br>')}${it.q ? `<br>${T('Hỏi', '问')}：${text(it.q)}` : ''}</div></details>` : '';
+      const play = listen && it.a ? (st.mode === 'prac' ? `<button class="icon-btn explay" data-k="${k}" aria-label="${T('Nghe', '听')}">▶</button>` : `<span class="exear">🎧</span>`) : '';
+      const follow = listen && !it.a ? `<p class="muted exfollow">${T('Cùng đoạn nghe với câu trên', '与上题同一段录音')}</p>` : '';
+      const tr = listen && it.a && st.mode === 'prac' ? `<details class="extr"><summary>${T('Xem lời', '原文')}</summary><div class="han">${it.a.map(([w, l]) => `${w ? w + '：' : ''}${text(l)}`).join('<br>')}${it.q ? `<br>${T('Hỏi', '问')}：${text(it.q)}` : ''}</div></details>` : '';
       let body = '';
       if (p.type === 'pic') body = `<div class="exopts">${it.opts.map((o, i) => optTile({ i, html: `<span class="emo">${o}</span>` }, a, nm, true)).join('')}</div>`;
       else if (p.type === 'bank' || p.type === 'fill') body = `${it.t ? `<p class="exq han">${text(it.t)}</p>` : ''}<div class="exabc">${(p.bank).map((_, i) => `<label><input type="radio" name="${nm}" value="${i}" ${a === i ? 'checked' : ''}><span>${L[i]}</span></label>`).join('')}</div>`;
@@ -64,7 +75,7 @@
       else if (p.type === 'sent') body = `<div class="exsent"><span class="emo">${it.e || ''}</span><b class="han">${esc(it.w)}</b></div><textarea class="exta han" data-k="${k}" rows="2" lang="zh" placeholder="${T('Viết một câu có từ', '用这个词写一个句子')} ${esc(it.w)}">${esc(a || '')}</textarea>`;
       else if (p.type === 'essay') body = `<p class="exq">${esc(it.prompt)}</p>${it.pics ? `<div class="expics">${it.pics.map(x => `<span class="emo">${x}</span>`).join('')}</div>` : ''}<textarea class="exta han" data-k="${k}" rows="8" lang="zh">${esc(a || '')}</textarea><div class="excount" data-c="${k}">0 / ${it.min} ${T('chữ', '字')}</div>`;
       else if (p.type === 'order') body = `<div class="exord">${it.s.map((x, i) => `<p><b>${L[i]}</b> <span class="han">${text(x)}</span></p>`).join('')}</div><input class="exin wide" data-k="${k}" maxlength="5" value="${esc(a || '')}" placeholder="${T('Ví dụ: BAECD', '例如：BAECD')}">`;
-      return `<div class="exitem" id="it-${k.replace(/\./g, '_')}"><div class="exno">${n}${play}</div><div class="exbody">${body}${tr}</div></div>`;
+      return `<div class="exitem" id="it-${k.replace(/\./g, '_')}"><div class="exno">${n}${play}</div><div class="exbody">${follow}${body}${tr}</div></div>`;
     };
     const draw = () => {
       const s = E.sections[st.sec], listen = s.id === 'L';
@@ -95,7 +106,8 @@
     const hanCount = v => [...String(v || '')].filter(c => /[㐀-鿿]/.test(c)).length;
     /* âm thanh */
     let audio = null, runId = 0;
-    const src = k => { const [si, pi, ii] = k.split('.'); return `tts/exam/${E.id}/${pi}-${ii}.mp3`; };
+    const head = k => { let [si, pi, ii] = k.split('.').map(Number); while (ii > 0 && !E.sections[si].parts[pi].items[ii].a) ii--; return [si, pi, ii]; };
+    const src = k => { const [si, pi, ii] = head(k); return `tts/exam/${E.id}/${pi}-${ii}.mp3`; };
     const playFile = (url, id) => new Promise(res => { if (id !== runId) return res(); audio = new Audio(url); audio.onended = res; audio.onerror = () => { toast(T('Không tải được âm thanh', '音频加载失败')); res(); }; audio.play().catch(res); });
     const wait = (ms, id) => new Promise(r => setTimeout(r, id === runId ? ms : 0));
     const stopAll = () => { runId++; if (audio) { audio.pause(); audio = null; } clearInterval(st.timer); };
@@ -109,8 +121,10 @@
           if (id !== runId) return; const k = key(st.sec, pi, ii), el = $('#it-' + k.replace(/\./g, '_'), main);
           $$('.exitem.now', main).forEach(x => x.classList.remove('now')); el?.classList.add('now'); el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           $('#exNow', main) && ($('#exNow', main).textContent = `${T('Đang phát câu', '正在播放第')} ${NUM[k]}${zhUI() ? ' 题' : ''}`);
+          if (!p.items[ii].a) continue;
           await playFile(src(k), id); if (p.twice) { await wait(2500, id); await playFile(src(k), id); }
-          await wait(E.id === 'hsk1' || E.id === 'hsk2' ? 6000 : 8000, id);
+          let nq = 1; while (p.items[ii + nq] && !p.items[ii + nq].a) nq++;
+          await wait((E.id === 'hsk1' || E.id === 'hsk2' ? 6000 : 8000) * (nq > 1 ? 0.75 * nq : 1), id);
         }
       }
       if (id !== runId) return; $$('.exitem.now', main).forEach(x => x.classList.remove('now'));
@@ -147,13 +161,13 @@
       scrollTo(0, 0);
     };
     const review = (x) => {
-      const { k, p, it, a, ok, note } = x, n = NUM[k], listen = !!it.a;
+      const { k, p, it, a, ok, note } = x, n = NUM[k], listen = !!it.a, follower = !it.a && x.k.startsWith(E.sections.findIndex(s => s.id === 'L') + '.');
       const optText = i => i == null ? '—' : p.type === 'pic' ? it.opts[i] : (p.type === 'bank' || p.type === 'fill') ? `${L[i]} ${typeof p.bank[i] === 'string' ? p.bank[i] : p.bank[i].e || p.bank[i].t}` : `${L[i]} ${it.opts[i]}`;
       const yours = ['pic', 'bank', 'fill', 'mc'].includes(p.type) ? optText(a) : (a || '—');
       const right = ['pic', 'bank', 'fill', 'mc'].includes(p.type) ? optText(it.ans) : p.type === 'char' || p.type === 'order' ? it.ans : it.model || '';
       return `<div class="exrv ${ok ? 'ok' : 'no'}"><div class="exno">${n}${listen ? `<button class="icon-btn explay" data-k="${k}">▶</button>` : ''}</div><div>
-        ${listen ? `<p class="han exscript">${it.a.map(([w, l]) => `${w ? w + '：' : ''}${ruby(l)}`).join('<br>')}${it.q ? `<br>${T('Hỏi', '问')}：${ruby(it.q)}` : ''}</p>` : it.t ? `<p class="han">${ruby(it.t)}</p>` : it.w ? `<p><b class="han">${esc(it.w)}</b></p>` : it.prompt ? `<p>${esc(it.prompt)}</p>` : ''}
-        ${it.q && !listen ? `<p class="han">${ruby(it.q)}</p>` : ''}
+        ${follower ? `<p class="han">${T('Hỏi', '问')}：${ruby(it.q)}</p>` : ''}${listen ? `<p class="han exscript">${it.a.map(([w, l]) => `${w ? w + '：' : ''}${ruby(l)}`).join('<br>')}${it.q ? `<br>${T('Hỏi', '问')}：${ruby(it.q)}` : ''}</p>` : it.t ? `<p class="han">${ruby(it.t)}</p>` : it.w ? `<p><b class="han">${esc(it.w)}</b></p>` : it.prompt ? `<p>${esc(it.prompt)}</p>` : ''}
+        ${it.q && !listen && !follower ? `<p class="han">${ruby(it.q)}</p>` : ''}
         <p>${ok ? '✓' : '✗'} ${T('Bạn chọn', '你的答案')}: <b class="han">${esc(String(yours))}</b>${ok && !note ? '' : ` · ${T('Đáp án', '答案')}: <b class="han">${esc(String(right))}</b>`}</p>${note ? `<p class="muted">${esc(note)}</p>` : ''}</div></div>`;
     };
     intro();

@@ -27,6 +27,7 @@ for eid, E in ex.items():
     L = next((s for s in E['sections'] if s['id'] == 'L'), None)
     if not L: continue
     n = sum(len(p['items']) for p in L['parts'])
+    num = 1
     for pi, p in enumerate(L['parts']):
         intro = os.path.join(out, f'{pi}-intro.mp3')
         if not os.path.exists(intro):
@@ -40,7 +41,15 @@ for eid, E in ex.items():
             seg = []
             for who, line in it['a']:
                 seg += [say(line, who, sp), sil(0.45)]
-            if it.get('q'):
-                seg += [sil(0.5), say('问：' + it['q'], 'Q', sp)]
+            # các câu hỏi dùng chung đoạn nghe này (câu sau không có trường a)
+            qs = [(num + ii, it.get('q'))] if it.get('q') else []
+            j = ii + 1
+            while j < len(p['items']) and 'a' not in p['items'][j]:
+                qs.append((num + j, p['items'][j].get('q'))); j += 1
+            for qn, q in qs:
+                if not q: continue
+                lead = f'第{cn(qn)}题：' if len(qs) > 1 else '问：'
+                seg += [sil(0.6), say(lead + q, 'Q', sp), sil(0.3)]
             to_mp3(np.concatenate(seg), SR, dst)
+        num += len(p['items'])
     print(eid, 'ok', flush=True)
