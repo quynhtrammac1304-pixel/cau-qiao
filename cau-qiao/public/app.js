@@ -123,7 +123,7 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], exam: ['Thi thử', '模拟考试', 'Mock test'], examP: ['Đề thi thử HSK theo cấu trúc HSK 3.0, có bài nghe, chấm điểm từng phần.', '按 HSK 3.0 结构编写的模拟试卷，含听力，分项评分。', 'HSK 3.0-style mock tests with listening.'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
   pathE: ['Lộ trình', '学习路线', 'Path'], pathT: ['Đi từng bước, từ âm đầu tiên đến cao cấp', '一步一步，从第一个音到高级', 'Step by step'], pathP: ['Mỗi cấp có bài học, từ vựng, ngữ pháp và bài tập về nhà. Cấp cao có đoạn văn theo chủ đề để dịch và shadowing.', '每一级都有课文、词汇、语法和作业；高级有主题文章，可以笔译和跟读。', 'Lessons, words, grammar and homework at every level.'],
   featE: ['Học gì ở Cầu · 桥', '在 Cầu · 桥 学什么', 'What you get'], featT: ['Mọi kỹ năng trong một nơi', '所有技能，一个地方', 'Every skill in one place'],
   f1: ['Giáo trình theo cấp, mỗi bài có từ vựng, mẫu câu, ngữ pháp so sánh Việt–Trung và bài tập về nhà nhiều dạng.', '按级别的课程，每课有词汇、句型、中越对比语法和多种作业。', 'Graded lessons with homework.'], f2: ['Thẻ nhớ lặp lại ngắt quãng, nghe – chọn – điền – sắp xếp câu, ôn đúng từ sắp quên.', '间隔重复卡片，听、选、填、排序，复习快忘的词。', 'Spaced review.'],
@@ -567,7 +567,7 @@ const writerOpts = (extra = {}) => ({ width: 300, height: 300, padding: 18, show
 
 /* ---------- nav ---------- */
 const tabL = k => t(L[k + 'Tab'] ? k + 'Tab' : k);
-const ROUTES = ['home', 'lessons', 'class', 'sounds', 'words', 'practice', 'translate', 'talk', 'shadow', 'sing', 'progress'];
+const ROUTES = ['home', 'lessons', 'class', 'sounds', 'words', 'practice', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'];
 function paintNav() {
   const r = route();
   $('#snav').innerHTML = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('') + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
@@ -588,15 +588,15 @@ const TAB_ICON = {
   more: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
 };
 function paintTabs() {
-  const r = route(); const inMore = ['home', 'sounds', 'translate', 'talk', 'shadow', 'sing', 'progress'].includes(r);
+  const r = route(); const inMore = ['home', 'sounds', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'].includes(r);
   $('#tabbar').innerHTML = ['lessons', 'class', 'practice', 'words', 'more'].map(k => `<${k === 'more' ? 'button type="button" id="tbMore"' : `a href="#${k}"`} class="tb" ${(k === r || (k === 'more' && inMore)) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TAB_ICON[k]}</svg><span>${tabL(k === 'more' && inMore ? r : k)}</span></${k === 'more' ? 'button' : 'a'}>`).join('');
   $('#tbMore').onclick = () => {
-    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'sounds', 'translate', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', sounds: 'mSounds', translate: 'trP', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
+    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'sounds', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', sounds: 'mSounds', translate: 'trP', exam: 'examP', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
     $$('.morelist a', bg).forEach(a => a.addEventListener('click', () => bg.close()));
   };
 }
 const paintXP = () => { const n = $('#xpN'); if (n) n.textContent = S.xp; };
-const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-') || h.startsWith('hw-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; if (h.startsWith('tr-')) return 'translate'; return ROUTES.includes(h) ? h : 'home'; };
+const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-') || h.startsWith('hw-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; if (h.startsWith('tr-')) return 'translate'; if (h.startsWith('exam-')) return 'exam'; return ROUTES.includes(h) ? h : 'home'; };
 
 $('#modeSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -612,7 +612,7 @@ function stopAll() { stopSpeak(); cleanup.forEach(f => { try { f(); } catch {} }
 function render() {
   stopAll(); paintNav();
   const main = $('#main'); const r = route();
-  ({ home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, translate: vTranslate, class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
+  ({ home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, translate: vTranslate, exam: m => window.vExam ? window.vExam(m) : (m.innerHTML = ''), class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
   const first = main.querySelector('h1'); document.title = (r === 'home' ? '' : t(r) + ' · ') + 'Cầu · 桥';
   if (first && r !== 'home') first.setAttribute('tabindex', '-1');
 }
