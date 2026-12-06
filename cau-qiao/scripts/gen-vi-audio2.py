@@ -12,9 +12,12 @@ model = os.path.join(sys.argv[2], 'vi_VN-vais1000-medium.onnx')
 limit = float(sys.argv[3]) if len(sys.argv) > 3 else 1e9
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'tts', 'vi2'); os.makedirs(out, exist_ok=True)
 voice = PiperVoice.load(model, config_path=model + '.json')
+# độ dài (length_scale) của piper gần như không kéo dài được từ đơn (~0,25 giây), nên từ ngắn được kéo dài bằng rubberband
 def cfg(n, slow=False):
-    ls = 1.75 if slow else (1.42 if n == 1 else 1.3 if n <= 3 else 1.08)
-    return SynthesisConfig(length_scale=ls, noise_scale=0.42, noise_w_scale=0.5, sentence_silence=0.12)
+    return SynthesisConfig(length_scale=1.12 if n <= 3 else 1.06, noise_scale=0.42, noise_w_scale=0.5, sentence_silence=0.12)
+def tempo(n, slow=False):
+    if slow: return 0.5 if n == 1 else 0.6
+    return 0.66 if n == 1 else 0.8 if n <= 3 else 1.0
 def synth(text, c):
     t = text.strip()
     if not t.endswith(('.', '!', '?', '…')): t += '.'
@@ -29,11 +32,11 @@ for it in sorted(items, key=lambda x: len(x['s'])):
     n = len(it['s'].split())
     dst = os.path.join(out, it['k'] + '.mp3')
     if not os.path.exists(dst):
-        y, sr = synth(it['s'], cfg(n)); to_mp3(y, sr, dst); made += 1
+        y, sr = synth(it['s'], cfg(n)); to_mp3(y, sr, dst, tempo=tempo(n)); made += 1
     if n <= 3:
         dsl = os.path.join(out, it['k'] + 's.mp3')
         if not os.path.exists(dsl):
-            y, sr = synth(it['s'], cfg(n, True)); to_mp3(y, sr, dsl); made += 1
+            y, sr = synth(it['s'], cfg(n, True)); to_mp3(y, sr, dsl, tempo=tempo(n, True)); made += 1
 keys = sorted(f[:-4] for f in os.listdir(out) if f.endswith('.mp3'))
 json.dump(keys, open(os.path.join(out, 'index.json'), 'w'))
 print('made', made, 'files', len(keys))

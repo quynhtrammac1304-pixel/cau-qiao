@@ -26,7 +26,7 @@ def tidy(y, sr, lead=0.06, tail=0.22):
         y[:fi] *= np.linspace(0, 1, fi)
         y[-fo:] *= np.linspace(1, 0, fo)
     rms = np.sqrt(np.mean(y ** 2)) or 1e-6
-    y = y * (10 ** (-19 / 20) / rms)
+    y = y * (10 ** (-16 / 20) / rms)
     peak = np.abs(y).max()
     if peak > 0.95:
         y = y * (0.95 / peak)
@@ -34,7 +34,8 @@ def tidy(y, sr, lead=0.06, tail=0.22):
     return np.concatenate([pad, y, pad])
 
 
-def to_mp3(y, sr, dst, kbps=64):
+def to_mp3(y, sr, dst, kbps=64, tempo=1.0):
+    """tempo < 1: kéo dài bằng rubberband (giữ nguyên cao độ và âm sắc) — dùng cho từ đơn mà mô hình đọc quá nhanh."""
     pcm = (np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-',
-                    '-af', FX, '-ac', '1', '-b:a', f'{kbps}k', dst], input=pcm, check=True)
+                    '-af', (f'rubberband=tempo={tempo}:transients=smooth:pitchq=quality:formant=preserved:window=long,' if abs(tempo - 1) > 1e-3 else '') + FX, '-ac', '1', '-b:a', f'{kbps}k', dst], input=pcm, check=True)
