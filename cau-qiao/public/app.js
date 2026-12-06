@@ -123,7 +123,7 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
   pathE: ['Lộ trình', '学习路线', 'Path'], pathT: ['Đi từng bước, từ âm đầu tiên đến cao cấp', '一步一步，从第一个音到高级', 'Step by step'], pathP: ['Mỗi cấp có bài học, từ vựng, ngữ pháp và bài tập về nhà. Cấp cao có đoạn văn theo chủ đề để dịch và shadowing.', '每一级都有课文、词汇、语法和作业；高级有主题文章，可以笔译和跟读。', 'Lessons, words, grammar and homework at every level.'],
   featE: ['Học gì ở Cầu · 桥', '在 Cầu · 桥 学什么', 'What you get'], featT: ['Mọi kỹ năng trong một nơi', '所有技能，一个地方', 'Every skill in one place'],
   f1: ['Giáo trình theo cấp, mỗi bài có từ vựng, mẫu câu, ngữ pháp so sánh Việt–Trung và bài tập về nhà nhiều dạng.', '按级别的课程，每课有词汇、句型、中越对比语法和多种作业。', 'Graded lessons with homework.'], f2: ['Thẻ nhớ lặp lại ngắt quãng, nghe – chọn – điền – sắp xếp câu, ôn đúng từ sắp quên.', '间隔重复卡片，听、选、填、排序，复习快忘的词。', 'Spaced review.'],
@@ -1426,6 +1426,7 @@ function vLessons(main) {
   main.innerHTML = `<div class="page wrap lesson">
     <a class="btn soft sm" href="#lessons">‹ ${t('lessons')}</a>
     <div class="page-head" style="margin-top:18px"><h1>${esc(L.t)}</h1><p class="han" style="font-size:20px;color:var(--ink)">${ruby(L.tz)}</p><p>${esc(L.goal)}</p></div>
+    ${kTextHTML(L)}
     <section class="lsec"><h2>${t('lsWords')}</h2><div class="words">${words.map(w => `<button class="word" data-id="${esc(w.id)}"><span class="w">${big(w)}</span><span class="r">${reading(w)}</span><span class="m">${esc(gloss(w))}</span>${w.hv ? `<span class="hv">${t('hv')} · ${esc(w.hv)}</span>` : ''}</button>`).join('')}</div></section>
     <section class="lsec"><h2>${t('lsPhrases')}</h2><div class="slist">${L.phrases.map((p, i) => `<div class="srow"><button class="sline" data-ph="${i}"><span class="t han">${ruby(p[0])}</span><span class="s">${esc(p[1])}</span></button><button class="icon-btn cbtn" data-coach="${esc(p[0])}" data-mean="${esc(p[1])}" aria-label="${t('coachBtn')}">${ICON.mic.replace('<svg', '<svg width="18" height="18"')}</button></div>`).join('')}</div></section>
     <section class="lsec"><h2>${t('lsGrammar')}</h2><div class="gram">${L.grammar.map(g => `<div class="gcard"><h3>${esc(g.p)}</h3><p>${esc(g.vi)}</p>${g.cmp ? `<p class="gcmp"><b>${t('vsVi')}</b> ${esc(g.cmp)}</p>` : ''}<div class="slist">${g.ex.map(e => { const say = (e[0].match(/^[\u4e00-\u9fff，。？！、]+/) || [e[0]])[0]; return `<div class="srow"><button class="sline" data-say="${esc(say)}"><span class="t han">${isZhText(e[0]) && !/[a-z]/i.test(e[0]) ? ruby(e[0]) : esc(e[0])}</span><span class="s">${esc(e[1])}</span></button>${/[\u4e00-\u9fff]/.test(say) ? `<button class="icon-btn cbtn" data-coach="${esc(say)}" data-mean="${esc(e[1])}" aria-label="${t('coachBtn')}">${ICON.mic.replace('<svg', '<svg width="18" height="18"')}</button>` : ''}</div>`; }).join('')}</div></div>`).join('')}</div></section>
@@ -1435,6 +1436,7 @@ function vLessons(main) {
     ${hwCard(L)}
     <section class="lsec"><h2>${t('lsPractice')}</h2><div class="ctrl">${['flash', 'match', 'listen', 'tone', 'write', 'speak'].map(x => `<button class="btn soft" data-ex="${x}">${t(EXS().find(e => e[0] === x)[1])}</button>`).join('')}</div>
       <button class="btn" id="ldone" style="margin-top:20px">${S.done[L.id] ? '✓ ' + t('lessonDone') : t('markDone')}</button></section></div>`;
+  wireKText(main, L);
   $$('.word', main).forEach(b => b.onclick = () => openWord(V.find(w => w.id === b.dataset.id)));
   $$('[data-ph]', main).forEach(b => b.onclick = () => speak(L.phrases[+b.dataset.ph][0], { lang: 'zh-CN' }));
   $$('[data-say]', main).forEach(b => b.onclick = () => speak(b.dataset.say, { lang: 'zh-CN' }));
@@ -1471,6 +1473,43 @@ function vLessonsVi(main, id) {
   $$('[data-coach]', main).forEach(b => b.onclick = () => openCoach(b.dataset.coach, b.dataset.mean));
   $('#goTalk')?.addEventListener('click', () => { pendingTalk = dlg.id; location.hash = 'talk'; });
   $('#ldone').onclick = () => { S.done[L.id] = !S.done[L.id]; if (S.done[L.id]) addXP(30); save(); render(); };
+}
+/* bài khóa: pinyin bật/tắt, rê chuột / chạm vào từ để xem pinyin + nghĩa */
+function kTextHTML(L) {
+  const T = window.TEXTS_ZH?.[L.id]; if (!T) return '';
+  const lw = new Set([...(L.words || []), ...String(L.w || '').split(/\s+/)].filter(Boolean));
+  const tok = tk => tk.length === 1 ? esc(tk[0]) : `<span class="tw${lw.has(tk[0]) ? ' lw' : ''}" tabindex="0" data-py="${esc(tk[1])}" data-vi="${esc(tk[2])}"><ruby>${esc(tk[0])}<rt>${esc(tk[1])}</rt></ruby></span>`;
+  const py = S.seen.kPy !== false, tr = S.seen.kTr !== false;
+  return `<section class="lsec ktext${py ? '' : ' nopy'}${tr ? '' : ' notr'}" id="ktext"><div class="khead"><h2>${t('kT')}</h2><div class="ctrl">
+      <label class="chk"><input type="checkbox" id="kPy" ${py ? 'checked' : ''}> Pinyin</label><label class="chk"><input type="checkbox" id="kTr" ${tr ? 'checked' : ''}> ${t('kTrans')}</label>
+      <button class="btn soft sm" id="kAll">▶ ${t('kPlay')}</button></div></div>
+    <p class="muted kp">${t('kP')}</p>
+    <div class="kbox"><h3 class="kt han">${T.tt.map(tok).join('')}</h3><p class="kvi kvt">${esc(T.vi)}</p>
+    ${T.s.map(([sp, toks, vi], i) => `<div class="kline" data-i="${i}">${sp ? `<span class="kspk han">${esc(sp)}</span>` : ''}<div class="kbody"><p class="kzh han">${toks.map(tok).join('')}</p><p class="kvi">${esc(vi)}</p></div><button class="icon-btn ksay" data-i="${i}" aria-label="${t('listen')}">🔊</button></div>`).join('')}</div>
+    <div class="ktip" id="ktip" role="tooltip" hidden></div></section>`;
+}
+function wireKText(root, L) {
+  const box = $('#ktext', root); if (!box) return; const T = TEXTS_ZH[L.id], tip = $('#ktip', box);
+  const zhOf = i => T.s[i][1].map(x => x[0]).join('').replace(/\u200b/g, '');
+  let cur = null;
+  const show = el => { if (cur) cur.classList.remove('on'); cur = el; el.classList.add('on');
+    tip.innerHTML = `<b class="han">${esc(el.firstChild.firstChild.textContent)}</b><span>${esc(el.dataset.py)}</span>${el.dataset.vi ? `<em>${esc(el.dataset.vi)}</em>` : ''}`; tip.hidden = false;
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); const tw = tip.offsetWidth;
+    let x = r.left - b.left + r.width / 2 - tw / 2; x = Math.max(4, Math.min(x, b.width - tw - 4));
+    tip.style.left = x + 'px'; tip.style.top = (r.top - b.top - tip.offsetHeight - 8) + 'px'; };
+  const hide = () => { if (cur) cur.classList.remove('on'); cur = null; tip.hidden = true; };
+  box.addEventListener('pointerover', e => { const w = e.target.closest('.tw'); if (w && e.pointerType === 'mouse') show(w); });
+  box.addEventListener('pointerout', e => { const w = e.target.closest('.tw'); if (w && e.pointerType === 'mouse' && !w.contains(e.relatedTarget)) hide(); });
+  box.addEventListener('focusin', e => { const w = e.target.closest('.tw'); if (w) show(w); });
+  box.addEventListener('focusout', hide);
+  box.addEventListener('click', e => { const w = e.target.closest('.tw'); if (w) { show(w); speak(w.firstChild.firstChild.textContent, { lang: 'zh-CN' }); } });
+  $('#kPy', box).onchange = e => { S.seen.kPy = e.target.checked; save(); box.classList.toggle('nopy', !e.target.checked); };
+  $('#kTr', box).onchange = e => { S.seen.kTr = e.target.checked; save(); box.classList.toggle('notr', !e.target.checked); };
+  const mark = i => $$('.kline', box).forEach(x => x.classList.toggle('cur', +x.dataset.i === i));
+  $$('.ksay', box).forEach(b => b.onclick = () => { mark(+b.dataset.i); speak(zhOf(+b.dataset.i), { lang: 'zh-CN', onend: () => mark(-1) }); });
+  let run = 0;
+  $('#kAll', box).onclick = () => { const id = ++run; const go = i => { if (id !== run || i >= T.s.length) { mark(-1); return; } mark(i); speak(zhOf(i), { lang: 'zh-CN', onend: () => setTimeout(() => go(i + 1), 500) }); }; go(0); };
+  cleanup.push(() => { run++; });
 }
 const hwCard = L => `<section class="lsec hwcard card"><h2>${t('hwT')}</h2><p class="muted">${t('hwP')}</p>${S.hw?.[L.id] != null ? `<p style="margin-top:6px">${t('hwBest')}: <b>${S.hw[L.id]}%</b></p>` : ''}<a class="btn" href="#hw-${L.id}" style="margin-top:12px">${t(S.hw?.[L.id] != null ? 'hwAgain' : 'hwStart')}</a></section>`;
 
