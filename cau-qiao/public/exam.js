@@ -13,9 +13,9 @@
     { id: 'hsk4', name: 'HSK 4', q: 70, sec: [['Nghe', 32, 20], ['Đọc', 32, 30], ['Viết', 6, 25]] },
     { id: 'hsk5', name: 'HSK 5', q: 72, sec: [['Nghe', 35, 25], ['Đọc', 35, 35], ['Viết', 2, 40]] },
     { id: 'hsk6', name: 'HSK 6', q: 82, sec: [['Nghe', 40, 30], ['Đọc', 40, 40], ['Viết', 2, 45]] },
-    { id: 'hsk79', name: 'HSK 7–9', q: null, sec: [] },
+    { id: 'hsk79', name: 'HSK 7–9', q: 98, sec: [['Nghe', 40, 30], ['Đọc', 47, 60], ['Viết', 2, 55], ['Dịch', 4, 41], ['Nói', 5, 24]] },
   ];
-  const SEC_ZH = { 'Nghe': '听力', 'Đọc': '阅读', 'Viết': '书写' };
+  const SEC_ZH = { 'Nghe': '听力', 'Đọc': '阅读', 'Viết': '书写', 'Dịch': '翻译', 'Nói': '口语' };
 
   function vExam(main) {
     S.exam ||= {};
@@ -38,7 +38,7 @@
   function shuffled(E0) {
     const E = JSON.parse(JSON.stringify(E0)); let x = [...E.id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 2147483647 || 1;
     const r = () => (x = x * 16807 % 2147483647) / 2147483647;
-    E.sections.forEach(s => s.parts.forEach(p => { if (p.type !== 'mc' && p.type !== 'pic') return; p.items.forEach(it => {
+    E.sections.forEach(s => s.parts.forEach(p => { p.items.forEach(it => { const ty = it.type || p.type; if ((ty !== 'mc' && ty !== 'pic') || !it.opts) return;
       const idx = it.opts.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [idx[i], idx[j]] = [idx[j], idx[i]]; }
       it.opts = idx.map(i => it.opts[i]); it.ans = idx.indexOf(it.ans); }); }));
     return E;
@@ -67,16 +67,24 @@
       const play = listen && it.a ? (st.mode === 'prac' ? `<button class="icon-btn explay" data-k="${k}" aria-label="${T('Nghe', '听')}">▶</button>` : `<span class="exear">🎧</span>`) : '';
       const follow = listen && !it.a ? `<p class="muted exfollow">${T('Cùng đoạn nghe với câu trên', '与上题同一段录音')}</p>` : '';
       const tr = listen && it.a && st.mode === 'prac' ? `<details class="extr"><summary>${T('Xem lời', '原文')}</summary><div class="han">${it.a.map(([w, l]) => `${w ? w + '：' : ''}${text(l)}`).join('<br>')}${it.q ? `<br>${T('Hỏi', '问')}：${text(it.q)}` : ''}</div></details>` : '';
-      let body = '';
-      if (p.type === 'pic') body = `<div class="exopts">${it.opts.map((o, i) => optTile({ i, html: `<span class="emo">${o}</span>` }, a, nm, true)).join('')}</div>`;
+      let body = ''; const ty = it.type || p.type, showQ = listen && (p.type === 'mix' || ty === 'fillin');
+      if (ty === 'tf') body = `<p class="exq han">${text(it.s)}</p><div class="exopts">${['√', '×'].map((o, i) => optTile({ i, html: `<b>${o}</b>` }, a, nm)).join('')}</div>`;
+      else if (ty === 'fillin') body = `${it.t ? `<div class="expass han">${text(it.t)}</div>` : ''}<p class="exq2 han">${text(it.q)}</p><input class="exin wide2 han" data-k="${k}" maxlength="20" value="${esc(a || '')}" placeholder="${T('Điền câu trả lời', '填写答案')}" lang="zh">`;
+      else if (ty === 'trans') body = `<p class="exsrc">${esc(it.src)}</p><textarea class="exta han" data-k="${k}" rows="6" lang="zh" placeholder="${T('Bản dịch tiếng Trung…', '中文译文……')}">${esc(a || '')}</textarea><div class="excount" data-c="${k}">0 / ${it.min} ${T('chữ', '字')}</div>`;
+      else if (ty === 'speak') body = `${it.src ? `<p class="exsrc">${esc(it.src)}</p>` : ''}${it.prompt ? `<div class="expass han">${esc(it.prompt).replace(/\n/g, '<br>')}</div>` : ''}${it.a ? `<button class="btn soft sm exsay" data-k="${k}">▶ ${T('Nghe tài liệu', '听材料')}</button>` : ''}${it.q ? `<p class="exq2 han">${esc(it.q)}</p>` : ''}
+        <div class="exrec" data-k="${k}" data-sec="${it.sec || 60}"><button class="btn sm exrecb">● ${T('Ghi âm', '录音')} (${Math.round((it.sec || 60) / 60 * 10) / 10} ${T('phút', '分钟')})</button><span class="exrect muted"></span><audio controls hidden></audio></div>
+        <details class="extr"><summary>${T('Xem bài mẫu', '参考答案')}</summary><div class="han">${esc(it.model || '')}</div></details>`;
+      else if (p.type === 'pic') body = `<div class="exopts">${it.opts.map((o, i) => optTile({ i, html: `<span class="emo">${o}</span>` }, a, nm, true)).join('')}</div>`;
       else if (p.type === 'bank' || p.type === 'fill') body = `${it.t ? `<p class="exq han">${text(it.t)}</p>` : ''}<div class="exabc">${(p.bank).map((_, i) => `<label><input type="radio" name="${nm}" value="${i}" ${a === i ? 'checked' : ''}><span>${L[i]}</span></label>`).join('')}</div>`;
-      else if (p.type === 'mc') body = `${it.t ? `<p class="exq han">${text(it.t)}</p>` : ''}${it.q && !listen ? `<p class="exq2 han">${text(it.q)}</p>` : ''}<div class="exopts txt">${it.opts.map((o, i) => optTile({ i, html: `<span class="han">${text(o)}</span>` }, a, nm)).join('')}</div>`;
+      else if (ty === 'mc') body = `${it.t ? `<${it.t.length > 80 ? 'div class="expass han"' : 'p class="exq han"'}>${text(it.t)}</${it.t.length > 80 ? 'div' : 'p'}>` : ''}${it.q && (!listen || showQ) ? `<p class="exq2 han">${text(it.q)}</p>` : ''}<div class="exopts txt">${it.opts.map((o, i) => optTile({ i, html: `<span class="han">${text(o)}</span>` }, a, nm)).join('')}</div>`;
       else if (p.type === 'char') body = `<p class="exq han">${esc(it.t)}</p><input class="exin han" data-k="${k}" maxlength="2" value="${esc(a || '')}" placeholder="${T('chữ Hán', '汉字')}" lang="zh">`;
       else if (p.type === 'sent') body = `<div class="exsent"><span class="emo">${it.e || ''}</span><b class="han">${esc(it.w)}</b></div><textarea class="exta han" data-k="${k}" rows="2" lang="zh" placeholder="${T('Viết một câu có từ', '用这个词写一个句子')} ${esc(it.w)}">${esc(a || '')}</textarea>`;
-      else if (p.type === 'essay') body = `<p class="exq">${esc(it.prompt)}</p>${it.pics ? `<div class="expics">${it.pics.map(x => `<span class="emo">${x}</span>`).join('')}</div>` : ''}<textarea class="exta han" data-k="${k}" rows="8" lang="zh">${esc(a || '')}</textarea><div class="excount" data-c="${k}">0 / ${it.min} ${T('chữ', '字')}</div>`;
+      else if (p.type === 'essay') body = `<p class="exq">${esc(it.prompt)}</p>${it.pics ? `<div class="expics">${it.pics.map(x => `<span class="emo">${x}</span>`).join('')}</div>` : ''}${it.chart ? chartHTML(it.chart) : ''}<textarea class="exta han" data-k="${k}" rows="8" lang="zh">${esc(a || '')}</textarea><div class="excount" data-c="${k}">0 / ${it.min} ${T('chữ', '字')}</div>`;
       else if (p.type === 'order') body = `<div class="exord">${it.s.map((x, i) => `<p><b>${L[i]}</b> <span class="han">${text(x)}</span></p>`).join('')}</div><input class="exin wide" data-k="${k}" maxlength="5" value="${esc(a || '')}" placeholder="${T('Ví dụ: BAECD', '例如：BAECD')}">`;
       return `<div class="exitem" id="it-${k.replace(/\./g, '_')}"><div class="exno">${n}${play}</div><div class="exbody">${follow}${body}${tr}</div></div>`;
     };
+    const chartHTML = rows => { const max = Math.max(...rows.map(r => r[1])), years = [...new Set(rows.map(r => r[0]))], ser = [...new Set(rows.map(r => r[2]))];
+      return `<div class="exchart"><div class="exlegend">${ser.map((x, i) => `<span><i class="s${i}"></i>${esc(x)}</span>`).join('')}</div><div class="exbars">${years.map(y => `<div class="exyr"><div class="excol">${ser.map((x, i) => { const r = rows.find(q => q[0] === y && q[2] === x); return `<span class="s${i}" style="height:${r[1] / max * 100}%" title="${r[1]}"><b>${r[1]}</b></span>`; }).join('')}</div><small>${esc(y)}</small></div>`).join('')}</div></div>`; };
     const draw = () => {
       const s = E.sections[st.sec], listen = s.id === 'L';
       main.innerHTML = `<div class="exroom"><div class="exbar"><div class="wrap"><b>${esc(E.name)}</b><span class="exsecs">${E.sections.map((x, i) => `<span class="${i === st.sec ? 'on' : i < st.sec ? 'past' : ''}">${esc(x.name)}</span>`).join('')}</span>
@@ -98,8 +106,20 @@
       const next = () => { if (st.mode === 'real' && !confirmNext()) return; stopAll(); if (st.sec < E.sections.length - 1) { st.sec++; draw(); scrollTo(0, 0); } else finish(); };
       $('#exNext', main).onclick = next; $('#exNext2', main).onclick = next;
       $$('.explay', main).forEach(b => b.onclick = () => playItem(b.dataset.k, false));
+      $$('.exsay', main).forEach(b => b.onclick = () => { const [si, pi, ii] = b.dataset.k.split('.'); stopAll(); const id = runId; if (st.mode === 'real') b.disabled = true; playFile(`tts/exam/${E.id}/${E.sections[si].id}${pi}-${ii}.mp3`, id); });
+      $$('.exrec', main).forEach(box => wireRec(box));
       if (listen && st.mode === 'real') { $('#exGo', main).onclick = () => { $('#exGo', main).disabled = true; runListening(); }; }
       if (!listen && st.mode === 'real') startTimer(s.min * 60, () => { toast(T('Hết giờ phần này', '本部分时间到')); stopAll(); if (st.sec < E.sections.length - 1) { st.sec++; draw(); scrollTo(0, 0); } else finish(); });
+    };
+    let rec = null;
+    const wireRec = box => { const btn = $('.exrecb', box), lab = $('.exrect', box), au = $('audio', box), sec = +box.dataset.sec;
+      btn.onclick = async () => {
+        if (rec) { rec.stop(); return; }
+        let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { toast(T('Cần cho phép micro để ghi âm.', '需要允许使用麦克风。')); return; }
+        const chunks = []; rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+        let left = sec; lab.textContent = `${left}s`; const tm = setInterval(() => { left--; lab.textContent = `${left}s`; if (left <= 0) rec?.stop(); }, 1000);
+        rec.onstop = () => { clearInterval(tm); stream.getTracks().forEach(t => t.stop()); au.src = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); au.hidden = false; rec = null; st.ans[box.dataset.k] = 'rec'; btn.textContent = '● ' + T('Ghi lại', '重录'); lab.textContent = T('Đã ghi — nghe lại bên dưới', '已录音，可在下方回听'); };
+        rec.start(); btn.textContent = '■ ' + T('Dừng', '停止'); };
     };
     const confirmNext = () => { const s = E.sections[st.sec]; let miss = 0; s.parts.forEach((p, pi) => p.items.forEach((_, ii) => { if (st.ans[key(st.sec, pi, ii)] == null || st.ans[key(st.sec, pi, ii)] === '') miss++; }));
       return !miss || confirm(T(`Còn ${miss} câu chưa làm. Vẫn chuyển phần tiếp?`, `还有 ${miss} 题没有作答，确定进入下一部分吗？`)); };
@@ -138,24 +158,28 @@
     const grade = () => {
       const res = E.sections.map((s, si) => { let got = 0, tot = 0, pend = 0; const rows = [];
         s.parts.forEach((p, pi) => p.items.forEach((it, ii) => { const k = key(si, pi, ii), a = st.ans[k]; let ok = null, note = '';
-          if (['pic', 'bank', 'fill', 'mc'].includes(p.type)) ok = a === it.ans;
+          const ty = it.type || p.type;
+          if (['pic', 'bank', 'fill', 'mc', 'tf'].includes(ty)) ok = a === it.ans;
+          else if (ty === 'fillin') { const nz = v => String(v || '').replace(/[\s，。、,.!?！？“”"《》（）()]/g, '').replace(/的$/, ''); const v = nz(a); ok = !!v && it.ans.some(x => { const y = nz(x); return v === y || (v.includes(y) && v.length <= y.length + 4) || (y.includes(v) && v.length >= y.length - 1); }); if (!ok && v) note = T('Đáp án tham khảo: ', '参考答案：') + it.ans[0]; }
+          else if (ty === 'trans') { const n = hanCount(a); ok = null; note = T(`${n} chữ. Phần dịch không chấm tự động; hãy so với bản dịch mẫu.`, `${n} 字。笔译不自动评分，请对照参考译文。`); }
+          else if (ty === 'speak') { ok = null; note = T('Phần nói không chấm tự động; nghe lại bản ghi và so với bài mẫu.', '口语不自动评分，请回听录音并对照参考答案。'); }
           else if (p.type === 'char') ok = (a || '').trim() === it.ans;
           else if (p.type === 'order') ok = (a || '').replace(/\s/g, '').toUpperCase() === it.ans;
           else if (p.type === 'sent') { const v = a || ''; const has = v.includes(it.w), n = hanCount(v), end = /[。！？!?.]$/.test(v); ok = has && n >= 6 && end ? true : false; note = !v ? '' : !has ? T(`Câu chưa dùng từ “${it.w}”.`, `句子里没有用“${it.w}”。`) : n < 6 ? T('Câu quá ngắn.', '句子太短。') : !end ? T('Thiếu dấu câu cuối câu.', '句末缺少标点。') : T('Đạt yêu cầu cơ bản (đúng từ, đủ dài). Nên nhờ giáo viên xem ngữ pháp.', '基本合格（用了指定词，长度足够）。语法请老师再看。'); }
           else if (p.type === 'essay') { const n = hanCount(a); ok = n >= it.min; note = T(`${n} chữ / yêu cầu tối thiểu ${it.min}. Máy chỉ kiểm tra độ dài; nội dung nên nhờ giáo viên chấm.`, `${n} 字 / 至少 ${it.min} 字。系统只检查字数，内容请老师评分。`); }
-          tot++; if (ok) got++; rows.push({ k, p, it, a, ok, note }); }));
-        return { s, got, tot, pct: Math.round(got / tot * 100), rows }; });
+          if (ok !== null) { tot++; if (ok) got++; } rows.push({ k, p, it, a, ok, note }); }));
+        return { s, got, tot, pct: tot ? Math.round(got / tot * 100) : null, rows }; });
       return res;
     };
     const finish = () => {
-      stopAll(); st.done = true; const R = grade(); const pct = Math.round(R.reduce((a, r) => a + r.got, 0) / R.reduce((a, r) => a + r.tot, 0) * 100);
+      stopAll(); st.done = true; const R = grade(); const pct = Math.round(R.reduce((a, r) => a + r.got, 0) / Math.max(1, R.reduce((a, r) => a + r.tot, 0)) * 100);
       if (st.mode === 'real') { S.exam[E.id] = Math.max(S.exam[E.id] || 0, pct); save(); addXP(pct >= E.pass ? 40 : 15); }
       main.innerHTML = `<div class="page wrap"><a class="btn soft sm" href="#exam">‹ ${T('Thi thử', '模拟考试')}</a>
         <div class="exres card"><div class="exbig ${pct >= E.pass ? 'g' : 'b'}">${pct}%</div><p>${pct >= E.pass ? T('Đạt mức tham khảo (≥ 60%).', '达到参考合格线（≥60%）。') : T('Chưa đạt mức tham khảo 60%. Xem lại các câu sai bên dưới.', '未达到 60% 参考线，请看下面的错题。')}</p>
-          <div class="exsc">${R.map(r => `<div><b>${esc(r.s.name)}</b><span>${r.got}/${r.tot}</span><i style="--w:${r.pct}%"></i></div>`).join('')}</div>
+          <div class="exsc">${R.map(r => r.tot ? `<div><b>${esc(r.s.name)}</b><span>${r.got}/${r.tot}</span><i style="--w:${r.pct}%"></i></div>` : `<div><b>${esc(r.s.name)}</b><span>—</span><small class="muted">${T('tự đánh giá', '自评')}</small></div>`).join('')}</div>
           <p class="muted" style="font-size:13px">${T('Điểm tính theo tỉ lệ câu đúng, để tham khảo; điểm chính thức HSK 3.0 do 汉考国际 quy đổi riêng.', '分数按答对比例计算，仅供参考；正式成绩由汉考国际换算。')}</p>
           <div class="ctrl" style="justify-content:center"><button class="btn" id="exAgain">${T('Làm lại', '重做')}</button><a class="btn soft" href="#exam">${T('Đề khác', '其他试卷')}</a></div></div>
-        ${R.map((r, si) => `<section class="expart"><h2>${esc(r.s.name)} · ${r.got}/${r.tot}</h2>${r.rows.map(x => review(x, si)).join('')}</section>`).join('')}</div>`;
+        ${R.map((r, si) => `<section class="expart"><h2>${esc(r.s.name)}${r.tot ? ` · ${r.got}/${r.tot}` : ''}</h2>${r.rows.map(x => review(x, si)).join('')}</section>`).join('')}</div>`;
       $('#exAgain', main).onclick = () => { st.ans = {}; st.done = false; intro(); };
       $$('.explay', main).forEach(b => b.onclick = () => playItem(b.dataset.k, false));
       scrollTo(0, 0);
@@ -163,12 +187,13 @@
     const review = (x) => {
       const { k, p, it, a, ok, note } = x, n = NUM[k], listen = !!it.a, follower = !it.a && x.k.startsWith(E.sections.findIndex(s => s.id === 'L') + '.');
       const optText = i => i == null ? '—' : p.type === 'pic' ? it.opts[i] : (p.type === 'bank' || p.type === 'fill') ? `${L[i]} ${typeof p.bank[i] === 'string' ? p.bank[i] : p.bank[i].e || p.bank[i].t}` : `${L[i]} ${it.opts[i]}`;
-      const yours = ['pic', 'bank', 'fill', 'mc'].includes(p.type) ? optText(a) : (a || '—');
-      const right = ['pic', 'bank', 'fill', 'mc'].includes(p.type) ? optText(it.ans) : p.type === 'char' || p.type === 'order' ? it.ans : it.model || '';
-      return `<div class="exrv ${ok ? 'ok' : 'no'}"><div class="exno">${n}${listen ? `<button class="icon-btn explay" data-k="${k}">▶</button>` : ''}</div><div>
-        ${follower ? `<p class="han">${T('Hỏi', '问')}：${ruby(it.q)}</p>` : ''}${listen ? `<p class="han exscript">${it.a.map(([w, l]) => `${w ? w + '：' : ''}${ruby(l)}`).join('<br>')}${it.q ? `<br>${T('Hỏi', '问')}：${ruby(it.q)}` : ''}</p>` : it.t ? `<p class="han">${ruby(it.t)}</p>` : it.w ? `<p><b class="han">${esc(it.w)}</b></p>` : it.prompt ? `<p>${esc(it.prompt)}</p>` : ''}
-        ${it.q && !listen && !follower ? `<p class="han">${ruby(it.q)}</p>` : ''}
-        <p>${ok ? '✓' : '✗'} ${T('Bạn chọn', '你的答案')}: <b class="han">${esc(String(yours))}</b>${ok && !note ? '' : ` · ${T('Đáp án', '答案')}: <b class="han">${esc(String(right))}</b>`}</p>${note ? `<p class="muted">${esc(note)}</p>` : ''}</div></div>`;
+      const ty = it.type || p.type, choice = ['pic', 'bank', 'fill', 'mc'].includes(ty);
+      const yours = ty === 'tf' ? (a == null ? '—' : ['√', '×'][a]) : ty === 'speak' ? T('(bản ghi âm)', '（录音）') : choice ? optText(a) : (a || '—');
+      const right = ty === 'tf' ? ['√', '×'][it.ans] : ty === 'fillin' ? it.ans[0] : choice ? optText(it.ans) : ty === 'char' || ty === 'order' ? it.ans : it.model || '';
+      return `<div class="exrv ${ok === null ? 'self' : ok ? 'ok' : 'no'}"><div class="exno">${n}${listen ? `<button class="icon-btn explay" data-k="${k}">▶</button>` : ''}</div><div>
+        ${follower && it.q ? `<p class="han">${T('Hỏi', '问')}：${ruby(it.q)}</p>` : ''}${listen ? `<p class="han exscript">${it.a.map(([w, l]) => `${w ? w + '：' : ''}${ruby(l)}`).join('<br>')}${it.q ? `<br>${T('Hỏi', '问')}：${ruby(it.q)}` : ''}</p>` : it.t ? `<p class="han">${ruby(it.t)}</p>` : it.w ? `<p><b class="han">${esc(it.w)}</b></p>` : it.prompt ? `<p>${esc(it.prompt)}</p>` : ''}
+        ${it.q && !listen && !follower ? `<p class="han">${ruby(String(it.q))}</p>` : ''}
+        ${it.s ? `<p class="han">${ruby(it.s)}</p>` : ''}${it.src ? `<p>${esc(it.src)}</p>` : ''}<p>${ok === null ? '◇' : ok ? '✓' : '✗'} ${T('Bạn chọn', '你的答案')}: <b class="han">${esc(String(yours))}</b>${ok && !note ? '' : ` · ${T('Đáp án', '答案')}: <b class="han">${esc(String(right))}</b>`}</p>${note ? `<p class="muted">${esc(note)}</p>` : ''}</div></div>`;
     };
     intro();
   }

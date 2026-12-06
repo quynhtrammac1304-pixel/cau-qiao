@@ -20,7 +20,7 @@ def say(text, who, speed):
     a = tts.generate(t, sid=VOICE.get(who, 7), speed=speed)
     return tidy(np.array(a.samples, np.float32), a.sample_rate)
 def sil(s): return np.zeros(int(SR * s), np.float32)
-LEVEL = {'hsk1': '一', 'hsk2': '二', 'hsk3': '三', 'hsk4': '四', 'hsk5': '五', 'hsk6': '六'}
+LEVEL = {'hsk1': '一', 'hsk2': '二', 'hsk3': '三', 'hsk4': '四', 'hsk5': '五', 'hsk6': '六', 'hsk79': '七至九'}
 for eid, E in ex.items():
     out = os.path.join(root, eid); os.makedirs(out, exist_ok=True)
     sp = 0.88 if eid in ('hsk1', 'hsk2') else 0.94
@@ -52,4 +52,13 @@ for eid, E in ex.items():
                 seg += [sil(0.6), say(lead + q, 'Q', sp), sil(0.3)]
             to_mp3(np.concatenate(seg), SR, dst)
         num += len(p['items'])
+    # tài liệu nghe trong phần Nói (HSK 7–9)
+    for S in [s for s in E['sections'] if s['id'] == 'S']:
+        for pi, p in enumerate(S['parts']):
+            for ii, it in enumerate(p['items']):
+                dst = os.path.join(out, f"S{pi}-{ii}.mp3")
+                if 'a' not in it or os.path.exists(dst): continue
+                seg = []
+                for who, line in it['a']: seg += [say(line, who, sp), sil(0.45)]
+                to_mp3(np.concatenate(seg), SR, dst)
     print(eid, 'ok', flush=True)
