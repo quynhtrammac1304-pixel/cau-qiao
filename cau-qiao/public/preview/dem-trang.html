@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cầu · 桥 — Mẫu Đêm trăng</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b1530;--night2:#12204a;--gold:#f2c66d;--gold2:#ffe2a3;--moon:#fff4d6;--text:#eef0ff;--muted:#a9b2d6;--red:#e0503c;--ease:cubic-bezier(.23,1,.32,1);
+  --serif:'Playfair Display','Noto Serif SC',Georgia,serif;--brush:'Long Cang','Noto Serif SC',serif;--sans:'Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--night) 0%,#0f1d42 40%,#141f45 100%);color:var(--text);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}html{overflow-x:clip}
+a{color:inherit}.wrap{width:min(1160px,100% - 2*max(22px,4vw));margin-inline:auto;position:relative;z-index:2}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 82%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 44%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 88%,#fff 50%,transparent 51%);opacity:.6;animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.3}}
+.nav{position:sticky;top:0;z-index:30;background:rgba(11,21,48,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(242,198,109,.18)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{text-decoration:none;font-family:var(--serif);font-size:24px;font-weight:700;display:flex;gap:8px;align-items:baseline}.brand b{font-family:var(--brush);font-weight:400;color:var(--gold);font-size:32px}
+.nav nav{display:flex;gap:24px;font-size:15px;color:var(--muted)}.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--gold2)}
+@media (max-width:860px){.nav nav{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform 160ms var(--ease),box-shadow 200ms ease,background-color 200ms ease}
+.btn:active{transform:scale(.97)}.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2600;box-shadow:0 0 30px -6px rgba(242,198,109,.6)}.btn.gold:hover{box-shadow:0 0 40px -4px rgba(242,198,109,.85)}
+.btn.line{border:1px solid rgba(242,198,109,.5);color:var(--gold2)}.btn.line:hover{background:rgba(242,198,109,.1)}
+.hero{min-height:calc(100svh - 64px);display:grid;align-items:center;position:relative;overflow:hidden}
+.moon{position:absolute;right:max(4vw,30px);top:8%;width:clamp(220px,30vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffdf3,var(--moon) 45%,#f4d99a 100%)}
+.glow{position:absolute;right:calc(max(4vw,30px) - 15vw);top:calc(8% - 15vw);width:calc(clamp(220px,30vw,420px) + 30vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,226,163,.28) 0%,rgba(255,226,163,.1) 35%,transparent 65%);pointer-events:none}
+.moon::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 58%,rgba(210,170,90,.22) 0 10%,transparent 11%),radial-gradient(circle at 34% 68%,rgba(210,170,90,.18) 0 7%,transparent 8%),radial-gradient(circle at 70% 30%,rgba(210,170,90,.16) 0 6%,transparent 7%)}
+.moon span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--brush);font-size:clamp(110px,15vw,210px);color:rgba(150,105,30,.28)}
+.float{position:absolute;bottom:-120px;z-index:1;animation:rise linear infinite;pointer-events:none}
+.float svg{display:block;filter:drop-shadow(0 0 16px rgba(255,150,60,.6))}
+@keyframes rise{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-120vh) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.float,.stars{animation:none}.float{display:none}}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,5.6vw,80px);line-height:1.04;margin:16px 0 20px;max-width:12em}
+.hero h1 i{font-weight:500;color:var(--gold2)}
+.eyebrow{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hero p{font-size:18px;line-height:1.75;color:var(--muted);max-width:34em;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.nums{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}.nums b{font-family:var(--serif);font-size:38px;color:var(--gold2);display:block;line-height:1}.nums span{font-size:14px;color:var(--muted)}
+.sec{padding:clamp(80px,10vw,130px) 0;position:relative}
+.sh{text-align:center;margin-bottom:46px}.sh .zh{font-family:var(--brush);font-size:46px;color:var(--gold)}.sh h2{font-family:var(--serif);font-size:clamp(32px,4vw,52px);margin:6px 0 10px;line-height:1.1}.sh p{color:var(--muted);max-width:38em;margin:0 auto;line-height:1.7}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(242,198,109,.2);border-radius:24px;backdrop-filter:blur(6px)}
+.path{display:flex;gap:0;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative}
+.path::before{content:'';position:absolute;left:4%;right:4%;top:28px;height:2px;background:linear-gradient(90deg,var(--gold),rgba(242,198,109,.15))}
+.path div{position:relative;text-align:center;flex:1;min-width:110px;padding:0 6px 20px}
+.path i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a5c,var(--red) 60%,#a02a1d);font-style:normal;font-family:'Noto Serif SC';font-weight:900;color:var(--gold2);box-shadow:0 0 24px rgba(255,120,60,.55)}
+.path .soon i{background:#2a3766;box-shadow:none;color:var(--muted)}
+.path b{display:block;font-family:var(--serif);font-size:18px}.path span{color:var(--muted);font-size:13px}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{padding:26px 22px;text-decoration:none;transition:transform 220ms var(--ease),border-color 220ms ease}.feat:hover{transform:translateY(-4px);border-color:rgba(242,198,109,.55)}
+.feat .k{font-family:var(--brush);font-size:46px;color:var(--gold);line-height:1;display:block;margin-bottom:12px}.feat h3{font-family:var(--serif);font-size:21px;margin:0 0 6px}.feat p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+@media (max-width:1000px){.feats{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.feats{grid-template-columns:1fr}}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}@media (max-width:860px){.split{grid-template-columns:1fr}}
+.kdemo{padding:30px}.kl{font-family:'Noto Serif SC';font-size:26px;line-height:2.5;color:#fff}
+.tw{cursor:pointer;border-radius:6px;padding:0 2px;position:relative;transition:background-color 160ms ease,color 160ms ease}
+.tw rt{font-family:var(--sans);font-size:.44em;color:var(--muted)}.tw.lw{text-decoration:underline 2px var(--gold);text-underline-offset:7px}
+.tw:hover,.tw:focus-visible{background:var(--gold);color:#2a1c00;outline:none}.tw:hover rt{color:var(--gold2)}
+.tw:hover::after,.tw:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:pre;background:var(--moon);color:#2a1c00;font:500 14px/1.4 var(--sans);padding:8px 12px;border-radius:10px;z-index:3;pointer-events:none}
+.kvi{color:var(--muted);margin:-6px 0 12px}
+.steps{display:grid;gap:14px}.steps>div{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:16px 18px}.steps b{font-family:var(--brush);font-size:40px;color:var(--gold);line-height:1}.steps h3{margin:2px 0 4px;font-family:var(--serif)}.steps p{margin:0;color:var(--muted);line-height:1.6}
+.poem{text-align:center;padding:40px 20px}.poem .l{font-family:'Noto Serif SC';font-size:clamp(26px,3vw,40px);letter-spacing:.2em;color:var(--gold2);line-height:1.8}.poem .py{color:var(--muted);font-size:15px;letter-spacing:.05em}.poem .vi{font-family:var(--serif);font-style:italic;font-size:20px;margin-top:14px}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}.faq details{padding:18px 22px}.faq summary{cursor:pointer;font-family:var(--serif);font-size:19px;font-weight:600}.faq p{color:var(--muted);line-height:1.7;margin:10px 0 0}
+.end{text-align:center}.end h2{font-family:var(--serif);font-size:clamp(34px,4.6vw,60px);margin:10px 0 26px}.end .cta{justify-content:center}
+.foot{margin-top:80px;padding:22px 0 40px;border-top:1px solid rgba(242,198,109,.18);display:flex;justify-content:space-between;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:10px}
+.note{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--moon);color:#2a1c00;padding:10px 16px;border-radius:999px;font-size:14px}.note a{color:#a0521d}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media (max-width:760px){.moon{opacity:.45;right:-60px}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<header class="nav"><div class="wrap"><a class="brand" href="#top">Cầu <b>桥</b></a><nav><a href="#lotrinh">Lộ trình</a><a href="#tinhnang">Tính năng</a><a href="#baikhoa">Bài khóa</a><a href="#hoidap">Hỏi đáp</a></nav><a class="btn gold" href="/#lessons" style="padding:9px 18px">Vào học</a></div></header>
+
+<section class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div><div class="moon" aria-hidden="true"><span>月</span></div>
+  <div class="float" style="left:8%;animation-duration:26s;animation-delay:-4s" aria-hidden="true"><svg width="34" height="46" viewBox="0 0 34 46"><use href="#kl"/></svg></div>
+  <div class="float" style="left:30%;animation-duration:34s;animation-delay:-18s" aria-hidden="true"><svg width="24" height="32" viewBox="0 0 34 46"><use href="#kl"/></svg></div>
+  <div class="float" style="left:62%;animation-duration:30s;animation-delay:-9s" aria-hidden="true"><svg width="30" height="40" viewBox="0 0 34 46"><use href="#kl"/></svg></div>
+  <div class="float" style="left:84%;animation-duration:38s;animation-delay:-25s" aria-hidden="true"><svg width="22" height="30" viewBox="0 0 34 46"><use href="#kl"/></svg></div>
+  <div class="wrap">
+    <span class="eyebrow">Khóa tiếng Trung · Pinyin → HSK 7–9</span>
+    <h1>Mỗi đêm một bài,<br><i>trăng sáng dần lên.</i></h1>
+    <p>Học tiếng Trung theo lộ trình từ thanh điệu đầu tiên đến HSK 7–9: bài khóa có pinyin và nghĩa từng từ, giọng đọc chuẩn, bài tập chấm ngay, dịch viết, shadowing, học hát và lớp học cùng giáo viên.</p>
+    <div class="cta"><a class="btn gold" href="/#lessons">Bắt đầu bài đầu tiên</a><a class="btn line" href="#baikhoa">Xem một bài học</a></div>
+    <div class="nums"><div><b>38</b><span>bài học</span></div><div><b>998</b><span>từ vựng</span></div><div><b>104</b><span>bài đọc</span></div><div><b>129</b><span>đề dịch</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="lotrinh"><div class="wrap">
+  <div class="sh reveal"><div class="zh">登高望远</div><h2>Lộ trình như những ngọn đèn</h2><p>Mỗi cấp thắp thêm một ngọn đèn: bài khóa, từ vựng, ngữ pháp và bài tập về nhà.</p></div>
+  <div class="path reveal"><div><i>0</i><b>Ngữ âm</b><span>4 bài</span></div><div><i>1</i><b>HSK 1</b><span>12 bài</span></div><div><i>2</i><b>HSK 2</b><span>11 bài</span></div><div><i>3</i><b>HSK 3</b><span>11 bài</span></div><div class="soon"><i>4</i><b>HSK 4</b><span>sắp có</span></div><div><i>5</i><b>HSK 5</b><span>bài đọc</span></div><div><i>6</i><b>HSK 6</b><span>bài đọc</span></div><div><i>7</i><b>HSK 7–9</b><span>62 bài đọc</span></div></div>
+</div></section>
+
+<section class="sec" id="tinhnang" style="padding-top:0"><div class="wrap">
+  <div class="sh reveal"><div class="zh">百花齐放</div><h2>Tám cách học, một giọng chuẩn</h2></div>
+  <div class="feats reveal">
+    <a class="feat glass" href="/#lessons"><span class="k">课</span><h3>Giáo trình</h3><p>Bài khóa có pinyin bật/tắt, rê chuột xem nghĩa.</p></a>
+    <a class="feat glass" href="/#sounds"><span class="k">音</span><h3>Bảng chữ cái</h3><p>Khẩu hình, ghi âm, chấm thanh điệu.</p></a>
+    <a class="feat glass" href="/#practice"><span class="k">练</span><h3>Củng cố</h3><p>Thẻ nhớ thông minh, nhiều dạng bài.</p></a>
+    <a class="feat glass" href="/#translate"><span class="k">译</span><h3>Dịch viết</h3><p>Việt ⇄ Trung, gợi ý lật dần, chấm ngay.</p></a>
+    <a class="feat glass" href="/#shadow"><span class="k">读</span><h3>Shadowing</h3><p>104 bài, tự sang bài tiếp.</p></a>
+    <a class="feat glass" href="/#sing"><span class="k">歌</span><h3>Học hát</h3><p>Lời chạy theo nhạc kèm pinyin.</p></a>
+    <a class="feat glass" href="/#class"><span class="k">师</span><h3>Lớp học</h3><p>Video, bảng trắng, lịch học.</p></a>
+    <a class="feat glass" href="/#words"><span class="k">字</span><h3>Kho chữ</h3><p>Nét bút, chiết tự, Hán-Việt.</p></a>
+  </div>
+</div></section>
+
+<section class="sec" id="baikhoa" style="padding-top:0"><div class="wrap split reveal">
+  <div class="glass kdemo">
+    <div class="kl"><ruby class="tw lw" tabindex="0" data-tip="Zhōngqiūjié · Tết Trung thu">中秋节<rt>Zhōngqiūjié</rt></ruby><ruby class="tw" tabindex="0" data-tip="de · của">的<rt>de</rt></ruby><ruby class="tw lw" tabindex="0" data-tip="yuèliang · mặt trăng">月亮<rt>yuèliang</rt></ruby><ruby class="tw" tabindex="0" data-tip="yòu… yòu · vừa… vừa">又<rt>yòu</rt></ruby><ruby class="tw" tabindex="0" data-tip="dà · to">大<rt>dà</rt></ruby><ruby class="tw" tabindex="0" data-tip="yòu · vừa">又<rt>yòu</rt></ruby><ruby class="tw" tabindex="0" data-tip="yuán · tròn">圆<rt>yuán</rt></ruby>。</div>
+    <p class="kvi">Trăng Trung thu vừa to vừa tròn.</p>
+  </div>
+  <div class="steps"><div class="glass"><b>听</b><div><h3>Nghe</h3><p>Giọng chuẩn cho từng câu, từ đơn có bản chậm.</p></div></div><div class="glass"><b>学</b><div><h3>Học</h3><p>Rê chuột vào từ để xem pinyin và nghĩa.</p></div></div><div class="glass"><b>说</b><div><h3>Nói</h3><p>Shadowing theo bài khóa, ghi âm tự nghe lại.</p></div></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="glass poem reveal"><div class="l">海内存知己，天涯若比邻</div><div class="py">hǎi nèi cún zhījǐ, tiānyá ruò bǐlín</div><div class="vi">Trong bốn biển còn tri kỷ, thì chân trời cũng như láng giềng.</div></div></div></section>
+
+<section class="sec" id="hoidap" style="padding-top:0"><div class="wrap">
+  <div class="sh reveal"><div class="zh">问答</div><h2>Hỏi đáp</h2></div>
+  <div class="faq"><details class="glass"><summary>Tôi chưa biết gì, bắt đầu từ đâu?</summary><p>Bảng chữ cái → bài đầu tiên của Giáo trình.</p></details><details class="glass"><summary>Có mất phí không?</summary><p>Bài học và bài tập hiện dùng miễn phí.</p></details><details class="glass"><summary>Dùng trên điện thoại được không?</summary><p>Được, giao diện tự co giãn.</p></details></div>
+</div></section>
+
+<section class="sec end"><div class="wrap"><span class="eyebrow">千里共婵娟</span><h2>Cùng ngắm một vầng trăng,<br>cùng học một thứ tiếng.</h2><div class="cta"><a class="btn gold" href="/#lessons">Vào giáo trình</a><a class="btn line" href="/#class">Lớp học</a></div>
+<div class="foot"><span>Cầu · 桥 — học Trung ⇄ Việt</span><span>Mẫu giao diện: Đêm trăng</span></div></div></section>
+<div class="note">Bản xem thử, chưa áp dụng · <a href="index.html">Các mẫu khác</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kg" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#ff8a3c"/><stop offset="1" stop-color="#c8401f"/></radialGradient>
+<symbol id="kl" viewBox="0 0 34 46"><path d="M5 4h24l3 34c-5 4-25 4-30 0z" fill="url(#kg)"/><path d="M12 4l-2 36M22 4l2 36" stroke="#c8401f" stroke-opacity=".4"/><ellipse cx="17" cy="39" rx="7" ry="2" fill="#ffe9a8"/></symbol></defs></svg>
+<script>(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))})();</script>
+</body></html>

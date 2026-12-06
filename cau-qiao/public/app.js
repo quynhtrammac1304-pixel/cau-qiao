@@ -264,19 +264,23 @@ if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged
 const voiceFor = lang => { const L = lang.slice(0, 2).toLowerCase(), ok = voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(L)); return ok.find(v => /natural|online/i.test(v.name)) || ok.find(v => /google/i.test(v.name)) || ok.find(v => v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()) || ok[0] || null; };
 const goodVi = () => voices.find(v => /^vi/i.test(v.lang) && /natural|online/i.test(v.name));
 /* giọng tiếng Việt tạo sẵn (piper vi_VN-vais1000, dữ liệu VAIS-1000 CC BY 4.0) */
-let viIdx = null;
-const viIndex = () => viIdx ||= fetch('tts/vi/index.json').then(r => r.ok ? r.json() : []).then(a => new Set(a)).catch(() => new Set());
+/* bản 2 (tts/zh2, tts/vi2): từ ngắn đọc chậm, rõ thanh; có bản chậm riêng <khóa>s cho nút đọc chậm. Thiếu thì dùng bản 1. */
+const ttsIdx = {};
+const loadIdx = d => ttsIdx[d] ||= fetch(`tts/${d}/index.json`).then(r => r.ok ? r.json() : []).then(a => new Set(a)).catch(() => new Set());
+const SLOW = .85; let clipIsSlow = false;
+async function pickClip(dirs, k, rate) { for (const d of dirs) { const idx = await loadIdx(d); if (rate < SLOW && idx.has(k + 's')) { clipIsSlow = true; return [`tts/${d}/${k}s.mp3`]; } if (idx.has(k)) { clipIsSlow = false; return [`tts/${d}/${k}.mp3`]; } } return null; }
+const viIndex = () => loadIdx('vi');
 const viNorm = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').replace(/^[\s.,!?…;:"“”'()\-–—]+|[\s.,!?…;:"“”'()\-–—]+$/g, '');
 const sha1 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 10);
 /* giọng tiếng Trung tạo sẵn (Kokoro-82M v1.1-zh, Apache-2.0) */
 let zhIdx = null;
 const zhIndex = () => zhIdx ||= fetch('tts/zh/index.json').then(r => r.ok ? r.json() : []).then(a => new Set(a)).catch(() => new Set());
 const zhNorm = s => String(s || '').normalize('NFC').replace(/\s+/g, '').replace(/^[，。！？、：；,.!?:;"“”'（）()…\-–—]+|[，。！？、：；,.!?:;"“”'（）()…\-–—]+$/g, '');
-async function zhClip(text) { const idx = await zhIndex(), k = await sha1(zhNorm(text)); return idx.has(k) ? [`tts/zh/${k}.mp3`] : null; }
-async function viClips(text, whole) {
+async function zhClip(text, rate = 1) { return pickClip(['zh2', 'zh'], await sha1(zhNorm(text)), rate); }
+async function viClips(text, whole, rate = 1) {
   const idx = await viIndex(), k = await sha1(viNorm(text));
-  if (idx.has(k)) return [`tts/vi/${k}.mp3`];
-  if (whole) return null;
+  const hit = await pickClip(['vi2', 'vi'], k, rate); if (hit) return hit;
+  if (whole) return null; clipIsSlow = false;
   const parts = viNorm(text).split(/[^a-zà-ỹđ]+/).filter(Boolean); const out = [];
   for (const w of parts) { const kk = await sha1(w); if (!idx.has(kk)) return null; out.push(`tts/vi/${kk}.mp3`); }
   return out.length ? out : null;
@@ -321,7 +325,7 @@ function speak(text, opt = {}) {
   /* tiếng Việt: giọng tự nhiên của Edge nếu có → file tạo sẵn → giọng Việt khác của máy; không bao giờ dùng giọng ngôn ngữ khác */
   const viLocal = async () => {
     if (goodVi()) return browser();
-    let clips = await viClips(text, true).catch(() => null);
+    let clips = await viClips(text, true, rate).catch(() => null);
     if (token !== speakToken) return;
     if (!clips && voiceFor(lang)) return browser();
     if (!clips) clips = await viClips(text).catch(() => null);
@@ -330,7 +334,7 @@ function speak(text, opt = {}) {
     playClips(clips);
   };
   const zhLocal = async () => {
-    const clips = await zhClip(text).catch(() => null);
+    const clips = await zhClip(text, rate).catch(() => null);
     if (token !== speakToken) return;
     if (!clips) return browser();
     playClips(clips);
@@ -339,7 +343,7 @@ function speak(text, opt = {}) {
     let i = 0, total = 0;
     const next = () => {
       if (token !== speakToken) return; if (i >= clips.length) { if (curAudio) curAudio = null; opt.onend?.(); return; }
-      const a = new Audio(clips[i++]); curAudio = a; a.playbackRate = Math.max(.5, Math.min(2, rate)); a.preservesPitch = true;
+      const a = new Audio(clips[i++]); curAudio = a; a.playbackRate = clipIsSlow ? 1 : Math.max(.7, Math.min(2, rate)); a.preservesPitch = true;
       a.onplay = () => { if (i === 1) { opt.onstart?.({ ms: null }, a); if (opt.mouth && opt.seq) { const per = (a.duration > 0 ? a.duration * 1000 / rate : 1200) / Math.max(1, clips.length > 1 ? 1 : opt.seq.length); opt.mouth.say(clips.length > 1 ? opt.seq : opt.seq, clips.length > 1 ? 340 / rate : per); } } };
       a.onended = () => setTimeout(next, clips.length > 1 ? 40 : 0); a.onerror = () => { if (voiceFor(lang)) browser(); else opt.onend?.(); };
       a.play().catch(() => { if (voiceFor(lang)) browser(); else opt.onend?.(); });

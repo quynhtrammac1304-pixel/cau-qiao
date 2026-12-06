@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cầu · 桥 — Các mẫu giao diện</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ee;color:#1b1b1b;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto;padding:50px 0 70px}
+h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;margin:0 0 10px}p.lead{color:#5c5c5c;font-size:17px;line-height:1.6;max-width:44em;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}@media (max-width:760px){.grid{grid-template-columns:1fr}}
+a.card{display:block;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 10px 30px -20px rgba(0,0,0,.4);transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+a.card:hover{transform:translateY(-3px)}a.card:active{transform:scale(.99)}
+a.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#ddd}
+.b{padding:18px 20px 20px}.b h2{margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.b p{margin:0;color:#5c5c5c;line-height:1.55;font-size:15px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ffe3df;color:#a8291f}.tag.cur{background:#e6e6e6;color:#555}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Các mẫu giao diện cho Cầu · 桥</h1>
+<p class="lead">Đây chỉ là bản xem thử, web chính chưa thay đổi gì. Mỗi mẫu là trang chủ (landing page) với nội dung mới, phong phú hơn; các nút "Vào học" dẫn vào web thật. Bấm vào từng mẫu để xem, rồi cho mình biết bạn chọn mẫu nào để áp dụng cho toàn bộ web.</p>
+<div class="grid">
+  <a class="card" href="co-phong.html"><img src="thumbs/co-phong.jpg" alt="Mẫu Cổ phong chu sa" loading="lazy"><div class="b"><h2>Cổ phong chu sa <span class="tag">Gợi ý</span></h2><p>Nền đỏ chu sa, cửa son mở màn, đèn lồng đung đưa, hạc bay, hoa văn tường vân và viền hồi văn vàng; các phần nội dung trên nền giấy dó.</p></div></a>
+  <a class="card" href="thuy-mac.html"><img src="thumbs/thuy-mac.jpg" alt="Mẫu Thủy mặc" loading="lazy"><div class="b"><h2>Thủy mặc</h2><p>Tranh thủy mặc: núi mờ nhiều lớp, mực đen trên giấy, dấu triện đỏ, chữ thư pháp dọc. Thanh lịch, nhiều khoảng trắng.</p></div></a>
+  <a class="card" href="dem-trang.html"><img src="thumbs/dem-trang.jpg" alt="Mẫu Đêm trăng" loading="lazy"><div class="b"><h2>Đêm trăng</h2><p>Nền đêm xanh thẫm, vầng trăng lớn, đèn trời bay lên, chữ vàng; thẻ kính mờ. Hợp học buổi tối, dịu mắt.</p></div></a>
+  <a class="card" href="hien-dai.html"><img src="thumbs/hien-dai.jpg" alt="Mẫu Hiện đại Bento" loading="lazy"><div class="b"><h2>Hiện đại (Bento)</h2><p>Phong cách sản phẩm công nghệ: chữ lớn, lưới thẻ nhiều màu, demo tương tác ngay trên trang chủ.</p></div></a>
+  <a class="card" href="/#home"><img src="thumbs/hien-tai.jpg" alt="Giao diện hiện tại" loading="lazy"><div class="b"><h2>Hiện tại: Pastel hoa cỏ <span class="tag cur">Đang dùng</span></h2><p>Giao diện pastel dễ thương đang chạy trên web.</p></div></a>
+</div>
+</div></body></html>
