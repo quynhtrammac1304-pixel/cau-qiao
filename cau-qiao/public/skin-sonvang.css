@@ -189,14 +189,23 @@
 @keyframes petal{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
 
 /* thư viện theme (chỉ chủ web) */
-.thlib-btn{position:fixed;left:16px;bottom:16px;z-index:95;min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid #F9BD04;background:#032D65;color:#F9BD04;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
-.thlib{position:fixed;left:16px;bottom:70px;z-index:95;width:min(320px,calc(100vw - 32px));background:#fff;color:#0B1F3F;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:16px;display:grid;gap:10px;font:15px/1.4 system-ui,sans-serif}
+.thlib-dock{position:fixed;left:16px;bottom:16px;z-index:95;display:flex;align-items:stretch;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow:hidden}
+.thlib-dock[hidden],.thlib-tab[hidden],.thlib[hidden]{display:none}
+.thlib-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:0;background:#032D65;color:#F9BD04;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
+.thlib-x{display:grid;place-items:center;width:40px;min-height:44px;border:0;border-left:1px solid rgba(249,189,4,.35);background:#032D65;color:#C9D4E8;cursor:pointer}
+.thlib-x:hover{color:#fff;background:#0A3A7A}
+.thlib-x.in{width:36px;height:36px;min-height:36px;border:0;border-radius:6px;background:#F1E6D0;color:#032D65;padding:0;flex:none}
+.thlib-x.in:hover{background:#E9D8B5;color:#032D65}
+.thlib-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.thlib-tab{position:fixed;left:0;bottom:90px;z-index:95;width:30px;height:44px;display:grid;place-items:center;border:0;border-radius:0 6px 6px 0;background:#032D65;color:#F9BD04;opacity:.55;cursor:pointer;transition:opacity .2s,width .2s cubic-bezier(.23,1,.32,1)}
+.thlib-tab:hover,.thlib-tab:focus-visible{opacity:1;width:40px}
+.thlib{position:fixed;left:16px;bottom:72px;z-index:95;width:min(320px,calc(100vw - 32px));background:#fff;color:#0B1F3F;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:16px;display:grid;gap:10px;font:15px/1.4 system-ui,sans-serif}
 .thlib h3{margin:0;font-size:17px;color:#032D65}
-.thlib button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #E2D6BF;background:#fff;border-radius:6px;padding:10px;min-height:52px;cursor:pointer;color:#0B1F3F;font:inherit}
-.thlib button[aria-pressed=true]{border-color:#B8171F;box-shadow:0 0 0 2px #B8171F}
+.thlib button[data-s]{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #E2D6BF;background:#fff;border-radius:6px;padding:10px;min-height:52px;cursor:pointer;color:#0B1F3F;font:inherit}
+.thlib button[data-s][aria-pressed=true]{border-color:#B8171F;box-shadow:0 0 0 2px #B8171F}
 .thlib .sw{display:flex;flex:none}.thlib .sw i{width:16px;height:28px;display:block}.thlib .sw i:first-child{border-radius:4px 0 0 4px}.thlib .sw i:last-child{border-radius:0 4px 4px 0}
 .thlib small{display:block;color:#4A5875;font-size:13px}
-@media (max-width:760px){.thlib-btn{bottom:84px}.thlib{bottom:136px}}
+@media (max-width:760px){.thlib-dock{bottom:84px}.thlib{bottom:136px}.thlib-tab{bottom:150px}.thlib-btn span{display:none}}
 
 /* sửa chi tiết */
 :root[data-skin=sonvang] .path li a,:root[data-skin=sonvang] .feat{color:var(--ink)}

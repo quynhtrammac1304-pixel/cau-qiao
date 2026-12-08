@@ -54,13 +54,24 @@
   /* thư viện theme: chỉ hiện với chủ web */
   if (!isOwner()) return;
   addEventListener('DOMContentLoaded', () => {
-    const b = document.createElement('button'); b.className = 'thlib-btn'; b.type = 'button'; b.textContent = 'Thư viện theme'; b.setAttribute('aria-expanded', 'false');
+    const PAL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg>';
+    const X = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    const box = document.createElement('div'); box.className = 'thlib-dock';
+    const b = document.createElement('button'); b.className = 'thlib-btn'; b.type = 'button'; b.innerHTML = PAL + '<span>Thư viện theme</span>'; b.setAttribute('aria-expanded', 'false');
+    const hide = document.createElement('button'); hide.className = 'thlib-x'; hide.type = 'button'; hide.innerHTML = X; hide.setAttribute('aria-label', 'Ẩn nút Thư viện theme');
+    const tab = document.createElement('button'); tab.className = 'thlib-tab'; tab.type = 'button'; tab.innerHTML = PAL; tab.setAttribute('aria-label', 'Hiện Thư viện theme'); tab.title = 'Thư viện theme';
     const p = document.createElement('div'); p.className = 'thlib'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Thư viện theme');
-    p.innerHTML = '<h3>Thư viện theme</h3><small>Chỉ bạn (chủ web) thấy mục này. Khách luôn thấy giao diện Son vàng.</small>' +
+    p.innerHTML = `<div class="thlib-h"><h3>Thư viện theme</h3><button type="button" class="thlib-x in" data-close aria-label="Đóng">${X}</button></div><small>Chỉ bạn (chủ web) thấy mục này. Khách luôn thấy giao diện Son vàng.</small>` +
       SKINS.map(s => `<button type="button" data-s="${s.id}" aria-pressed="${s.id === skin}"><span class="sw">${s.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span><b>${s.name}</b><small>${s.note}</small></span></button>`).join('');
+    const close = () => { p.hidden = true; b.setAttribute('aria-expanded', 'false'); };
+    const setMin = m => { ls.set('cq-thlib-min', m ? '1' : null); box.hidden = m; tab.hidden = !m; if (m) close(); };
     b.onclick = () => { p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); };
-    p.addEventListener('click', e => { const t = e.target.closest('[data-s]'); if (!t) return; ls.set('cq-skin', t.dataset.s); location.reload(); });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } });
-    document.body.append(p, b);
+    hide.onclick = () => { setMin(true); tab.focus(); };
+    tab.onclick = () => { setMin(false); b.focus(); };
+    p.addEventListener('click', e => { if (e.target.closest('[data-close]')) { close(); b.focus(); return; } const t = e.target.closest('[data-s]'); if (!t) return; ls.set('cq-skin', t.dataset.s); location.reload(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { close(); b.focus(); } });
+    box.append(b, hide);
+    document.body.append(p, box, tab);
+    setMin(ls.get('cq-thlib-min') === '1');
   });
 })();
