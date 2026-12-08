@@ -268,14 +268,14 @@ window.TONES_VI = [
   { n: 6, mark: 'ạ', name: 'Thanh nặng', pts: [[0,.4],[.5,0]], ex: ['mạ','mạ','cây mạ'] },
 ];
 
-/* Bảng chữ cái tiếng Việt: chữ | tên đọc | ví dụ | nghĩa | khẩu hình */
+/* Bảng chữ cái tiếng Việt: chữ | tên đọc theo cách đọc âm trong trường tiểu học (bờ, cờ, dờ…; k = ca, q = quờ, y = i dài) | ví dụ | nghĩa | khẩu hình */
 window.VI_ALPHA = [
-  ['A','a','ăn','吃','open'],['Ă','á','ăn','吃','open'],['Â','ớ','ấm','暖','mid'],['B','bê','bố','爸爸','lips'],['C','xê','cá','鱼','back'],
-  ['D','dê','da','皮肤','flat'],['Đ','đê','đi','去','tip'],['E','e','em','弟弟/妹妹','mid'],['Ê','ê','đêm','夜','spread'],['G','giê','gà','鸡','back'],
-  ['H','hát','hoa','花','back'],['I','i','im','安静','spread'],['K','ca','kẹo','糖','back'],['L','e-lờ','lá','叶子','tip'],['M','em-mờ','mẹ','妈妈','lips'],
-  ['N','en-nờ','nước','水','tip'],['O','o','ong','蜜蜂','round'],['Ô','ô','ô','雨伞','round'],['Ơ','ơ','ơn','恩','mid'],['P','pê','pin','电池','lips'],
-  ['Q','quy','quà','礼物','u'],['R','e-rờ','rau','蔬菜','retro'],['S','ét-sì','sữa','奶','retro'],['T','tê','tôi','我','tip'],['U','u','uống','喝','u'],
-  ['Ư','ư','ừ','嗯','spread'],['V','vê','vui','高兴','lips'],['X','ích-xì','xe','车','dental'],['Y','i dài','yêu','爱','spread'],
+  ['A','a','ăn','吃','open'],['Ă','á','ăn','吃','open'],['Â','ớ','ấm','暖','mid'],['B','bờ','bố','爸爸','lips'],['C','cờ','cá','鱼','back'],
+  ['D','dờ','da','皮肤','flat'],['Đ','đờ','đi','去','tip'],['E','e','em','弟弟/妹妹','mid'],['Ê','ê','đêm','夜','spread'],['G','gờ','gà','鸡','back'],
+  ['H','hờ','hoa','花','back'],['I','i','im','安静','spread'],['K','ca','kẹo','糖','back'],['L','lờ','lá','叶子','tip'],['M','mờ','mẹ','妈妈','lips'],
+  ['N','nờ','nước','水','tip'],['O','o','ong','蜜蜂','round'],['Ô','ô','ô','雨伞','round'],['Ơ','ơ','ơn','恩','mid'],['P','pờ','pin','电池','lips'],
+  ['Q','quờ','quà','礼物','u'],['R','rờ','rau','蔬菜','retro'],['S','sờ','sữa','奶','retro'],['T','tờ','tôi','我','tip'],['U','u','uống','喝','u'],
+  ['Ư','ư','ừ','嗯','spread'],['V','vờ','vui','高兴','lips'],['X','xờ','xe','车','dental'],['Y','i dài','yêu','爱','spread'],
 ];
 window.VI_CLUSTERS = [['ch','chó','狗'],['gh','ghế','椅子'],['gi','gió','风'],['kh','không','不'],['ng','ngủ','睡觉'],['ngh','nghe','听'],['nh','nhà','家'],['ph','phở','河粉'],['qu','quả','果'],['th','thích','喜欢'],['tr','trà','茶']];
 

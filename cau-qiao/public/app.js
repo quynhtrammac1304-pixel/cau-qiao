@@ -754,7 +754,7 @@ function vSounds(main) {
     $$('#stabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tab));
     if (tab === 'initials') body.innerHTML = INITIALS.map(g => `<p class="group-t">${esc(S.ui === 'vi' ? g.g : g.ge)} · ${tt('shapeHint', g.shape === 'lips' ? 'lips' : g.shape)}</p><div class="sounds">${g.items.map(([l, ex, d]) => soundCard(l, `${ex} · ${S.ui === 'vi' ? d : ''}`.replace(/ · $/, ''), `data-k="${l}" data-ex="${ex}" data-sh="${l === 'f' ? 'f' : g.shape}"`)).join('')}</div>`).join('');
     if (tab === 'finals') body.innerHTML = `<div class="sounds">${FINALS.map(([l, ex, sh]) => soundCard(l, ex, `data-k="${l}" data-ex="${ex}" data-sh="${sh}"`)).join('')}</div>`;
-    if (tab === 'alphabet') body.innerHTML = `<div class="sounds">${VI_ALPHA.map(([l, name, ex, zhm, sh]) => soundCard(l, `${name} · ${ex}`, `data-k="${l}" data-name="${name}" data-ex="${ex}" data-zh="${zhm}" data-sh="${sh}"`)).join('')}</div>`;
+    if (tab === 'alphabet') body.innerHTML = `<div class="sounds">${VI_ALPHA.map(([l, name, ex, zhm, sh]) => soundCard(l, name, `data-k="${l}" data-name="${name}" data-sh="${sh}"`)).join('')}</div>`;
     if (tab === 'clusters') body.innerHTML = `<div class="sounds">${VI_CLUSTERS.map(([l, ex, zhm]) => soundCard(l, `${ex} · ${zhm}`, `data-k="${l}" data-ex="${ex}" data-zh="${zhm}" data-sh="${(VI_INIT.find(([p]) => p === l) || [, 'mid'])[1]}"`)).join('')}</div>`;
     if (tab === 'tones') paintTones();
     if (tab === 'tips') body.innerHTML = `<div class="tips">${(zh ? TIPS_ZH : TIPS_VI).map(([h, a, b]) => `<div><b>${esc(h)}</b><p>${esc(zh ? (S.ui === 'en' && b ? b : a) : (S.ui === 'en' ? b : a))}</p></div>`).join('')}</div>`;
@@ -765,11 +765,12 @@ function vSounds(main) {
         const ch = ZH_CHAR[k] || b.dataset.ex; const seq = tab === 'initials' ? [sh, ...zhShapes(b.dataset.ex).slice(1)] : zhShapes(b.dataset.ex);
         select(k, `${b.dataset.ex} · ${ch}`, ch, seq, tt('shapeHint', sh), 'zh-CN');
       } else {
-        const txt = (b.dataset.name ? b.dataset.name + '. ' : '') + b.dataset.ex;
-        select(k, `${b.dataset.ex} · ${b.dataset.zh}`, txt, [sh, ...viShapes(b.dataset.ex)], tt('shapeHint', sh), 'vi-VN');
+        /* chữ cái: chỉ đọc tên chữ (bờ, cờ…), không đọc kèm từ ví dụ */
+        if (b.dataset.name) select(k, b.dataset.name, b.dataset.name, [sh, ...viShapes(b.dataset.name)], tt('shapeHint', sh), 'vi-VN');
+        else select(k, `${b.dataset.ex} · ${b.dataset.zh}`, b.dataset.ex, [sh, ...viShapes(b.dataset.ex)], tt('shapeHint', sh), 'vi-VN');
       }
     });
-    const firstSnd = $('.snd', body); if (firstSnd && !cur) { firstSnd.setAttribute('aria-pressed', true); const k = firstSnd.dataset.k; $('#nowL').textContent = k; $('#vHint').textContent = tt('shapeHint', firstSnd.dataset.sh); cur = zh ? { text: ZH_CHAR[k] || firstSnd.dataset.ex, seq: [firstSnd.dataset.sh, ...zhShapes(firstSnd.dataset.ex).slice(1)], lang: 'zh-CN' } : { text: firstSnd.dataset.name + '. ' + firstSnd.dataset.ex, seq: [firstSnd.dataset.sh, ...viShapes(firstSnd.dataset.ex)], lang: 'vi-VN' }; m.set(firstSnd.dataset.sh); }
+    const firstSnd = $('.snd', body); if (firstSnd && !cur) { firstSnd.setAttribute('aria-pressed', true); const k = firstSnd.dataset.k; $('#nowL').textContent = k; $('#vHint').textContent = tt('shapeHint', firstSnd.dataset.sh); cur = zh ? { text: ZH_CHAR[k] || firstSnd.dataset.ex, seq: [firstSnd.dataset.sh, ...zhShapes(firstSnd.dataset.ex).slice(1)], lang: 'zh-CN' } : (firstSnd.dataset.name ? { text: firstSnd.dataset.name, seq: [firstSnd.dataset.sh, ...viShapes(firstSnd.dataset.name)], lang: 'vi-VN' } : { text: firstSnd.dataset.ex, seq: [firstSnd.dataset.sh, ...viShapes(firstSnd.dataset.ex)], lang: 'vi-VN' }); m.set(firstSnd.dataset.sh); }
   };
   function paintTones() {
     const set = zh ? TONES_ZH : TONES_VI;
