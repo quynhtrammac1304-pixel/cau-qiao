@@ -1,0 +1,211 @@
+/* Cầu · 桥 — giao diện "Son vàng" (mặc định). Chỉ áp dụng khi <html data-skin="sonvang">.
+   Màu: đỏ son #B8171F, vàng #F9BD04, xanh navy #032D65, trắng #FDFDFF, nền giấy cũ #F6EEDF.
+   Họa tiết: đèn lồng, tường vân, hồi văn, hạc, cành mai, con dấu, câu đối — SVG tự vẽ. */
+.sv-deco{display:none}
+:root[data-skin=sonvang]{
+  color-scheme:light;
+  --bg:#F6EEDF; --canvas:#FDFDFF; --tile:#032D65; --tile2:#0A3A7A;
+  --ink:#0B1F3F; --muted:#4A5875; --hair:#E2D6BF; --chip:#F1E6D0;
+  --blue:#B8171F; --blue-ink:#fff; --good:#1E7A47; --bad:#B8171F;
+  --red:#B8171F; --gold:#F9BD04; --navy:#032D65; --paper:#F6EEDF; --gold-ink:#8A6400;
+  --t1:#C0262D; --t2:#B86B00; --t3:#1E7A47; --t4:#1F5FAE; --t5:#7D8597; --t6:#8B5A2B;
+  --r-sm:4px; --r-md:6px; --r-lg:8px;
+  --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Playfair Display","Noto Serif",Georgia,serif;
+  --han:"Noto Serif SC","Songti SC","SimSun",serif;
+  --shadow:0 10px 30px -18px rgba(3,45,101,.45);
+  --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M2 20V2H20V16H7V7H15V11' fill='none' stroke='%23F9BD04' stroke-width='2.4'/%3E%3C/svg%3E");
+  --meander-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M2 16V2H16V12H6V6H12V9' fill='none' stroke='%23B8171F' stroke-width='2'/%3E%3C/svg%3E");
+  --cloud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 70'%3E%3Cg fill='none' stroke='%23F9BD04' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 58H128a14 14 0 0 0-6-26 18 18 0 0 0-32-14 22 22 0 0 0-40 4 14 14 0 0 0-24 10 13 13 0 0 0-18 26z'/%3E%3Cpath d='M50 22a10 10 0 1 1 14 12 6 6 0 1 1-6-8M92 20a8 8 0 1 1 10 10 5 5 0 1 1-5-6M26 34a7 7 0 1 1 9 9'/%3E%3C/g%3E%3C/svg%3E");
+  --plum:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23C0262D'%3E%3Ccircle cx='20' cy='10' r='7'/%3E%3Ccircle cx='29.5' cy='17' r='7'/%3E%3Ccircle cx='26' cy='28' r='7'/%3E%3Ccircle cx='14' cy='28' r='7'/%3E%3Ccircle cx='10.5' cy='17' r='7'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='4' fill='%23F9BD04'/%3E%3C/svg%3E");
+}
+:root[data-skin=sonvang] body{background:var(--canvas);letter-spacing:0;font-size:17px}
+:root[data-skin=sonvang] h1,:root[data-skin=sonvang] h2{font-family:var(--serif);font-weight:800;letter-spacing:0;color:var(--navy)}
+:root[data-skin=sonvang] h3{font-weight:700;letter-spacing:0;color:var(--navy)}
+:root[data-skin=sonvang] .han{font-family:var(--han)}
+:root[data-skin=sonvang] a{color:var(--red)}
+:root[data-skin=sonvang] :focus-visible{outline-color:var(--gold-ink)}
+:root[data-skin=sonvang] .sv-deco{display:block}
+:root[data-skin=sonvang] .sv-lanterns{display:flex}
+:root[data-skin=sonvang] .sv-seal{display:inline-grid}
+:root[data-skin=sonvang] .tile.herot .wrap{position:relative;z-index:2}
+:root[data-skin=sonvang] .old-only{display:none!important}
+.sv-only{display:none!important}
+:root[data-skin=sonvang] .sv-only{display:block!important}
+
+/* top bars */
+:root[data-skin=sonvang] .gnav{background:var(--navy);color:#fff;box-shadow:0 3px 0 var(--gold)}
+:root[data-skin=sonvang] .gnav .seg{background:rgba(255,255,255,.1);border-radius:6px}
+:root[data-skin=sonvang] .gnav .seg button{color:#DCE4F2;border-radius:4px}
+:root[data-skin=sonvang] .gnav .seg button[aria-pressed=true]{background:var(--gold);color:var(--navy);font-weight:700}
+:root[data-skin=sonvang] .gnav select{background:rgba(255,255,255,.1);color:#fff;border-radius:4px}
+:root[data-skin=sonvang] .gnav select option{color:#0B1F3F}
+:root[data-skin=sonvang] .toggle-en{color:#DCE4F2}.toggle-en input{accent-color:#F9BD04}
+:root[data-skin=sonvang] .snav{top:51px;background:color-mix(in srgb,#FDFDFF 90%,transparent);border-bottom:1px solid var(--hair)}
+:root[data-skin=sonvang] .snav a{font-weight:500;border-radius:4px}
+:root[data-skin=sonvang] .snav a[aria-current=page]{background:var(--red);color:#fff;font-weight:700}
+
+/* buttons */
+:root[data-skin=sonvang] .btn{border-radius:6px;font-weight:700;background:var(--red);color:#fff}
+:root[data-skin=sonvang] .btn.ghost{background:transparent;color:var(--red);border:2px solid var(--red)}
+:root[data-skin=sonvang] .btn.soft{background:var(--chip);color:var(--navy)}
+:root[data-skin=sonvang] a.btn{color:#fff}:root[data-skin=sonvang] a.btn.ghost{color:var(--red)}:root[data-skin=sonvang] a.btn.soft{color:var(--navy)}
+:root[data-skin=sonvang] .icon-btn{background:var(--chip);color:var(--navy)}
+:root[data-skin=sonvang] .icon-btn.play{background:var(--red);color:#fff}
+@media (hover:hover) and (pointer:fine){:root[data-skin=sonvang] .btn.ghost:hover,:root[data-skin=sonvang] .btn.soft:hover{background:#F6E3C4}}
+:root[data-skin=sonvang] .chips button,:root[data-skin=sonvang] .tabs button{border-radius:4px}
+:root[data-skin=sonvang] .chips button[aria-pressed=true],:root[data-skin=sonvang] .tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-skin=sonvang] .speed{border-radius:6px}
+:root[data-skin=sonvang] .speed button[aria-pressed=true]{color:var(--red)}
+
+/* tiles */
+:root[data-skin=sonvang] .tile.light{background:var(--canvas)}
+:root[data-skin=sonvang] .tile.parch{background:var(--paper)}
+:root[data-skin=sonvang] .tile.dark{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+:root[data-skin=sonvang] .tile.dark h2,:root[data-skin=sonvang] .tile.dark h3{color:var(--gold)}
+:root[data-skin=sonvang] .tile.dark .lead,:root[data-skin=sonvang] .tile.dark .muted{color:#C9D4E8}
+:root[data-skin=sonvang] .tile.dark a{color:var(--gold)}
+:root[data-skin=sonvang] .tile.dark>.wrap{position:relative}
+:root[data-skin=sonvang] .lead{color:var(--muted)}
+:root[data-skin=sonvang] .eyebrow,:root[data-skin=sonvang] .tile.dark .eyebrow{background:none;padding:0;border-radius:0;color:var(--red);letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+:root[data-skin=sonvang] .tile.dark .eyebrow{color:var(--gold)}
+:root[data-skin=sonvang] .head h2{position:relative}
+
+/* hero: đỏ son, chữ 桥 chìm, đèn lồng, hồi văn chân */
+:root[data-skin=sonvang] .tile.herot{background:var(--red);color:#fff;position:relative;overflow:hidden;padding-top:clamp(110px,12vw,150px);padding-bottom:clamp(64px,8vw,96px)}
+:root[data-skin=sonvang] .tile.herot::before{content:"桥";position:absolute;right:-3vw;top:-6vw;font:900 min(520px,48vw)/1 var(--han);color:#A3121A;pointer-events:none}
+:root[data-skin=sonvang] .tile.herot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--meander) repeat-x}
+:root[data-skin=sonvang] .hero{position:relative;min-height:0;padding-block:0}
+:root[data-skin=sonvang] .hero h1{color:#fff;max-width:14ch}
+:root[data-skin=sonvang] .hero h1 em{font-style:normal;color:var(--gold)}
+:root[data-skin=sonvang] .hero .lead{color:#FFE3E4}
+:root[data-skin=sonvang] .hero .eyebrow{color:var(--gold)}
+:root[data-skin=sonvang] .hero .cta .btn{background:var(--gold);color:var(--navy)}
+:root[data-skin=sonvang] .hero .cta .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+:root[data-skin=sonvang] .hero .facts div{color:#FFD9DB}
+:root[data-skin=sonvang] .hero .facts b{color:var(--gold);font-family:var(--serif);font-weight:800;font-size:34px}
+:root[data-skin=sonvang] .hero-logo{filter:none}
+:root[data-skin=sonvang] .wotd{border-radius:8px;border-top:6px solid var(--gold);box-shadow:0 24px 60px rgba(3,45,101,.35);color:var(--ink)}
+:root[data-skin=sonvang] .wotd .k{color:var(--red);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.sv-lanterns{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 5%;pointer-events:none;z-index:1}
+.sv-lanterns svg{transform-origin:top center;animation:svSwing 5s ease-in-out infinite}
+.sv-lanterns svg:nth-child(2n){animation-duration:6.2s;animation-direction:reverse}
+@keyframes svSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.sv-seal{display:inline-grid;place-items:center;width:52px;height:52px;background:var(--gold);color:var(--red);font:900 28px/1 var(--han);border-radius:6px;transform:rotate(-6deg);box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 5px var(--red);vertical-align:middle;margin-right:12px}
+@media (max-width:860px){.sv-lanterns svg:nth-child(2),.sv-lanterns svg:nth-child(3){display:none}}
+@media (max-width:760px){:root[data-skin=sonvang] .tile.herot{padding-top:120px}}
+
+/* hồi văn trên đầu mỗi khối nội dung */
+:root[data-skin=sonvang] .tile .head{padding-top:32px;background:var(--meander-r) 0 0/18px 18px repeat-x}
+:root[data-skin=sonvang] .tile.dark .head{background-image:var(--meander);background-size:22px 22px}
+
+/* path: số Hán */
+:root[data-skin=sonvang] .path li a{border-radius:6px;border:1px solid var(--hair);background:var(--canvas)}
+:root[data-skin=sonvang] .path li.on a{border-top:4px solid var(--red);box-shadow:var(--shadow)}
+:root[data-skin=sonvang] .path .pn,:root[data-skin=sonvang] .path li:not(.on) .pn{background:none;color:var(--red);font:900 26px/1 var(--han);padding:0;height:auto}
+:root[data-skin=sonvang] .path li:not(.on) .pn{color:#B9A98E}
+
+/* features: chữ Hán thay biểu tượng */
+.feat .fh{display:none}
+:root[data-skin=sonvang] .feat{border-radius:8px;border-top:4px solid var(--red);box-shadow:var(--shadow)}
+:root[data-skin=sonvang] .feat:nth-child(3n+2){border-top-color:var(--navy)}
+:root[data-skin=sonvang] .feat:nth-child(3n){border-top-color:var(--gold)}
+:root[data-skin=sonvang] .feat .fg{background:none;width:auto;height:auto;justify-items:start}
+:root[data-skin=sonvang] .feat .fe{display:none}
+:root[data-skin=sonvang] .feat .fh{display:block;font:900 38px/1 var(--han);color:var(--red)}
+:root[data-skin=sonvang] .feat:nth-child(3n+2) .fh{color:var(--navy)}
+:root[data-skin=sonvang] .feat:nth-child(3n) .fh{color:#C99700}
+:root[data-skin=sonvang] .feat .go{color:var(--red)}
+
+/* steps, teach, faq */
+:root[data-skin=sonvang] .step{border-radius:8px;border:1px solid var(--hair);background:var(--canvas)}
+:root[data-skin=sonvang] .step .sn{color:var(--red);font:900 46px/1 var(--han)}
+:root[data-skin=sonvang] .tlist li{border-radius:6px;border-left:4px solid var(--gold);box-shadow:var(--shadow)}
+:root[data-skin=sonvang] .faq details{border-radius:6px;border:1px solid var(--hair)}
+:root[data-skin=sonvang] .faq summary::marker{color:var(--red)}
+
+/* bridge (Hán Việt) trong khối navy + hạc + mây */
+:root[data-skin=sonvang] .bridge{background:#2A4C80;border-radius:8px}
+:root[data-skin=sonvang] .bridge div{background:#0A3A7A}
+:root[data-skin=sonvang] .bridge .hv{color:var(--gold)}
+:root[data-skin=sonvang] .bridge .m{color:#C9D4E8}
+.sv-cranes{position:absolute;inset:0;pointer-events:none}
+.sv-cranes svg{position:absolute}
+.sv-cloud{position:absolute;pointer-events:none;background:var(--cloud) center/contain no-repeat;aspect-ratio:2/1}
+
+/* hot slang, ety */
+:root[data-skin=sonvang] .hot>*{border-radius:8px}
+:root[data-skin=sonvang] .ety-k,:root[data-skin=sonvang] .ety-ch{color:var(--red)}
+:root[data-skin=sonvang] .ety{border-radius:8px;border:1px solid var(--hair);position:relative}
+:root[data-skin=sonvang] .ety-row.big .ety{box-shadow:inset 0 0 0 6px var(--canvas),inset 0 0 0 7px #E9C36A}
+:root[data-skin=sonvang] .head:has(+.ety-row.big) h2::after{content:"";display:inline-block;width:46px;height:46px;margin-left:12px;vertical-align:-8px;background:var(--plum) 0 0/26px no-repeat,var(--plum) 18px 16px/22px no-repeat}
+
+/* end CTA: câu đối hai bên */
+:root[data-skin=sonvang] .endcta{grid-template-columns:auto 1fr auto;align-items:center;gap:32px}
+:root[data-skin=sonvang] .endcta>*{grid-column:2}
+:root[data-skin=sonvang] .endcta .sv-couplet{grid-row:1/span 4;display:block}
+:root[data-skin=sonvang] .endcta .sv-couplet.l{grid-column:1}
+:root[data-skin=sonvang] .endcta .sv-couplet.r{grid-column:3}
+:root[data-skin=sonvang] .tile.light:has(.endcta){background:var(--paper)}
+.sv-couplet{margin:0;writing-mode:vertical-rl;font:900 28px/1.2 var(--han);letter-spacing:10px;background:var(--red);color:var(--gold);padding:22px 12px;border-radius:4px;box-shadow:inset 0 0 0 4px var(--red),inset 0 0 0 6px var(--gold)}
+.sv-motto{font:900 clamp(30px,4.4vw,52px)/1.2 var(--han);color:var(--red);margin:0}
+@media (max-width:760px){:root[data-skin=sonvang] .endcta{grid-template-columns:1fr}:root[data-skin=sonvang] .endcta .sv-couplet{display:none!important}:root[data-skin=sonvang] .endcta>*{grid-column:1}}
+
+/* cards everywhere */
+:root[data-skin=sonvang] .card,:root[data-skin=sonvang] .lcard,:root[data-skin=sonvang] .gcard,:root[data-skin=sonvang] .word,:root[data-skin=sonvang] .ex,:root[data-skin=sonvang] .sheet{border-radius:8px;box-shadow:var(--shadow)}
+:root[data-skin=sonvang] .lcard{border-top:3px solid var(--red)}
+:root[data-skin=sonvang] .lcard .ln{color:var(--red);font-weight:700}
+:root[data-skin=sonvang] .hv{background:#FFF3CF;color:var(--gold-ink)}
+:root[data-skin=sonvang] .gcard h3{color:var(--red)}
+:root[data-skin=sonvang] .page-head h1{position:relative}
+:root[data-skin=sonvang] .page-head{background:var(--meander-r) 0 100%/18px 18px repeat-x;padding-bottom:28px}
+:root[data-skin=sonvang] .tile.parch .card,:root[data-skin=sonvang] .tile.parch .lcard{background:var(--canvas)}
+
+/* stages: navy */
+:root[data-skin=sonvang] .stage{background:var(--navy);border-radius:8px;border-top:4px solid var(--gold)}
+:root[data-skin=sonvang] .stage .speed{background:#0A3A7A}
+:root[data-skin=sonvang] .stage .icon-btn{background:#0A3A7A;color:#fff}
+:root[data-skin=sonvang] .stage .icon-btn.play{background:var(--gold);color:var(--navy)}
+:root[data-skin=sonvang] .stage .speed button[aria-pressed=true]{color:var(--navy)}
+
+/* exam accents */
+:root[data-skin=sonvang] .exb .l,:root[data-skin=sonvang] .kspk{color:var(--red)}
+:root[data-skin=sonvang] .exitem.now{box-shadow:0 0 0 3px var(--gold)}
+:root[data-skin=sonvang] .exopt:has(input:checked){border-color:var(--red);background:#FFF1EE}
+:root[data-skin=sonvang] .exabc input:checked+span{background:var(--red)}
+:root[data-skin=sonvang] .tw.lw{text-decoration-color:var(--gold)}
+
+/* footer, tabbar, toast */
+:root[data-skin=sonvang] footer{background:#0B1F3F;color:#C9D4E8;border-top:0;position:relative;padding-top:46px}
+:root[data-skin=sonvang] footer::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:var(--meander) repeat-x;opacity:.7}
+:root[data-skin=sonvang] footer a{color:var(--gold)}
+:root[data-skin=sonvang] .tabbar{background:color-mix(in srgb,var(--navy) 96%,transparent);border-top:3px solid var(--gold)}
+:root[data-skin=sonvang] .tabbar .tb{color:#C9D4E8}
+:root[data-skin=sonvang] .tb[aria-current=page]{color:var(--gold)}
+:root[data-skin=sonvang] .toast{background:var(--navy);color:#fff;border-left:4px solid var(--gold)}
+
+/* hoa mai rơi khi trả lời đúng */
+.plum{position:fixed;z-index:90;width:18px;height:18px;pointer-events:none;background:var(--plum) center/contain no-repeat;animation:petal 1400ms cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes petal{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
+
+/* thư viện theme (chỉ chủ web) */
+.thlib-btn{position:fixed;left:16px;bottom:16px;z-index:95;min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid #F9BD04;background:#032D65;color:#F9BD04;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
+.thlib{position:fixed;left:16px;bottom:70px;z-index:95;width:min(320px,calc(100vw - 32px));background:#fff;color:#0B1F3F;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:16px;display:grid;gap:10px;font:15px/1.4 system-ui,sans-serif}
+.thlib h3{margin:0;font-size:17px;color:#032D65}
+.thlib button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #E2D6BF;background:#fff;border-radius:6px;padding:10px;min-height:52px;cursor:pointer;color:#0B1F3F;font:inherit}
+.thlib button[aria-pressed=true]{border-color:#B8171F;box-shadow:0 0 0 2px #B8171F}
+.thlib .sw{display:flex;flex:none}.thlib .sw i{width:16px;height:28px;display:block}.thlib .sw i:first-child{border-radius:4px 0 0 4px}.thlib .sw i:last-child{border-radius:0 4px 4px 0}
+.thlib small{display:block;color:#4A5875;font-size:13px}
+@media (max-width:760px){.thlib-btn{bottom:84px}.thlib{bottom:136px}}
+
+/* sửa chi tiết */
+:root[data-skin=sonvang] .path li a,:root[data-skin=sonvang] .feat{color:var(--ink)}
+:root[data-skin=sonvang] .bridge .hv{background:none;padding:0}
+:root[data-skin=sonvang] .ety-eq b{color:var(--red)}
+:root[data-skin=sonvang] .ety-pic svg{stroke:#B8862B}
+:root[data-skin=sonvang] .tlist li{color:var(--ink)}
+@media (max-width:520px){:root[data-skin=sonvang] .gnav .seg button{font-weight:500;padding:5px 8px;font-size:12px}:root[data-skin=sonvang] .gnav .seg button[aria-pressed=true]{font-weight:700}:root[data-skin=sonvang] .hero-logo.sv-only{width:200px}}
+:root[data-skin=sonvang] .snav a{color:var(--ink)}
+:root[data-skin=sonvang] .snav a[aria-current=page]{color:#fff}
+:root[data-skin=sonvang] .lcard{color:var(--ink)}
+:root[data-skin=sonvang] .lcard h3{color:var(--navy)}

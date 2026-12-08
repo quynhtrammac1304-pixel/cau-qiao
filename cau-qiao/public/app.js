@@ -629,14 +629,16 @@ function grade(w, g) {
 const addCard = w => { if (!S.srs[w.id]) { S.srs[w.id] = { b: 0, d: today() }; save(); } toast(t('added')); };
 
 /* ---------- views ---------- */
+const SV_LANT = `<div class="sv-deco sv-lanterns" aria-hidden="true"><svg width="58" height="124" viewBox="0 0 70 150" style="margin-top:0px"><line x1="35" y1="0" x2="35" y2="20" stroke="#F9BD04" stroke-width="2"/><rect x="22" y="18" width="26" height="9" rx="2" fill="#F9BD04"/><ellipse cx="35" cy="62" rx="32" ry="36" fill="#D42A2F"/><path d="M35 26C20 40 20 84 35 98M35 26C50 40 50 84 35 98M35 26C8 44 8 80 35 98M35 26C62 44 62 80 35 98" stroke="#F9BD04" stroke-width="1.5" fill="none" opacity=".75"/><rect x="22" y="96" width="26" height="9" rx="2" fill="#F9BD04"/><line x1="35" y1="105" x2="35" y2="113" stroke="#F9BD04" stroke-width="2"/><path d="M29 113h12l-2 34h-8z" fill="#F9BD04"/><text x="35" y="71" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="24" font-weight="900" fill="#F9BD04">福</text></svg><svg width="44" height="94" viewBox="0 0 70 150" style="margin-top:-10px"><line x1="35" y1="0" x2="35" y2="20" stroke="#F9BD04" stroke-width="2"/><rect x="22" y="18" width="26" height="9" rx="2" fill="#F9BD04"/><ellipse cx="35" cy="62" rx="32" ry="36" fill="#D42A2F"/><path d="M35 26C20 40 20 84 35 98M35 26C50 40 50 84 35 98M35 26C8 44 8 80 35 98M35 26C62 44 62 80 35 98" stroke="#F9BD04" stroke-width="1.5" fill="none" opacity=".75"/><rect x="22" y="96" width="26" height="9" rx="2" fill="#F9BD04"/><line x1="35" y1="105" x2="35" y2="113" stroke="#F9BD04" stroke-width="2"/><path d="M29 113h12l-2 34h-8z" fill="#F9BD04"/><text x="35" y="71" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="24" font-weight="900" fill="#F9BD04">春</text></svg><svg width="44" height="94" viewBox="0 0 70 150" style="margin-top:-10px"><line x1="35" y1="0" x2="35" y2="20" stroke="#F9BD04" stroke-width="2"/><rect x="22" y="18" width="26" height="9" rx="2" fill="#F9BD04"/><ellipse cx="35" cy="62" rx="32" ry="36" fill="#D42A2F"/><path d="M35 26C20 40 20 84 35 98M35 26C50 40 50 84 35 98M35 26C8 44 8 80 35 98M35 26C62 44 62 80 35 98" stroke="#F9BD04" stroke-width="1.5" fill="none" opacity=".75"/><rect x="22" y="96" width="26" height="9" rx="2" fill="#F9BD04"/><line x1="35" y1="105" x2="35" y2="113" stroke="#F9BD04" stroke-width="2"/><path d="M29 113h12l-2 34h-8z" fill="#F9BD04"/><text x="35" y="71" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="24" font-weight="900" fill="#F9BD04">喜</text></svg><svg width="58" height="124" viewBox="0 0 70 150" style="margin-top:0px"><line x1="35" y1="0" x2="35" y2="20" stroke="#F9BD04" stroke-width="2"/><rect x="22" y="18" width="26" height="9" rx="2" fill="#F9BD04"/><ellipse cx="35" cy="62" rx="32" ry="36" fill="#D42A2F"/><path d="M35 26C20 40 20 84 35 98M35 26C50 40 50 84 35 98M35 26C8 44 8 80 35 98M35 26C62 44 62 80 35 98" stroke="#F9BD04" stroke-width="1.5" fill="none" opacity=".75"/><rect x="22" y="96" width="26" height="9" rx="2" fill="#F9BD04"/><line x1="35" y1="105" x2="35" y2="113" stroke="#F9BD04" stroke-width="2"/><path d="M29 113h12l-2 34h-8z" fill="#F9BD04"/><text x="35" y="71" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="24" font-weight="900" fill="#F9BD04">吉</text></svg></div>`;
+const SV_CRANES = `<div class="sv-deco sv-cranes" aria-hidden="true"><svg width="170" height="85" viewBox="0 0 160 80" style="right:6%;top:120px;opacity:.9"><path d="M6 44Q46 8 80 36Q112 2 154 16Q118 30 94 44L130 46L92 52Q80 60 62 54L28 74L48 52Q28 48 6 44Z" fill="#FDFDFF"/><circle cx="88" cy="38" r="2.6" fill="#B8171F"/></svg><svg width="100" height="50" viewBox="0 0 160 80" style="right:24%;top:200px;opacity:.6"><path d="M6 44Q46 8 80 36Q112 2 154 16Q118 30 94 44L130 46L92 52Q80 60 62 54L28 74L48 52Q28 48 6 44Z" fill="#FDFDFF"/><circle cx="88" cy="38" r="2.6" fill="#B8171F"/></svg><svg width="80" height="40" viewBox="0 0 160 80" style="left:4%;bottom:60px;opacity:.45;transform:scaleX(-1)"><path d="M6 44Q46 8 80 36Q112 2 154 16Q118 30 94 44L130 46L92 52Q80 60 62 54L28 74L48 52Q28 48 6 44Z" fill="#FDFDFF"/><circle cx="88" cy="38" r="2.6" fill="#B8171F"/></svg><i class="sv-cloud" style="left:2%;top:30px;width:220px;opacity:.2"></i><i class="sv-cloud" style="right:3%;bottom:30px;width:180px;opacity:.2"></i></div>`;
 function vHome(main) {
   const d = today(); const w = V[d % 120];
   const hvPairs = V.filter(x => x.hv && x.hv.toLowerCase() === x.vi.split(',')[0].toLowerCase()).slice(0, 8);
   main.innerHTML = `
-  <section class="tile parch"><div class="wrap hero">
+  <section class="tile parch herot">${SV_LANT}<i class="sv-deco sv-cloud" aria-hidden="true" style="left:-30px;bottom:40px;width:200px;opacity:.35"></i><div class="wrap hero">
     <div>
-      <img class="hero-logo" src="logo.svg?v=1" alt="Cầu · 桥" width="268" height="128">
-      <span class="eyebrow">${t(isZh() ? 'eyeZh' : 'eyeVi')}</span>
+      <img class="hero-logo old-only" src="logo.svg?v=1" alt="Cầu · 桥" width="268" height="128"><img class="hero-logo sv-only" src="logo-sv.svg?v=1" alt="Cầu · 桥" width="268" height="110">
+      <span class="eyebrow"><span class="sv-deco sv-seal" aria-hidden="true">学</span>${t(isZh() ? 'eyeZh' : 'eyeVi')}</span>
       <h1>${t(isZh() ? 'heroZh' : 'heroVi')}</h1>
       <p class="lead">${t(isZh() ? 'leadZh' : 'leadVi')}</p>
       <div class="cta"><a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#sounds">${t('sounds')}</a></div>
@@ -657,14 +659,14 @@ function vHome(main) {
   </div></section>
   <section class="tile parch"><div class="wrap">
     <div class="head"><div><span class="eyebrow">${t('featE')}</span><h2>${t('featT')}</h2></div></div>
-    <div class="feats">${[['lessons', '📘', 'f1'], ['practice', '🧩', 'f2'], ['sounds', '🎙️', 'f3'], ['translate', '✍️', 'f4'], ['shadow', '🗣️', 'f5'], ['sing', '🎵', 'f6'], ['class', '👩‍🏫', 'f7'], ['words', isZh() ? '字' : 'Aa', 'f8']]
-      .map(([k, g, f]) => `<a class="feat" href="#${k}"><span class="fg">${g}</span><h3>${t(k)}</h3><p>${t(f)}</p><span class="go">${t('open')} ›</span></a>`).join('')}</div>
+    <div class="feats">${[['lessons', '📘', 'f1', '课'], ['practice', '🧩', 'f2', '练'], ['sounds', '🎙️', 'f3', '音'], ['translate', '✍️', 'f4', '译'], ['shadow', '🗣️', 'f5', '影'], ['sing', '🎵', 'f6', '歌'], ['class', '👩‍🏫', 'f7', '师'], ['words', isZh() ? '字' : 'Aa', 'f8', '词']]
+      .map(([k, g, f, h]) => `<a class="feat" href="#${k}"><span class="fg"><span class="fe">${g}</span><span class="fh han" aria-hidden="true">${h}</span></span><h3>${t(k)}</h3><p>${t(f)}</p><span class="go">${t('open')} ›</span></a>`).join('')}</div>
   </div></section>
   <section class="tile light"><div class="wrap">
     <div class="head"><div><span class="eyebrow">${t('stepE')}</span><h2>${t('stepT')}</h2></div></div>
     <div class="steps">${['s1', 's2', 's3', 's4'].map((k, i) => `<div class="step"><span class="sn">${i + 1}</span><h3>${t(k + 'T')}</h3><p>${t(k + 'P')}</p></div>`).join('')}</div>
   </div></section>
-  <section class="tile dark"><div class="wrap">
+  <section class="tile dark">${SV_CRANES}<div class="wrap">
     <div class="head"><div><h2>${t('bridgeT')}</h2><p class="lead" style="margin-top:12px">${t('bridgeP')}</p></div></div>
     <div class="bridge">${hvPairs.map(x => `<div><span class="han">${esc(x.zh)}</span><span class="hv">${esc(x.hv)}</span><span class="m">${esc(x.py)} · ${esc(S.ui === 'en' ? x.en : x.vi)}</span></div>`).join('')}</div>
     <h3 style="margin:48px 0 16px">${t('ffT')}</h3>
@@ -686,7 +688,7 @@ function vHome(main) {
     <div class="head"><h2>${t('faqT')}</h2></div>
     <div class="faq">${['q1', 'q2', 'q3', 'q4', 'q5'].map(k => `<details><summary>${t(k)}</summary><p>${t(k + 'a')}</p></details>`).join('')}</div>
   </div></section>
-  <section class="tile light"><div class="wrap endcta"><img src="logo.svg?v=1" alt="" width="200" height="96"><h2>${t('endT')}</h2><div class="cta"><a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#translate">${t('translate')}</a></div></div></section>`;
+  <section class="tile light"><div class="wrap endcta"><p class="sv-deco sv-couplet l han" aria-hidden="true">学海无涯苦作舟</p><img class="old-only" src="logo.svg?v=1" alt="" width="200" height="96"><img class="sv-only" src="logo-sv-dark.svg?v=1" alt="" width="200" height="82" style="justify-self:center"><p class="sv-deco sv-motto han" lang="zh">千里之行，始于足下</p><h2>${t('endT')}</h2><div class="cta"><a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#translate">${t('translate')}</a></div><p class="sv-deco sv-couplet r han" aria-hidden="true">书山有路勤为径</p></div></section>`;
   /* mỗi phiên làm việc một bộ mới; bấm "Đổi bộ khác" để xem tiếp */
   const sess = k => { try { let v = sessionStorage.getItem(k); if (v == null) { v = String(Math.random() * 1e9 | 0); sessionStorage.setItem(k, v); } return +v; } catch { return Date.now(); } };
   const seeded = (arr, seed) => { let x = seed || 1; const r = () => (x = (x * 16807) % 2147483647) / 2147483647; const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
