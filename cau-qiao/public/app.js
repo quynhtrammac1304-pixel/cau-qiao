@@ -637,7 +637,7 @@ function vHome(main) {
   main.innerHTML = `
   <section class="tile parch herot">${SV_LANT}<i class="sv-deco sv-cloud" aria-hidden="true" style="left:-30px;bottom:40px;width:200px;opacity:.35"></i><div class="wrap hero">
     <div>
-      <img class="hero-logo old-only" src="logo.svg?v=1" alt="Cầu · 桥" width="268" height="128"><img class="hero-logo sv-only" src="logo-sv.svg?v=1" alt="Cầu · 桥" width="268" height="110">
+      <img class="hero-logo old-only" src="logo.svg?v=1" alt="Cầu · 桥" width="268" height="128"><img class="hero-logo sv-only" src="logo-sv.svg?v=2" alt="Cầu · 桥" width="242" height="110">
       <span class="eyebrow"><span class="sv-deco sv-seal" aria-hidden="true">学</span>${t(isZh() ? 'eyeZh' : 'eyeVi')}</span>
       <h1>${t(isZh() ? 'heroZh' : 'heroVi')}</h1>
       <p class="lead">${t(isZh() ? 'leadZh' : 'leadVi')}</p>
@@ -688,7 +688,7 @@ function vHome(main) {
     <div class="head"><h2>${t('faqT')}</h2></div>
     <div class="faq">${['q1', 'q2', 'q3', 'q4', 'q5'].map(k => `<details><summary>${t(k)}</summary><p>${t(k + 'a')}</p></details>`).join('')}</div>
   </div></section>
-  <section class="tile light"><div class="wrap endcta"><p class="sv-deco sv-couplet l han" aria-hidden="true">学海无涯苦作舟</p><img class="old-only" src="logo.svg?v=1" alt="" width="200" height="96"><img class="sv-only" src="logo-sv-dark.svg?v=1" alt="" width="200" height="82" style="justify-self:center"><p class="sv-deco sv-motto han" lang="zh">千里之行，始于足下</p><h2>${t('endT')}</h2><div class="cta"><a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#translate">${t('translate')}</a></div><p class="sv-deco sv-couplet r han" aria-hidden="true">书山有路勤为径</p></div></section>`;
+  <section class="tile light"><div class="wrap endcta"><p class="sv-deco sv-couplet l han" aria-hidden="true">学海无涯苦作舟</p><img class="old-only" src="logo.svg?v=1" alt="" width="200" height="96"><img class="sv-only" src="logo-sv-dark.svg?v=2" alt="" width="200" height="91" style="justify-self:center"><p class="sv-deco sv-motto han" lang="zh">千里之行，始于足下</p><h2>${t('endT')}</h2><div class="cta"><a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#translate">${t('translate')}</a></div><p class="sv-deco sv-couplet r han" aria-hidden="true">书山有路勤为径</p></div></section>`;
   /* mỗi phiên làm việc một bộ mới; bấm "Đổi bộ khác" để xem tiếp */
   const sess = k => { try { let v = sessionStorage.getItem(k); if (v == null) { v = String(Math.random() * 1e9 | 0); sessionStorage.setItem(k, v); } return +v; } catch { return Date.now(); } };
   const seeded = (arr, seed) => { let x = seed || 1; const r = () => (x = (x * 16807) % 2147483647) / 2147483647; const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
