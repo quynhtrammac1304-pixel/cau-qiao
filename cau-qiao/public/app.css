@@ -765,3 +765,23 @@ a.excard:hover{transform:translateY(-2px)}.excard.soon{opacity:.6;box-shadow:non
 .exbars{display:flex;gap:18px;align-items:flex-end;height:180px;padding-top:18px}.exyr{flex:1;display:grid;gap:6px;height:100%;grid-template-rows:1fr auto;text-align:center}
 .excol{display:flex;gap:4px;align-items:flex-end;justify-content:center;height:100%}.excol span{width:24px;border-radius:6px 6px 0 0;position:relative}.excol b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600}
 .s0{background:#f5a9bf}.s1{background:#7fb8e6}
+
+/* Tài liệu của tôi */
+.mb-add{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 28px}
+.mb-add label{cursor:pointer}
+.mb-g{margin-top:36px}.mb-g h3{margin:20px 0 10px}
+.mb-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.mb-doc{display:grid;gap:4px;text-align:left;border:1px solid var(--hair);background:var(--canvas);border-radius:var(--r-lg);padding:14px 16px;min-height:44px;color:var(--ink)}
+.mb-doc b{font-size:12px;letter-spacing:.08em;color:var(--blue)}.mb-doc small{color:var(--muted)}
+.mb-les{display:grid;gap:8px}
+.mb-l{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mb-ln{min-width:64px;font-weight:700;font-size:15px}
+.chip-a{border:1px solid var(--hair);background:var(--canvas);color:var(--ink);border-radius:var(--r-sm);padding:6px 12px;min-height:40px;font-size:14px}
+.chip-a:active{transform:scale(.97)}
+.mb-player{position:sticky;bottom:12px;z-index:30;margin-top:24px}
+.mb-pl{background:var(--canvas);border-radius:var(--r-lg);box-shadow:0 18px 40px -16px rgba(0,0,0,.35);padding:16px;display:grid;gap:12px;border:1px solid var(--hair)}
+.mb-pt{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mb-pl audio,.mb-pl video{width:100%}.mb-pl video{max-height:60vh;background:#000;border-radius:var(--r-md)}
+.mb-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mb-ctl [aria-pressed=true]{background:var(--blue);color:#fff}
+.exg{ruby-position:over;text-decoration:underline dotted 1px;text-underline-offset:4px;cursor:help}.exg rt{font-size:.5em;color:var(--muted);letter-spacing:0}

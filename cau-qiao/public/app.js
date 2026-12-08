@@ -123,7 +123,8 @@ const L = {
   singP: ['Dán link bài muốn học (YouTube, TikTok, Spotify…), hoặc gõ tên bài, hoặc dán một đoạn lời. Web tự tìm lời, chạy chữ kèm pinyin và dịch nghĩa từ mới.', '粘贴想学的歌曲链接（YouTube、抖音/TikTok、Spotify……），或输入歌名、一段歌词。网站会自动找歌词，同步显示拼音并翻译生词。', 'Paste a song link, a title or a few lines; the site finds the lyrics, shows pinyin in sync and translates new words.'],
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
-  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'], exam: ['Thi thử', '模拟考试', 'Mock test'], examP: ['Đề thi thử HSK theo cấu trúc HSK 3.0, có bài nghe, chấm điểm từng phần.', '按 HSK 3.0 结构编写的模拟试卷，含听力，分项评分。', 'HSK 3.0-style mock tests with listening.'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
+  seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'],
+  mybooks: ['Tài liệu của tôi', '我的资料', 'My materials'], exam: ['Thi thử', '模拟考试', 'Mock test'], examP: ['Đề thi thử HSK theo cấu trúc HSK 3.0, có bài nghe, chấm điểm từng phần.', '按 HSK 3.0 结构编写的模拟试卷，含听力，分项评分。', 'HSK 3.0-style mock tests with listening.'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
   pathE: ['Lộ trình', '学习路线', 'Path'], pathT: ['Đi từng bước, từ âm đầu tiên đến cao cấp', '一步一步，从第一个音到高级', 'Step by step'], pathP: ['Mỗi cấp có bài học, từ vựng, ngữ pháp và bài tập về nhà. Cấp cao có đoạn văn theo chủ đề để dịch và shadowing.', '每一级都有课文、词汇、语法和作业；高级有主题文章，可以笔译和跟读。', 'Lessons, words, grammar and homework at every level.'],
   featE: ['Học gì ở Cầu · 桥', '在 Cầu · 桥 学什么', 'What you get'], featT: ['Mọi kỹ năng trong một nơi', '所有技能，一个地方', 'Every skill in one place'],
   f1: ['Giáo trình theo cấp, mỗi bài có từ vựng, mẫu câu, ngữ pháp so sánh Việt–Trung và bài tập về nhà nhiều dạng.', '按级别的课程，每课有词汇、句型、中越对比语法和多种作业。', 'Graded lessons with homework.'], f2: ['Thẻ nhớ lặp lại ngắt quãng, nghe – chọn – điền – sắp xếp câu, ôn đúng từ sắp quên.', '间隔重复卡片，听、选、填、排序，复习快忘的词。', 'Spaced review.'],
@@ -232,13 +233,28 @@ const V = VOCAB_RAW.trim().split('\n').map(l => { const [zh, py, vi, en, hv, lv,
     V.push({ id: zh, zh, py, vi, en: vi, hv, lv: +lv, topic: 'hsk', pic: '', ext: true });
   }
 })();
+/* HSK 3.0 chính thức (hsk30.js): gắn cấp chuẩn cho từ có sẵn (w.hsk) và thêm các từ cấp 1–3 còn thiếu. Chỉ dùng cho khóa tiếng Trung. */
+(() => {
+  if (!window.HSK30_OFFICIAL) return;
+  const lvOf = {}; for (const [lv, txt] of Object.entries(HSK30_OFFICIAL)) for (const w of txt.split(' ')) if (w && !lvOf[w]) lvOf[w] = +lv;
+  const hvChar = {}; for (const w of V) { const h = (w.hv || '').trim().split(/\s+/); if (h.length === [...w.zh].length) [...w.zh].forEach((c, i) => hvChar[c] ||= h[i]); }
+  const have = new Set(V.map(w => w.zh));
+  for (const [lv, txt] of Object.entries(window.HSK30_ADD || {})) for (const l of txt.trim().split('\n')) {
+    const [zh, py, vi] = l.split('|'); if (!zh || have.has(zh)) continue; have.add(zh);
+    const hv = [...zh].every(c => hvChar[c]) ? [...zh].map(c => hvChar[c]).join(' ') : '';
+    V.push({ id: zh, zh, py, vi, en: vi, hv, lv: +lv, topic: 'hsk', pic: '', ext: true });
+  }
+  for (const w of V) { const h = lvOf[w.zh]; if (h) w.hsk = h; }
+})();
+/* cấp của từ: khóa tiếng Trung theo HSK 3.0 chính thức (cấp 4 trở lên gộp vào 4), khóa tiếng Việt giữ cấp riêng */
+const wLv = w => S.mode === 'zh' && w.hsk ? Math.min(w.hsk, 4) : w.lv;
 const VV = () => S.mode === 'zh' ? V : V.filter(w => !w.ext);
 const isZh = () => S.mode === 'zh';
 const LANG = () => isZh() ? 'zh-CN' : 'vi-VN';
 const wText = w => isZh() ? w.zh : w.vi;
 const gloss = w => isZh() ? (S.ui === 'en' ? w.en : w.vi) : (S.ui === 'en' ? w.en : w.zh);
 const showEn = () => S.en && S.ui !== 'en';
-const levelPool = () => LP || (S.lv === 'all' ? VV() : VV().filter(w => w.lv === +S.lv));
+const levelPool = () => LP || (S.lv === 'all' ? VV() : VV().filter(w => wLv(w) === +S.lv));
 
 /* ---------- text rendering ---------- */
 const pyAll = s => { try { return pinyinPro.pinyin(s, { type: 'all', toneSandhi: true }); } catch { return [...s].map(c => ({ origin: c, pinyin: '', num: 0, isZh: false })); } };
@@ -272,14 +288,14 @@ async function pickClip(dirs, k, rate) { for (const d of dirs) { const idx = awa
 const viIndex = () => loadIdx('vi');
 const viNorm = s => String(s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').replace(/^[\s.,!?…;:"“”'()\-–—]+|[\s.,!?…;:"“”'()\-–—]+$/g, '');
 const sha1 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 10);
-/* giọng tiếng Trung tạo sẵn (Kokoro-82M v1.1-zh, Apache-2.0) */
+/* giọng tiếng Trung tạo sẵn: bản 3 Matcha (dữ liệu Baker, phi thương mại); thiếu thì dùng Kokoro bản 2/1 */
 let zhIdx = null;
 const zhIndex = () => zhIdx ||= fetch('tts/zh/index.json').then(r => r.ok ? r.json() : []).then(a => new Set(a)).catch(() => new Set());
 const zhNorm = s => String(s || '').normalize('NFC').replace(/\s+/g, '').replace(/^[，。！？、：；,.!?:;"“”'（）()…\-–—]+|[，。！？、：；,.!?:;"“”'（）()…\-–—]+$/g, '');
-async function zhClip(text, rate = 1) { return pickClip(['zh2', 'zh'], await sha1(zhNorm(text)), rate); }
+async function zhClip(text, rate = 1) { return pickClip(['zh3', 'zh2', 'zh'], await sha1(zhNorm(text)), rate); }
 async function viClips(text, whole, rate = 1) {
   const idx = await viIndex(), k = await sha1(viNorm(text));
-  const hit = await pickClip(['vi2', 'vi'], k, rate); if (hit) return hit;
+  const hit = await pickClip(['vi3', 'vi2', 'vi'], k, rate); if (hit) return hit;
   if (whole) return null; clipIsSlow = false;
   const parts = viNorm(text).split(/[^a-zà-ỹđ]+/).filter(Boolean); const out = [];
   for (const w of parts) { const kk = await sha1(w); if (!idx.has(kk)) return null; out.push(`tts/vi/${kk}.mp3`); }
@@ -568,6 +584,7 @@ const writerOpts = (extra = {}) => ({ width: 300, height: 300, padding: 18, show
 /* ---------- nav ---------- */
 const tabL = k => t(L[k + 'Tab'] ? k + 'Tab' : k);
 const ROUTES = ['home', 'lessons', 'class', 'sounds', 'words', 'practice', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'];
+if (document.documentElement.dataset.owner) ROUTES.push('mybooks');
 function paintNav() {
   const r = route();
   $('#snav').innerHTML = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('') + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
@@ -612,7 +629,7 @@ function stopAll() { stopSpeak(); cleanup.forEach(f => { try { f(); } catch {} }
 function render() {
   stopAll(); paintNav();
   const main = $('#main'); const r = route();
-  ({ home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, translate: vTranslate, exam: m => window.vExam ? window.vExam(m) : (m.innerHTML = ''), class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
+  ({ mybooks: m => window.vMyBooks ? window.vMyBooks(m) : vHome(m), home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, translate: vTranslate, exam: m => window.vExam ? window.vExam(m) : (m.innerHTML = ''), class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
   const first = main.querySelector('h1'); document.title = (r === 'home' ? '' : t(r) + ' · ') + 'Cầu · 桥';
   if (first && r !== 'home') first.setAttribute('tabindex', '-1');
 }
@@ -1964,7 +1981,7 @@ function vProgress(main) {
   main.innerHTML = `<div class="page wrap"><div class="page-head"><h1>${t('progress')}</h1><p>${t('progressP')}</p></div>
     <div class="stats"><div class="stat"><b>${S.xp}</b><span>${t('xpTotal')}</span></div><div class="stat"><b>${S.streak}</b><span>${t('streak')}</span></div><div class="stat"><b>${dueWords(V).length}</b><span>${t('due')}</span></div><div class="stat"><b>${learned(V).length}</b><span>${t('learned')}</span></div></div>
     <div class="split" style="margin-top:16px"><div class="card"><h3>${t('last7')}</h3><div class="week">${week.map(k => `<div><span>${S.log[k] || 0}</span><i style="height:${(S.log[k] || 0) / mx * 120}px"></i><span>${dayLabel(k)}</span></div>`).join('')}</div></div>
-    <div class="card"><h3 style="margin-bottom:16px">${t('byLevel')}</h3><div class="lv">${[1, 2, 3].map(l => { const all = VV().filter(w => w.lv === l), k = learned(all).length; return `<div><span>${t('level')} ${l}</span><span class="track"><i style="width:${k / all.length * 100}%"></i></span><em>${k}/${all.length}</em></div>`; }).join('')}</div>
+    <div class="card"><h3 style="margin-bottom:16px">${t('byLevel')}</h3><div class="lv">${[1, 2, 3].map(l => { const all = VV().filter(w => wLv(w) === l), k = learned(all).length; return `<div><span>${t('level')} ${l}</span><span class="track"><i style="width:${k / all.length * 100}%"></i></span><em>${k}/${all.length}</em></div>`; }).join('')}</div>
     <button class="btn soft" id="rst" style="margin-top:24px">${t('reset')}</button></div></div></div>`;
   let armed = false;
   $('#rst').onclick = () => { if (!armed) { armed = true; toast(t('resetQ')); return; } Object.assign(S, { xp: 0, streak: 0, last: 0, log: {}, srs: {} }); save(); render(); };

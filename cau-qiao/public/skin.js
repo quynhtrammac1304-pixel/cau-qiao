@@ -24,6 +24,7 @@
   if (isOwner()) { const q = qs.get('skin'); if (q && SKINS.some(s => s.id === q)) ls.set('cq-skin', q); skin = ls.get('cq-skin') || 'sonvang'; if (!SKINS.some(s => s.id === skin)) skin = 'sonvang'; }
   const root = document.documentElement;
   root.dataset.skin = skin;
+  if (isOwner()) root.dataset.owner = '1';
   const font = href => { const f = document.createElement('link'); f.rel = 'stylesheet'; f.href = href; document.head.append(f); };
   if (skin === 'sonvang') {
     font('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Noto+Serif+SC:wght@500;700;900&display=swap');

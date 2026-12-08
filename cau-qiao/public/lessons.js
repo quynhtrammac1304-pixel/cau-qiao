@@ -283,6 +283,12 @@ const L = [
 你看一下。|Bạn xem thử.` },
     { p: 'Chủ ngữ + 个子 / 眼睛 … + tính từ', vi: 'Miêu tả người: bộ phận + tính từ.', ex: `她眼睛很大。|Mắt cô ấy to.
 他个子不高。|Anh ấy không cao.` },
+    { p: '是 … 的 (nhấn mạnh thời gian, nơi chốn, cách thức)', vi: 'Việc đã xảy ra rồi, muốn nói rõ xảy ra KHI NÀO, Ở ĐÂU, BẰNG CÁCH NÀO thì kẹp phần đó giữa 是 và 的. 是 có thể lược.', cmp: 'Tiếng Việt chỉ cần "đấy/thế"; tiếng Trung bắt buộc khung 是…的 khi hỏi chi tiết việc đã xong.', hsk3: 1, ex: `你是什么时候来的？|Bạn đến lúc nào thế?
+我是坐飞机来的。|Tôi đến bằng máy bay.
+他是在北京出生的。|Anh ấy sinh ra ở Bắc Kinh.` },
+    { p: '请 / 让 / 叫 + người + động từ (câu kiêm ngữ)', vi: 'Người ở giữa vừa là tân ngữ của 请/让/叫, vừa là chủ ngữ của động từ sau: mời/bảo ai làm gì.', hsk3: 1, ex: `她请我们吃饭。|Cô ấy mời chúng tôi ăn cơm.
+老师让我们读课文。|Thầy bảo chúng tôi đọc bài khóa.
+妈妈叫我早点儿回家。|Mẹ bảo tôi về nhà sớm.` },
   ] },
 { id: 'b2', lv: 2, t: 'Bài 2. So sánh', tz: '第二课 他比我高',
   goal: 'So sánh hơn với 比, so sánh nhất với 最. Màu sắc.',
@@ -297,6 +303,12 @@ const L = [
 飞机比火车快多了。|Máy bay nhanh hơn tàu hỏa nhiều.` },
     { p: '最 + tính từ / động từ tâm lý', vi: '"nhất".', cmp: 'Đứng trước tính từ, ngược tiếng Việt: "đẹp nhất" → 最漂亮.', ex: `她最漂亮。|Cô ấy đẹp nhất.
 我最喜欢夏天。|Tôi thích mùa hè nhất.` },
+    { p: 'A 比 B + 更 / 还 + tính từ', vi: 'Nhấn mạnh "còn … hơn". Dùng 更/还, không dùng 很/非常.', hsk3: 1, ex: `今天比昨天还冷。|Hôm nay còn lạnh hơn hôm qua.
+这本书比那本更有意思。|Quyển này còn hay hơn quyển kia.` },
+    { p: 'A 比 B + tính từ + số lượng', vi: 'Chênh lệch cụ thể đứng sau tính từ.', cmp: 'Ngược tiếng Việt: "lớn hơn hai tuổi" → 大两岁, không nói 两岁大.', hsk3: 1, ex: `我比他大两岁。|Tôi lớn hơn anh ấy hai tuổi.
+这件比那件贵五十块。|Cái này đắt hơn cái kia năm mươi tệ.` },
+    { p: 'A 没有 B (这么/那么) + tính từ', vi: 'So sánh kém: "A không … bằng B".', hsk3: 1, ex: `我没有他高。|Tôi không cao bằng anh ấy.
+北京没有哈尔滨那么冷。|Bắc Kinh không lạnh bằng Cáp Nhĩ Tân.` },
   ] },
 { id: 'b3', lv: 2, t: 'Bài 3. Hỏi đường', tz: '第三课 去车站怎么走？', talk: 'way',
   goal: 'Hỏi và chỉ đường. Dùng 离, 从…到, 往.',
@@ -313,6 +325,10 @@ const L = [
 从北京到上海|từ Bắc Kinh đến Thượng Hải` },
     { p: '往 + phương hướng + động từ', vi: 'Đi về hướng nào.', ex: `往左走|rẽ trái
 往前开|lái thẳng về phía trước` },
+    { p: 'Động từ / cụm chủ-vị + 的 + danh từ (định ngữ dài)', vi: 'Cụm làm định ngữ đặt TRƯỚC danh từ, nối bằng 的.', cmp: 'Tiếng Việt định ngữ đứng sau ("sách tôi mua"), tiếng Trung đứng trước: 我买的书.', hsk3: 1, ex: `我买的书在桌子上。|Sách tôi mua ở trên bàn.
+去北大的车在这儿。|Xe đi Bắc Đại ở đây.` },
+    { p: 'Số + 多 (số ước lượng)', vi: '"Hơn …": 多 đứng sau số tròn chục hoặc sau lượng từ.', hsk3: 1, ex: `二十多个人|hơn hai mươi người
+一个多小时|hơn một tiếng` },
   ] },
 { id: 'b4', lv: 2, t: 'Bài 4. Bạn đã từng đi Trung Quốc chưa?', tz: '第四课 你去过中国吗？', read: 'letter',
   goal: 'Kể trải nghiệm với 过, đếm số lần với 次, du lịch.',
@@ -343,6 +359,9 @@ const L = [
 他汉语说得很好。|Anh ấy nói tiếng Trung rất giỏi.` },
     { p: 'Kết quả: 懂 / 完 / 错', vi: 'Động từ + kết quả: 听懂 (nghe hiểu), 做完 (làm xong), 写错 (viết sai).', ex: `我听懂了。|Tôi nghe hiểu rồi.
 作业做完了吗？|Bài tập làm xong chưa?` },
+    { p: 'Lặp động từ: AA, A一A, ABAB', vi: 'Làm thử, làm một chút, giọng nhẹ nhàng. Âm lặp lại đọc thanh nhẹ.', hsk3: 1, ex: `你尝尝。|Bạn nếm thử xem.
+我想一想。|Để tôi nghĩ một chút.
+我们休息休息吧。|Chúng ta nghỉ một lát đi.` },
   ] },
 { id: 'b6', lv: 2, t: 'Bài 6. Vì sao?', tz: '第六课 为什么？',
   goal: 'Nói nguyên nhân – kết quả, nhượng bộ: 因为…所以, 虽然…但是.',
@@ -371,6 +390,8 @@ const L = [
 他笑着说。|Anh ấy vừa cười vừa nói.` },
     { p: 'Thời lượng sau động từ', vi: 'Làm bao lâu: động từ + thời lượng.', cmp: 'Giống tiếng Việt "chạy một tiếng".', ex: `我每天跑一个小时。|Mỗi ngày tôi chạy một tiếng.
 我们等了半个小时。|Chúng tôi đã đợi nửa tiếng.` },
+    { p: '一 … 就 …', vi: 'Hai việc nối tiếp ngay: "vừa … là …".', hsk3: 1, ex: `我一到家就给你打电话。|Tôi về đến nhà là gọi cho bạn ngay.
+他一听就懂了。|Anh ấy nghe một lần là hiểu.` },
   ] },
 { id: 'b8', lv: 2, t: 'Bài 8. Đi ra, đi vào', tz: '第八课 你进来吧',
   goal: 'Bổ ngữ xu hướng 来/去: đi vào, đi ra, đi lên, đi xuống, trở về.',
@@ -385,6 +406,11 @@ const L = [
 出去|đi ra (rời chỗ tôi)` },
     { p: 'Nơi chốn đặt giữa động từ và 来/去', vi: 'Có nơi chốn thì đặt trước 来/去.', ex: `他回家去了。|Anh ấy về nhà rồi.
 你进教室来吧。|Bạn vào lớp đi.` },
+    { p: 'Bổ ngữ xu hướng kép: 上来/下去/进来/出去/回来/起来…', vi: 'Động từ + 上/下/进/出/回/过/起 + 来/去: chỉ hướng chi tiết. Tân ngữ nơi chốn đặt trước 来/去.', hsk3: 1, ex: `他走进教室来了。|Anh ấy đi vào lớp.
+请把书拿出来。|Hãy lấy sách ra.
+大家都站起来了。|Mọi người đều đứng dậy.` },
+    { p: '都 … 了', vi: '"Đã … rồi" — nhấn mạnh muộn, nhiều hơn mong đợi.', hsk3: 1, ex: `都十二点了，快睡吧。|Đã mười hai giờ rồi, ngủ đi.
+你都二十岁了。|Bạn đã hai mươi tuổi rồi.` },
   ] },
 { id: 'b9', lv: 2, t: 'Bài 9. Mua sắm và ăn uống ngoài hàng', tz: '第九课 在商场', talk: 'food',
   goal: 'Mua quần áo, chọn đồ uống; lựa chọn với 还是 / 或者.',
@@ -399,6 +425,11 @@ const L = [
     { p: '或者 trong câu kể', vi: 'Câu khẳng định: "hoặc".', ex: `周末我看书或者看电影。|Cuối tuần tôi đọc sách hoặc xem phim.` },
     { p: 'Lượng từ hay gặp', vi: '条 (vật dài: quần, cá, đường), 件 (áo, việc), 块 (đồng hồ, miếng), 间 (phòng).', ex: `一条鱼|một con cá
 一间房间|một căn phòng` },
+    { p: 'Lặp tính từ: AA, AABB', vi: 'Tăng mức độ, miêu tả sinh động; thường thêm 的.', hsk3: 1, ex: `她的眼睛大大的。|Mắt cô ấy to tròn.
+房间干干净净的。|Căn phòng sạch sẽ tinh tươm.` },
+    { p: '…什么的', vi: '"… vân vân": đặt cuối danh sách.', hsk3: 1, ex: `我买了苹果、香蕉什么的。|Tôi mua táo, chuối các thứ.` },
+    { p: 'Tính từ / cụm + 地 + động từ', vi: '地 nối trạng ngữ cách thức với động từ.', cmp: 'Phân biệt: 的 + danh từ, 地 + động từ, 得 + bổ ngữ — cả ba đều đọc de.', hsk3: 1, ex: `他高兴地说："太好了！"|Anh ấy vui vẻ nói: "Tuyệt quá!"
+我们慢慢地走吧。|Chúng ta đi từ từ thôi.` },
   ] },
 { id: 'b10', lv: 2, t: 'Bài 10. Sắp, đang, rồi', tz: '第十课 快要下雨了', talk: 'weather',
   goal: 'Nói việc sắp xảy ra: 快要…了, 要…了; ôn 已经…了; 就 và các từ thời tiết.',
@@ -412,6 +443,8 @@ const L = [
     { p: '快要 / 要 / 快 … 了', vi: 'Sắp xảy ra.', cmp: 'Có thời gian cụ thể thì chỉ dùng 要…了 (明天就要考试了), không dùng 快要.', ex: `快要到了。|Sắp đến rồi.
 明天就要考试了。|Ngày mai là thi rồi.` },
     { p: 'A 了 就 B', vi: 'Làm xong A là làm B ngay.', ex: `我吃了饭就走。|Ăn cơm xong là tôi đi.` },
+    { p: 'Câu vị ngữ chủ-vị', vi: 'Vị ngữ là một cụm chủ-vị nhỏ: "A thì B …".', hsk3: 1, ex: `他身体很好。|Anh ấy sức khỏe rất tốt.
+这个地方东西很便宜。|Chỗ này đồ rất rẻ.` },
   ] },
 { id: 'b11', lv: 2, t: 'Bài 11. Ôn tập cấp 2', tz: '第十一课 复习', read: 'day',
   goal: 'Kể lại một chuyến đi, một ngày đáng nhớ: dùng 过, 了, 得, 比, 因为…所以.',
@@ -424,6 +457,12 @@ const L = [
   g: [
     { p: 'Phân biệt 了 / 过 / 着', vi: '了: đã xong (một lần cụ thể). 过: đã từng trải qua. 着: trạng thái đang kéo dài.', ex: `我看了那个电影。|Tôi đã xem bộ phim đó.
 我看过那个电影。|Tôi đã từng xem bộ phim đó.` },
+    { p: 'Câu hai tân ngữ: 给/送/教/问 + người + vật', vi: 'Người đứng trước, vật đứng sau.', hsk3: 1, ex: `朋友送我一本书。|Bạn tặng tôi một quyển sách.
+王老师教我们汉语。|Thầy Vương dạy chúng tôi tiếng Hán.` },
+    { p: 'Câu tồn hiện: nơi chốn + 有 / động từ + 着 + vật', vi: 'Ở đâu có cái gì.', cmp: 'Nơi chốn đứng đầu câu, không cần giới từ 在.', hsk3: 1, ex: `桌子上放着一杯茶。|Trên bàn đặt một cốc trà.
+门口站着一个人。|Ở cửa có một người đứng.` },
+    { p: '多 (么) + tính từ + 啊', vi: 'Cảm thán "… biết bao!".', hsk3: 1, ex: `今天天气多好啊！|Hôm nay trời đẹp biết bao!
+一个人过年多没意思啊。|Ăn Tết một mình chán biết bao.` },
   ] },
 
 /* ================= CẤP 3 (HSK 3.0 cấp 3 · +500 từ) ================= */
@@ -469,6 +508,8 @@ const L = [
 我得走了。|Tôi phải đi rồi.` },
     { p: '会 … 的 (dự đoán)', vi: '会 còn nghĩa là "sẽ" (khả năng xảy ra), cuối câu thường có 的.', ex: `明天会下雨的。|Ngày mai sẽ mưa đấy.
 他会来的。|Anh ấy sẽ đến mà.` },
+    { p: '该 … 了', vi: '"Đến lúc phải … rồi".', hsk3: 1, ex: `十一点了，该睡觉了。|Mười một giờ rồi, đến giờ đi ngủ.
+该吃药了。|Đến giờ uống thuốc rồi.` },
   ] },
 { id: 'c4', lv: 3, t: 'Bài 4. Tàu xe, sân bay', tz: '第四课 我的飞机晚点了', talk: 'airport',
   goal: 'Đi tàu, máy bay, gặp sự cố. Câu bị động 被; 刚/刚才.',
@@ -510,6 +551,8 @@ const L = [
     { p: '不但 … 而且 …', vi: 'Không những … mà còn …', cmp: 'Giống tiếng Việt; nếu hai vế cùng chủ ngữ, chủ ngữ đứng trước 不但.', ex: `她不但会说汉语，而且会说英语。|Cô ấy không những biết tiếng Trung mà còn biết tiếng Anh.` },
     { p: 'Động từ + 给 + người', vi: 'Gửi/đưa cho ai.', ex: `发给我|gửi cho tôi
 送给妈妈|tặng mẹ` },
+    { p: '向 + người / phương hướng + động từ', vi: '"Về phía, với (ai)": 向老师请假, 向前走.', hsk3: 1, ex: `有问题可以向王经理请教。|Có vấn đề có thể hỏi giám đốc Vương.
+一直向前走就到了。|Cứ đi thẳng về phía trước là tới.` },
   ],
   note: [['Từ "bạn giả": 办法', '办法 bànfǎ = cách, cách giải quyết (không phải "biện pháp" mang tính chính thức). 没办法 = hết cách.']] },
 { id: 'c7', lv: 3, t: 'Bài 7. Học tập, thi cử', tz: '第七课 我要准备考试',
@@ -526,6 +569,8 @@ const L = [
     { p: '如果 … 就 … / 只要 … 就 …', vi: 'Nếu … thì …; Chỉ cần … là …', ex: `如果你有时间，就来吧。|Nếu bạn có thời gian thì đến nhé.
 只要你来，我就高兴。|Chỉ cần bạn đến là tôi vui.` },
     { p: 'Động từ + số + 遍', vi: '遍: một lượt từ đầu đến cuối (khác 次: một lần).', ex: `再说一遍|nói lại một lượt` },
+    { p: '只有 … 才 …', vi: 'Điều kiện duy nhất: "chỉ có … mới …". So sánh 只要 … 就 … (chỉ cần … là …).', hsk3: 1, ex: `只有多练习，才能说好汉语。|Chỉ có luyện nhiều mới nói tốt tiếng Hán.
+只要你来，我就高兴。|Chỉ cần bạn đến là tôi vui.` },
   ] },
 { id: 'c8', lv: 3, t: 'Bài 8. Ngân hàng, mua bán, dịch vụ', tz: '第八课 在银行', talk: 'bank',
   goal: 'Đổi tiền, thanh toán, đổi trả hàng. 除了…以外, 一共.',
@@ -540,6 +585,8 @@ const L = [
 除了他以外，我们都去了。|Ngoài anh ấy ra, chúng tôi đều đi.` },
     { p: 'Lượng từ: 双, 张, 种', vi: '双: đôi; 张: tờ, tấm, cái (vật phẳng: giấy, vé, bàn); 种: loại.', ex: `一双鞋|một đôi giày
 两张票|hai tấm vé` },
+    { p: '一 + lượng từ + danh từ + 也/都 + 不/没 …', vi: 'Phủ định hoàn toàn: "một … cũng không".', hsk3: 1, ex: `我一分钱也没有。|Tôi một xu cũng không có.
+她一件衣服都不想买。|Cô ấy một cái áo cũng không muốn mua.` },
   ] },
 { id: 'c9', lv: 3, t: 'Bài 9. Cảm xúc và tính cách', tz: '第九课 他是一个热情的人', read: 'rabbit',
   goal: 'Miêu tả tính cách, cảm xúc. 以为 và 认为; 好像; 是…的.',
@@ -554,6 +601,10 @@ const L = [
     { p: '对 … 感兴趣', vi: 'Có hứng thú với …', cmp: 'Trật tự khác tiếng Việt: "hứng thú với X" → 对X感兴趣.', ex: `我对音乐感兴趣。|Tôi có hứng thú với âm nhạc.` },
     { p: '是 … 的 (nhấn mạnh)', vi: 'Nhấn mạnh thời gian, nơi chốn, cách thức của việc đã xảy ra.', ex: `我是坐飞机来的。|Tôi đến bằng máy bay.
 你是什么时候来的？|Bạn đến lúc nào vậy?` },
+    { p: '不是 … 吗？ (câu hỏi tu từ)', vi: 'Dạng phủ định nhưng ý khẳng định; thể hiện ngạc nhiên, trách nhẹ hoặc nhắc lại.', hsk3: 1, ex: `你不是说今天不来吗？|Chẳng phải bạn nói hôm nay không đến sao?
+这不是你的书吗？|Đây chẳng phải sách của bạn sao?` },
+    { p: 'Động từ / tính từ + 什么 (啊)', vi: 'Gạt đi lo lắng của người khác: "… gì mà …".', hsk3: 1, ex: `怕什么啊，我们一起去。|Sợ gì chứ, chúng ta cùng đi.
+谢什么，这是我应该做的。|Cảm ơn gì chứ, đây là việc tôi nên làm.` },
   ] },
 { id: 'c10', lv: 3, t: 'Bài 10. Lễ tết, thói quen và cuộc sống', tz: '第十课 过节', read: 'pod1',
   goal: 'Kể về lễ tết, thói quen. 先…然后, 一…就, 为了.',
@@ -567,6 +618,7 @@ const L = [
     { p: '先 … 然后 …', vi: 'Trước tiên … sau đó …', ex: `先洗手，然后吃饭。|Rửa tay trước, sau đó ăn cơm.` },
     { p: '一 … 就 …', vi: 'Vừa … là … ngay.', ex: `他一下课就回家。|Anh ấy tan học là về nhà ngay.` },
     { p: '为了 + mục đích', vi: 'Để …, vì … (mục đích) — thường đứng đầu câu.', cmp: 'Khác 因为 (nguyên nhân).', ex: `为了健康，他每天跑步。|Vì sức khỏe, ngày nào anh ấy cũng chạy bộ.` },
+    { p: '… ，更 …', vi: 'Vế sau tăng thêm một mức: "… hơn nữa là …".', hsk3: 1, ex: `我喜欢中国菜，更喜欢越南菜。|Tôi thích món Trung, càng thích món Việt hơn.` },
   ] },
 { id: 'c11', lv: 3, t: 'Bài 11. Ôn tập cấp 3', tz: '第十一课 复习', read: 'pod2',
   goal: 'Tổng hợp: 把, 被, các kiểu so sánh, bổ ngữ khả năng, câu phức. Kể một câu chuyện ngắn.',

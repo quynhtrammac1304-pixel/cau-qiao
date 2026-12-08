@@ -49,7 +49,11 @@
     const key = (s, p, i) => `${s}.${p}.${i}`;
     let qn = 0; const NUM = {};
     E.sections.forEach((s, si) => s.parts.forEach((p, pi) => p.items.forEach((it, ii) => { NUM[key(si, pi, ii)] = ++qn; })));
-    const text = s => st.showPy ? ruby(s) : esc(s);
+    /* từ vượt cấp: hiện pinyin nhỏ phía trên + nghĩa khi rê chuột, như đề thật đánh dấu 超纲词 */
+    const GL = (window.EXAM_GLOSS || {})[E.id] || {}, GW = Object.keys(GL).sort((a, b) => b.length - a.length);
+    const GRE = GW.length ? new RegExp(GW.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g') : null;
+    const gloss = h => GRE ? h.replace(GRE, w => `<ruby class="exg" title="${esc(GL[w][1])}">${w}<rt>${esc(GL[w][0])}</rt></ruby>`) : h;
+    const text = s => st.showPy ? ruby(s) : gloss(esc(s));
     const intro = () => {
       main.innerHTML = `<div class="page wrap"><a class="btn soft sm" href="#exam">‹ ${T('Thi thử', '模拟考试')}</a>
         <div class="page-head" style="margin-top:14px"><h1>${esc(E.name)} · ${esc(E.set)}</h1><p>${E.total} ${T('câu', '题')} · ${E.sections.map(s => `${s.name} ${s.parts.reduce((a, p) => a + p.items.length, 0)} ${T('câu', '题')} / ${s.min} ${T('phút', '分钟')}`).join(' · ')}</p></div>
