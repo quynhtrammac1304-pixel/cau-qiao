@@ -1,1 +1,618 @@
-{"阿兰": ["Ālán", "Lan (tên người)"], "王明": ["Wáng Míng", "Vương Minh (tên người)"], "王大海": ["Wáng Dàhǎi", "Vương Đại Hải (tên người)"], "王": ["Wáng", "họ Vương"], "小王": ["Xiǎo Wáng", "Tiểu Vương"], "王老师": ["Wáng lǎoshī", "thầy Vương"], "河内": ["Hénèi", "Hà Nội"], "北京": ["Běijīng", "Bắc Kinh"], "上海": ["Shànghǎi", "Thượng Hải"], "哈尔滨": ["Hā'ěrbīn", "Cáp Nhĩ Tân"], "越南": ["Yuènán", "Việt Nam"], "越南人": ["Yuènánrén", "người Việt Nam"], "中国人": ["Zhōngguórén", "người Trung Quốc"], "谢": ["xiè", "cảm ơn"], "不谢": ["bú xiè", "không có gì"], "标兵": ["biāobīng", "binh sĩ (làm mẫu)"], "奔": ["bēn", "chạy (về phía)"], "北坡": ["běi pō", "sườn núi phía bắc"], "炮兵": ["pàobīng", "pháo binh"], "并排": ["bìngpái", "xếp hàng ngang"], "北边": ["běibian", "phía bắc"], "儿": ["ér", "(hậu tố) nhỏ, thân mật"], "月儿": ["yuèr", "mặt trăng"], "星儿": ["xīngr", "ngôi sao"], "弯弯": ["wānwān", "cong cong"], "闪闪": ["shǎnshǎn", "lấp lánh"], "喳喳喳": ["zhā zhā zhā", "chíp chíp (tiếng chim)"], "多练习": ["duō liànxí", "luyện tập nhiều"], "一杯": ["yì bēi", "một cốc"], "杯": ["bēi", "cốc, ly"], "哇": ["wā", "oa (cảm thán)"], "没": ["méi", "không, chưa"], "没来": ["méi lái", "không đến"], "首": ["shǒu", "bài (lượng từ cho bài hát)"], "自": ["zì", "tự"], "订": ["dìng", "đặt (trước)"], "衣": ["yī", "áo"], "试衣间": ["shìyījiān", "phòng thử đồ"], "旅游": ["lǚyóu", "du lịch"], "客气": ["kèqi", "khách sáo"], "别客气": ["bié kèqi", "đừng khách sáo"], "香": ["xiāng", "thơm"], "瓶": ["píng", "chai (lượng từ)"], "一瓶": ["yì píng", "một chai"], "更糟": ["gèng zāo", "tệ hơn"], "糟": ["zāo", "tệ, hỏng"], "箱子": ["xiāngzi", "cái thùng, vali"], "行李箱": ["xínglixiāng", "vali"], "绿": ["lǜ", "xanh lá"], "绿色": ["lǜsè", "màu xanh lá"], "圆": ["yuán", "tròn"], "讨论": ["tǎolùn", "thảo luận"], "成功": ["chénggōng", "thành công"], "人民币": ["rénmínbì", "nhân dân tệ"], "美元": ["měiyuán", "đô la Mỹ"], "现金": ["xiànjīn", "tiền mặt"], "春节": ["Chūnjié", "Tết Nguyên đán"], "拍": ["pāi", "chụp"], "原来": ["yuánlái", "hóa ra; vốn dĩ"], "约好": ["yuēhǎo", "hẹn trước"], "口语": ["kǒuyǔ", "khẩu ngữ, nói"], "语": ["yǔ", "lời, ngôn ngữ"], "职员": ["zhíyuán", "nhân viên"], "店员": ["diànyuán", "nhân viên cửa hàng"], "服务员": ["fúwùyuán", "nhân viên phục vụ"], "路人": ["lùrén", "người qua đường"], "同事": ["tóngshì", "đồng nghiệp"], "医生": ["yīshēng", "bác sĩ"], "经理": ["jīnglǐ", "giám đốc, quản lý"], "妈妈": ["māma", "mẹ"], "面条儿": ["miàntiáor", "mì sợi"], "画画儿": ["huà huàr", "vẽ tranh"], "聊天儿": ["liáotiānr", "trò chuyện"], "好好儿": ["hǎohāor", "cho tử tế, cho tốt"], "一点儿": ["yìdiǎnr", "một chút"], "有点儿": ["yǒudiǎnr", "hơi, có chút"], "好玩儿": ["hǎowánr", "vui, thú vị"], "玩儿": ["wánr", "chơi"], "男孩儿": ["nánháir", "bé trai"], "女孩儿": ["nǚháir", "bé gái"], "哪儿": ["nǎr", "đâu"], "这儿": ["zhèr", "đây, chỗ này"], "那儿": ["nàr", "đó, chỗ kia"], "一会儿": ["yíhuìr", "một lát"], "快点儿": ["kuài diǎnr", "nhanh lên"], "多穿点儿": ["duō chuān diǎnr", "mặc thêm chút"], "吃点儿": ["chī diǎnr", "ăn/uống chút"], "哪门课": ["nǎ mén kè", "môn học nào"], "门": ["mén", "cửa; môn (lượng từ)"], "检票口": ["jiǎnpiàokǒu", "cửa soát vé"], "坚持": ["jiānchí", "kiên trì"], "海边": ["hǎibiān", "bờ biển"], "花园": ["huāyuán", "vườn hoa"], "树上": ["shù shang", "trên cây"], "河上": ["hé shang", "trên sông"], "一万": ["yí wàn", "một vạn (10.000)"], "旅行": ["lǚxíng", "chuyến đi, du lịch"], "每天": ["měi tiān", "mỗi ngày"], "多大": ["duō dà", "bao nhiêu tuổi; to bao nhiêu"], "多长时间": ["duō cháng shíjiān", "bao lâu"], "地铁站": ["dìtiězhàn", "ga tàu điện ngầm"], "公交车站": ["gōngjiāochē zhàn", "trạm xe buýt"], "前边": ["qiánbian", "phía trước"], "后边": ["hòubian", "phía sau"], "里边": ["lǐbian", "bên trong"], "下边": ["xiàbian", "phía dưới"], "上边": ["shàngbian", "phía trên"], "找不到": ["zhǎo bu dào", "không tìm thấy"], "家里": ["jiā li", "trong nhà"], "楼下": ["lóu xià", "dưới nhà"], "看不懂": ["kàn bu dǒng", "đọc không hiểu"], "听不清楚": ["tīng bu qīngchu", "nghe không rõ"], "好起来": ["hǎo qilai", "khỏe lại"], "骑走": ["qí zǒu", "đạp (xe) đi mất"], "人人": ["rénrén", "mọi người, ai ai"], "点儿": ["diǎnr", "một chút"], "越来越": ["yuè lái yuè", "ngày càng"], "很多": ["hěn duō", "rất nhiều"], "上个月": ["shàng ge yuè", "tháng trước"], "下个月": ["xià ge yuè", "tháng sau"], "下个星期": ["xià ge xīngqī", "tuần sau"], "鸡肉": ["jīròu", "thịt gà"], "晴天": ["qíngtiān", "trời nắng"], "下雪": ["xià xuě", "tuyết rơi"], "刮风": ["guā fēng", "nổi gió"], "一天": ["yì tiān", "một ngày"], "一次": ["yí cì", "một lần"], "两次": ["liǎng cì", "hai lần"]}
+{
+"阿兰": [
+"Ālán",
+"Lan (tên người)"
+],
+"王明": [
+"Wáng Míng",
+"Vương Minh (tên người)"
+],
+"王大海": [
+"Wáng Dàhǎi",
+"Vương Đại Hải (tên người)"
+],
+"王": [
+"Wáng",
+"họ Vương"
+],
+"小王": [
+"Xiǎo Wáng",
+"Tiểu Vương"
+],
+"王老师": [
+"Wáng lǎoshī",
+"thầy Vương"
+],
+"河内": [
+"Hénèi",
+"Hà Nội"
+],
+"北京": [
+"Běijīng",
+"Bắc Kinh"
+],
+"上海": [
+"Shànghǎi",
+"Thượng Hải"
+],
+"哈尔滨": [
+"Hā'ěrbīn",
+"Cáp Nhĩ Tân"
+],
+"越南": [
+"Yuènán",
+"Việt Nam"
+],
+"越南人": [
+"Yuènánrén",
+"người Việt Nam"
+],
+"中国人": [
+"Zhōngguórén",
+"người Trung Quốc"
+],
+"谢": [
+"xiè",
+"cảm ơn"
+],
+"不谢": [
+"bú xiè",
+"không có gì"
+],
+"标兵": [
+"biāobīng",
+"binh sĩ (làm mẫu)"
+],
+"奔": [
+"bēn",
+"chạy (về phía)"
+],
+"北坡": [
+"běi pō",
+"sườn núi phía bắc"
+],
+"炮兵": [
+"pàobīng",
+"pháo binh"
+],
+"并排": [
+"bìngpái",
+"xếp hàng ngang"
+],
+"北边": [
+"běibian",
+"phía bắc"
+],
+"儿": [
+"ér",
+"(hậu tố) nhỏ, thân mật"
+],
+"月儿": [
+"yuèr",
+"mặt trăng"
+],
+"星儿": [
+"xīngr",
+"ngôi sao"
+],
+"弯弯": [
+"wānwān",
+"cong cong"
+],
+"闪闪": [
+"shǎnshǎn",
+"lấp lánh"
+],
+"喳喳喳": [
+"zhā zhā zhā",
+"chíp chíp (tiếng chim)"
+],
+"多练习": [
+"duō liànxí",
+"luyện tập nhiều"
+],
+"一杯": [
+"yì bēi",
+"một cốc"
+],
+"杯": [
+"bēi",
+"cốc, ly"
+],
+"哇": [
+"wā",
+"oa (cảm thán)"
+],
+"没": [
+"méi",
+"không, chưa"
+],
+"没来": [
+"méi lái",
+"không đến"
+],
+"首": [
+"shǒu",
+"bài (lượng từ cho bài hát)"
+],
+"自": [
+"zì",
+"tự"
+],
+"订": [
+"dìng",
+"đặt (trước)"
+],
+"衣": [
+"yī",
+"áo"
+],
+"试衣间": [
+"shìyījiān",
+"phòng thử đồ"
+],
+"旅游": [
+"lǚyóu",
+"du lịch"
+],
+"客气": [
+"kèqi",
+"khách sáo"
+],
+"别客气": [
+"bié kèqi",
+"đừng khách sáo"
+],
+"香": [
+"xiāng",
+"thơm"
+],
+"瓶": [
+"píng",
+"chai (lượng từ)"
+],
+"一瓶": [
+"yì píng",
+"một chai"
+],
+"更糟": [
+"gèng zāo",
+"tệ hơn"
+],
+"糟": [
+"zāo",
+"tệ, hỏng"
+],
+"箱子": [
+"xiāngzi",
+"cái thùng, vali"
+],
+"行李箱": [
+"xínglixiāng",
+"vali"
+],
+"绿": [
+"lǜ",
+"xanh lá"
+],
+"绿色": [
+"lǜsè",
+"màu xanh lá"
+],
+"圆": [
+"yuán",
+"tròn"
+],
+"讨论": [
+"tǎolùn",
+"thảo luận"
+],
+"成功": [
+"chénggōng",
+"thành công"
+],
+"人民币": [
+"rénmínbì",
+"nhân dân tệ"
+],
+"美元": [
+"měiyuán",
+"đô la Mỹ"
+],
+"现金": [
+"xiànjīn",
+"tiền mặt"
+],
+"春节": [
+"Chūnjié",
+"Tết Nguyên đán"
+],
+"拍": [
+"pāi",
+"chụp"
+],
+"原来": [
+"yuánlái",
+"hóa ra; vốn dĩ"
+],
+"约好": [
+"yuēhǎo",
+"hẹn trước"
+],
+"口语": [
+"kǒuyǔ",
+"khẩu ngữ, nói"
+],
+"语": [
+"yǔ",
+"lời, ngôn ngữ"
+],
+"职员": [
+"zhíyuán",
+"nhân viên"
+],
+"店员": [
+"diànyuán",
+"nhân viên cửa hàng"
+],
+"服务员": [
+"fúwùyuán",
+"nhân viên phục vụ"
+],
+"路人": [
+"lùrén",
+"người qua đường"
+],
+"同事": [
+"tóngshì",
+"đồng nghiệp"
+],
+"医生": [
+"yīshēng",
+"bác sĩ"
+],
+"经理": [
+"jīnglǐ",
+"giám đốc, quản lý"
+],
+"妈妈": [
+"māma",
+"mẹ"
+],
+"面条儿": [
+"miàntiáor",
+"mì sợi"
+],
+"画画儿": [
+"huà huàr",
+"vẽ tranh"
+],
+"聊天儿": [
+"liáotiānr",
+"trò chuyện"
+],
+"好好儿": [
+"hǎohāor",
+"cho tử tế, cho tốt"
+],
+"一点儿": [
+"yìdiǎnr",
+"một chút"
+],
+"有点儿": [
+"yǒudiǎnr",
+"hơi, có chút"
+],
+"好玩儿": [
+"hǎowánr",
+"vui, thú vị"
+],
+"玩儿": [
+"wánr",
+"chơi"
+],
+"男孩儿": [
+"nánháir",
+"bé trai"
+],
+"女孩儿": [
+"nǚháir",
+"bé gái"
+],
+"哪儿": [
+"nǎr",
+"đâu"
+],
+"这儿": [
+"zhèr",
+"đây, chỗ này"
+],
+"那儿": [
+"nàr",
+"đó, chỗ kia"
+],
+"一会儿": [
+"yíhuìr",
+"một lát"
+],
+"快点儿": [
+"kuài diǎnr",
+"nhanh lên"
+],
+"多穿点儿": [
+"duō chuān diǎnr",
+"mặc thêm chút"
+],
+"吃点儿": [
+"chī diǎnr",
+"ăn/uống chút"
+],
+"哪门课": [
+"nǎ mén kè",
+"môn học nào"
+],
+"门": [
+"mén",
+"cửa; môn (lượng từ)"
+],
+"检票口": [
+"jiǎnpiàokǒu",
+"cửa soát vé"
+],
+"坚持": [
+"jiānchí",
+"kiên trì"
+],
+"海边": [
+"hǎibiān",
+"bờ biển"
+],
+"花园": [
+"huāyuán",
+"vườn hoa"
+],
+"树上": [
+"shù shang",
+"trên cây"
+],
+"河上": [
+"hé shang",
+"trên sông"
+],
+"一万": [
+"yí wàn",
+"một vạn (10.000)"
+],
+"旅行": [
+"lǚxíng",
+"chuyến đi, du lịch"
+],
+"每天": [
+"měi tiān",
+"mỗi ngày"
+],
+"多大": [
+"duō dà",
+"bao nhiêu tuổi; to bao nhiêu"
+],
+"多长时间": [
+"duō cháng shíjiān",
+"bao lâu"
+],
+"地铁站": [
+"dìtiězhàn",
+"ga tàu điện ngầm"
+],
+"公交车站": [
+"gōngjiāochē zhàn",
+"trạm xe buýt"
+],
+"前边": [
+"qiánbian",
+"phía trước"
+],
+"后边": [
+"hòubian",
+"phía sau"
+],
+"里边": [
+"lǐbian",
+"bên trong"
+],
+"下边": [
+"xiàbian",
+"phía dưới"
+],
+"上边": [
+"shàngbian",
+"phía trên"
+],
+"找不到": [
+"zhǎo bu dào",
+"không tìm thấy"
+],
+"家里": [
+"jiā li",
+"trong nhà"
+],
+"楼下": [
+"lóu xià",
+"dưới nhà"
+],
+"看不懂": [
+"kàn bu dǒng",
+"đọc không hiểu"
+],
+"听不清楚": [
+"tīng bu qīngchu",
+"nghe không rõ"
+],
+"好起来": [
+"hǎo qilai",
+"khỏe lại"
+],
+"骑走": [
+"qí zǒu",
+"đạp (xe) đi mất"
+],
+"人人": [
+"rénrén",
+"mọi người, ai ai"
+],
+"点儿": [
+"diǎnr",
+"một chút"
+],
+"越来越": [
+"yuè lái yuè",
+"ngày càng"
+],
+"很多": [
+"hěn duō",
+"rất nhiều"
+],
+"上个月": [
+"shàng ge yuè",
+"tháng trước"
+],
+"下个月": [
+"xià ge yuè",
+"tháng sau"
+],
+"下个星期": [
+"xià ge xīngqī",
+"tuần sau"
+],
+"鸡肉": [
+"jīròu",
+"thịt gà"
+],
+"晴天": [
+"qíngtiān",
+"trời nắng"
+],
+"下雪": [
+"xià xuě",
+"tuyết rơi"
+],
+"刮风": [
+"guā fēng",
+"nổi gió"
+],
+"一天": [
+"yì tiān",
+"một ngày"
+],
+"一次": [
+"yí cì",
+"một lần"
+],
+"两次": [
+"liǎng cì",
+"hai lần"
+],
+"却": [
+"què",
+"nhưng, lại"
+],
+"回复": [
+"huífù",
+"trả lời"
+],
+"设": [
+"shè",
+"đặt, thiết lập"
+],
+"肯定": [
+"kěndìng",
+"chắc chắn"
+],
+"既": [
+"jì",
+"vừa"
+],
+"小李": [
+"Xiǎo Lǐ",
+"Tiểu Lý"
+],
+"四川": [
+"Sìchuān",
+"Tứ Xuyên"
+],
+"四川人": [
+"Sìchuānrén",
+"người Tứ Xuyên"
+],
+"湖南人": [
+"Húnánrén",
+"người Hồ Nam"
+],
+"麻婆豆腐": [
+"mápó dòufu",
+"đậu phụ Ma Bà"
+],
+"辣椒": [
+"làjiāo",
+"ớt"
+],
+"脸色": [
+"liǎnsè",
+"sắc mặt"
+],
+"陪": [
+"péi",
+"đi cùng, ở bên"
+],
+"恭喜": [
+"gōngxǐ",
+"chúc mừng"
+],
+"业务": [
+"yèwù",
+"nghiệp vụ"
+],
+"大胆": [
+"dàdǎn",
+"mạnh dạn"
+],
+"躺下": [
+"tǎngxia",
+"nằm xuống"
+],
+"有时候": [
+"yǒushíhou",
+"có lúc"
+],
+"健身房": [
+"jiànshēnfáng",
+"phòng tập"
+],
+"鼓起": [
+"gǔqǐ",
+"lấy (hết can đảm)"
+],
+"屋里": [
+"wūli",
+"trong nhà"
+],
+"冻梨": [
+"dònglí",
+"lê đông lạnh"
+],
+"不安全": [
+"bù ānquán",
+"không an toàn"
+],
+"一个": [
+"yí ge",
+"một (cái)"
+],
+"一张": [
+"yì zhāng",
+"một (tấm)"
+],
+"一本": [
+"yì běn",
+"một (quyển)"
+]
+}

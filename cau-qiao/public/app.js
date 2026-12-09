@@ -246,8 +246,8 @@ const V = VOCAB_RAW.trim().split('\n').map(l => { const [zh, py, vi, en, hv, lv,
   }
   for (const w of V) { const h = lvOf[w.zh]; if (h) w.hsk = h; }
 })();
-/* cấp của từ: khóa tiếng Trung theo HSK 3.0 chính thức (cấp 4 trở lên gộp vào 4), khóa tiếng Việt giữ cấp riêng */
-const wLv = w => S.mode === 'zh' && w.hsk ? Math.min(w.hsk, 4) : w.lv;
+/* cấp của từ: khóa tiếng Trung theo HSK 3.0 chính thức (cấp 1–4), khóa tiếng Việt giữ cấp riêng */
+const wLv = w => S.mode === 'zh' && w.hsk && w.hsk <= 4 ? w.hsk : w.lv;
 const VV = () => S.mode === 'zh' ? V : V.filter(w => !w.ext);
 const isZh = () => S.mode === 'zh';
 const LANG = () => isZh() ? 'zh-CN' : 'vi-VN';
@@ -834,7 +834,7 @@ function vWords(main) {
   main.innerHTML = `<div class="page wrap">
     <div class="page-head"><h1>${t('words')}</h1></div>
     <div class="filters"><input class="search" type="search" id="wq" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(q)}">
-      <div class="chips" id="lvChips">${['all', '1', '2', '3'].map(l => `<button data-l="${l}" aria-pressed="${S.lv == l}">${l === 'all' ? t('all') : t('level') + ' ' + l}</button>`).join('')}</div></div>
+      <div class="chips" id="lvChips">${['all', '1', '2', '3', ...(S.mode === 'zh' ? ['4'] : [])].map(l => `<button data-l="${l}" aria-pressed="${S.lv == l}">${l === 'all' ? t('all') : t('level') + ' ' + l}</button>`).join('')}</div></div>
     <div class="chips" id="tpChips" style="margin-bottom:24px"><button data-t="all" aria-pressed="true">${t('all')}</button>${topics.map(k => `<button data-t="${k}" aria-pressed="false">${tt('topic', k)}</button>`).join('')}</div>
     <div class="words" id="wgrid"></div></div>`;
   const grid = $('#wgrid');

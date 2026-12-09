@@ -1299,5 +1299,158 @@ window.HSK30_ADD = {
 组合|zǔhé|tổ hợp
 左右|zuǒyòu|khoảng; trái phải
 作品|zuòpǐn|tác phẩm
-作者|zuòzhě|tác giả`
+作者|zuòzhě|tác giả`,
+4: `申请|shēnqǐng|xin, nộp đơn
+奖学金|jiǎngxuéjīn|học bổng
+录取|lùqǔ|tuyển, trúng tuyển
+本科|běnkē|đại học (hệ chính quy)
+研究生|yánjiūshēng|nghiên cứu sinh, học viên cao học
+学分|xuéfēn|tín chỉ
+讲座|jiǎngzuò|buổi tọa đàm, bài giảng chuyên đề
+教授|jiàoshòu|giáo sư
+阶段|jiēduàn|giai đoạn
+期待|qīdài|mong đợi
+交际|jiāojì|giao tiếp
+口语|kǒuyǔ|khẩu ngữ, nói
+词汇|cíhuì|từ vựng
+论文|lùnwén|luận văn
+任何|rènhé|bất kỳ
+随着|suízhe|cùng với, theo đà
+中介|zhōngjiè|môi giới
+合同|hétóng|hợp đồng
+位置|wèizhì|vị trí
+距离|jùlí|khoảng cách
+阳台|yángtái|ban công
+暖气|nuǎnqì|lò sưởi
+装修|zhuāngxiū|sửa sang, trang trí nhà
+维修|wéixiū|sửa chữa, bảo trì
+设施|shèshī|cơ sở vật chất
+舒适|shūshì|dễ chịu, thoải mái
+居住|jūzhù|cư trú, sống
+楼梯|lóutī|cầu thang
+免费|miǎnfèi|miễn phí
+确认|quèrèn|xác nhận
+由于|yóuyú|do, bởi vì
+微信|wēixìn|WeChat
+网络|wǎngluò|mạng
+智能|zhìnéng|thông minh (thiết bị)
+下载|xiàzài|tải xuống
+登录|dēnglù|đăng nhập
+密码|mìmǎ|mật khẩu
+红包|hóngbāo|bao lì xì
+购物|gòuwù|mua sắm
+快递|kuàidì|chuyển phát nhanh
+汇率|huìlǜ|tỷ giá
+二手|èrshǒu|đồ cũ
+充电|chōngdiàn|sạc điện
+充电器|chōngdiànqì|cục sạc
+甚至|shènzhì|thậm chí
+于是|yúshì|thế là, vì thế
+不仅|bùjǐn|không chỉ
+热心|rèxīn|nhiệt tình
+招呼|zhāohū|chào hỏi; gọi
+转告|zhuǎngào|nhắn lại
+提醒|tíxǐng|nhắc nhở
+尽力|jìnlì|cố hết sức
+尽快|jǐnkuài|càng sớm càng tốt
+抓紧|zhuājǐn|tranh thủ
+临时|línshí|tạm thời, đột xuất
+布置|bùzhì|bày biện
+摆|bǎi|bày, đặt
+擦|cā|lau
+再说|zàishuō|hơn nữa; để sau hãy tính
+来得及|láidejí|kịp
+来不及|láibùjí|không kịp
+辣|là|cay
+酸|suān|chua
+咸|xián|mặn
+淡|dàn|nhạt
+浓|nóng|đậm, đặc
+讲究|jiǎngjiū|cầu kỳ, chú trọng
+小吃|xiǎochī|món ăn vặt
+海鲜|hǎixiān|hải sản
+豆腐|dòufǔ|đậu phụ
+盐|yán|muối
+套餐|tàocān|suất ăn, combo
+特价|tèjià|giá đặc biệt
+零食|língshí|đồ ăn vặt
+至少|zhìshǎo|ít nhất
+够|gòu|đủ
+各|gè|mỗi
+肚子|dǔzi|bụng
+恶心|ěxīn|buồn nôn
+打针|dǎzhēn|tiêm
+手术|shǒushù|phẫu thuật
+护士|hùshì|y tá
+内科|nèikē|khoa nội
+体检|tǐjiǎn|khám sức khỏe
+治疗|zhìliáo|điều trị
+呼吸|hūxī|hô hấp, thở
+药物|yàowù|thuốc men
+缓解|huǎnjiě|làm dịu, giảm bớt
+难免|nánmiǎn|khó tránh khỏi
+厉害|lìhài|lợi hại; dữ dội
+偶尔|ǒu'ěr|thỉnh thoảng
+企业|qǐyè|doanh nghiệp
+培训|péixùn|đào tạo
+面试|miànshì|phỏng vấn
+简历|jiǎnlì|sơ yếu lý lịch
+效率|xiàolǜ|hiệu suất
+承担|chéngdān|đảm nhận, gánh vác
+待遇|dàiyù|đãi ngộ
+奖金|jiǎngjīn|tiền thưởng
+加班|jiābān|tăng ca
+发挥|fāhuī|phát huy
+积累|jīlěi|tích lũy
+技巧|jìqiǎo|kỹ năng, mẹo
+熟练|shúliàn|thành thạo
+善于|shànyú|giỏi về
+既然|jìrán|đã … thì
+放松|fàngsōng|thư giãn
+健身|jiànshēn|tập thể hình
+无聊|wúliáo|buồn chán
+业余|yèyú|nghiệp dư; ngoài giờ
+乐趣|lèqù|niềm vui
+痛快|tòngkuài|sảng khoái
+登山|dēngshān|leo núi
+逛|guàng|dạo, đi dạo
+聚会|jùhuì|tụ họp, buổi họp mặt
+睡着|shuìzháo|ngủ thiếp đi
+闹钟|nàozhōng|đồng hồ báo thức
+精力|jīnglì|sức lực, tinh lực
+否则|fǒuzé|nếu không thì
+不管|bùguǎn|bất kể
+遇见|yùjiàn|gặp gỡ
+约会|yuēhuì|hẹn hò
+梦想|mèngxiǎng|ước mơ
+想念|xiǎngniàn|nhớ nhung
+微笑|wēixiào|mỉm cười
+善良|shànliáng|lương thiện
+勇气|yǒngqì|dũng khí
+婚礼|hūnlǐ|đám cưới
+新郎|xīnláng|chú rể
+新娘|xīnniáng|cô dâu
+夫妻|fūqī|vợ chồng
+默默|mòmo|lặng lẽ
+青春|qīngchūn|tuổi xuân
+怀念|huáiniàn|hoài niệm
+祝福|zhùfú|chúc phúc
+尽管|jǐnguǎn|mặc dù
+此|cǐ|này, đây
+从来|cónglái|xưa nay, từ trước đến giờ
+寒冷|hánlěng|giá lạnh
+季节|jìjié|mùa
+冬季|dōngjì|mùa đông
+降温|jiàngwēn|giảm nhiệt độ
+冰雪|bīngxuě|băng tuyết
+围巾|wéijīn|khăn quàng
+手套|shǒutào|găng tay
+外套|wàitào|áo khoác
+毛衣|máoyī|áo len
+帽子|màozi|mũ
+风俗|fēngsú|phong tục
+传统|chuántǒng|truyền thống
+而|ér|mà, còn
+再次|zàicì|một lần nữa
+有的是|yǒudeshì|có rất nhiều`
 };
