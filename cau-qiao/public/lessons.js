@@ -479,6 +479,8 @@ const L = [
 请把门关上。|Hãy đóng cửa lại.` },
     { p: 'Bổ ngữ kết quả: 干净 / 好 / 上 / 在', vi: 'Động từ + kết quả của hành động.', ex: `洗干净|giặt sạch
 写好了|viết xong rồi` },
+    { p: '把 + tân ngữ + động từ + 趋向/状态补语', vi: 'Câu 把 có bổ ngữ xu hướng hoặc trạng thái: tác động làm vật thay đổi vị trí hay trạng thái.', hsk3: 1, ex: `请把椅子搬出去。|Hãy khiêng ghế ra ngoài.
+他把房间打扫得干干净净。|Anh ấy quét dọn căn phòng sạch bong.` },
   ] },
 { id: 'c2', lv: 3, t: 'Bài 2. Ăn ở nhà hàng, mời khách', tz: '第二课 今天我请客', talk: 'invite',
   goal: 'Gọi món, mời khách, nhận xét đồ ăn. 又…又, 一边…一边.',
@@ -494,6 +496,10 @@ const L = [
     { p: '一边 V1 一边 V2', vi: 'Vừa làm việc này vừa làm việc kia (cùng lúc).', ex: `他一边听音乐一边写作业。|Anh ấy vừa nghe nhạc vừa làm bài tập.` },
     { p: 'Lặp động từ: 尝尝, 看看, 想一想', vi: 'Làm thử, làm một chút cho nhẹ nhàng.', ex: `你尝尝。|Bạn nếm thử xem.
 让我想一想。|Để tôi nghĩ một chút.` },
+    { p: 'Đại từ nghi vấn chỉ "bất kỳ": 谁 / 什么 / 哪儿 + 都 / 也', vi: '谁, 什么, 哪儿, 怎么 không dùng để hỏi mà chỉ "ai cũng, gì cũng, đâu cũng"; thường đi với 都/也.', hsk3: 1, ex: `这家饭馆的菜什么都好吃。|Món gì ở quán này cũng ngon.
+他谁也不认识。|Anh ấy không quen ai cả.` },
+    { p: 'Hai đại từ nghi vấn hô ứng: 哪儿 … 哪儿 / 什么 … 什么', vi: 'Đại từ ở hai vế chỉ cùng một người, vật, nơi chốn: "… đâu thì … đó, … gì thì … nấy".', hsk3: 1, ex: `你想吃什么就点什么。|Bạn muốn ăn gì thì gọi nấy.
+你去哪儿，我就去哪儿。|Bạn đi đâu thì tôi đi đó.` },
   ] },
 { id: 'c3', lv: 3, t: 'Bài 3. Đi khám bệnh', tz: '第三课 我感冒了', talk: 'doctor',
   goal: 'Mô tả triệu chứng, nghe lời khuyên. 应该, 得 (děi), 最好.',
@@ -524,6 +530,9 @@ const L = [
 蛋糕被弟弟吃了。|Bánh bị em trai ăn mất rồi.` },
     { p: '刚 và 刚才', vi: '刚 (phó từ) đứng trước động từ: vừa mới. 刚才 (danh từ) = lúc nãy, có thể đứng đầu câu.', ex: `我刚来。|Tôi vừa đến.
 刚才你去哪儿了？|Lúc nãy bạn đi đâu?` },
+    { p: '把 + tân ngữ + động từ + 到 / 在 / 给 …', vi: 'Câu 把 chỉ sự chuyển dời: đưa vật tới đâu, đặt ở đâu, giao cho ai.', hsk3: 1, ex: `司机把我们送到了机场。|Tài xế đưa chúng tôi đến sân bay.
+我把护照放在包里了。|Tôi để hộ chiếu trong túi rồi.
+请把票交给我。|Hãy đưa vé cho tôi.` },
   ] },
 { id: 'c5', lv: 3, t: 'Bài 5. Bốn mùa và thời tiết', tz: '第五课 四季', talk: 'weather', read: 'crow',
   goal: 'Nói về mùa, khí hậu, so sánh ngang bằng và kém: 跟…一样, 没有, 越来越.',
@@ -538,6 +547,8 @@ const L = [
     { p: 'A 没有 B (那么) + tính từ', vi: 'A không … bằng B (so sánh kém).', cmp: 'Đừng nói 比 … 不 … để chỉ "không bằng"; dùng 没有.', ex: `今天没有昨天冷。|Hôm nay không lạnh bằng hôm qua.` },
     { p: '越来越 + tính từ / 越 A 越 B', vi: 'Ngày càng…; càng A càng B.', ex: `他的汉语越来越好。|Tiếng Trung của anh ấy ngày càng giỏi.
 雨越下越大。|Mưa càng lúc càng to.` },
+    { p: 'Hai số liền nhau chỉ số ước lượng', vi: '两三个, 七八天, 十五六岁: "khoảng …".', hsk3: 1, ex: `我们等了两三个小时。|Chúng tôi đợi khoảng hai ba tiếng.
+这几天有七八度。|Mấy hôm nay khoảng bảy tám độ.` },
   ] },
 { id: 'c6', lv: 3, t: 'Bài 6. Công việc, văn phòng', tz: '第六课 在办公室', talk: 'office',
   goal: 'Nói chuyện công việc, họp hành, dự định. 打算, 决定, 不但…而且.',
@@ -571,6 +582,8 @@ const L = [
     { p: 'Động từ + số + 遍', vi: '遍: một lượt từ đầu đến cuối (khác 次: một lần).', ex: `再说一遍|nói lại một lượt` },
     { p: '只有 … 才 …', vi: 'Điều kiện duy nhất: "chỉ có … mới …". So sánh 只要 … 就 … (chỉ cần … là …).', hsk3: 1, ex: `只有多练习，才能说好汉语。|Chỉ có luyện nhiều mới nói tốt tiếng Hán.
 只要你来，我就高兴。|Chỉ cần bạn đến là tôi vui.` },
+    { p: '在 … 上 / 中 / 下', vi: 'Chỉ phạm vi, quá trình, điều kiện: 在学习上 (về mặt học tập), 在生活中 (trong cuộc sống), 在老师的帮助下 (với sự giúp đỡ của thầy).', hsk3: 1, ex: `在学习上，他给了我很多帮助。|Về mặt học tập, anh ấy giúp tôi rất nhiều.
+在大家的帮助下，我很快适应了。|Với sự giúp đỡ của mọi người, tôi thích nghi rất nhanh.` },
   ] },
 { id: 'c8', lv: 3, t: 'Bài 8. Ngân hàng, mua bán, dịch vụ', tz: '第八课 在银行', talk: 'bank',
   goal: 'Đổi tiền, thanh toán, đổi trả hàng. 除了…以外, 一共.',
@@ -605,6 +618,8 @@ const L = [
 这不是你的书吗？|Đây chẳng phải sách của bạn sao?` },
     { p: 'Động từ / tính từ + 什么 (啊)', vi: 'Gạt đi lo lắng của người khác: "… gì mà …".', hsk3: 1, ex: `怕什么啊，我们一起去。|Sợ gì chứ, chúng ta cùng đi.
 谢什么，这是我应该做的。|Cảm ơn gì chứ, đây là việc tôi nên làm.` },
+    { p: '… 的话，(就) …', vi: 'Giả thiết trong khẩu ngữ: "nếu … thì …". Có thể dùng cùng 如果/要是.', hsk3: 1, ex: `你累的话，就休息一下吧。|Nếu bạn mệt thì nghỉ một lát đi.
+明天下雨的话，我们就不去了。|Nếu mai mưa thì chúng ta không đi nữa.` },
   ] },
 { id: 'c10', lv: 3, t: 'Bài 10. Lễ tết, thói quen và cuộc sống', tz: '第十课 过节', read: 'pod1',
   goal: 'Kể về lễ tết, thói quen. 先…然后, 一…就, 为了.',
@@ -619,6 +634,8 @@ const L = [
     { p: '一 … 就 …', vi: 'Vừa … là … ngay.', ex: `他一下课就回家。|Anh ấy tan học là về nhà ngay.` },
     { p: '为了 + mục đích', vi: 'Để …, vì … (mục đích) — thường đứng đầu câu.', cmp: 'Khác 因为 (nguyên nhân).', ex: `为了健康，他每天跑步。|Vì sức khỏe, ngày nào anh ấy cũng chạy bộ.` },
     { p: '… ，更 …', vi: 'Vế sau tăng thêm một mức: "… hơn nữa là …".', hsk3: 1, ex: `我喜欢中国菜，更喜欢越南菜。|Tôi thích món Trung, càng thích món Việt hơn.` },
+    { p: '从 … 起', vi: '"Bắt đầu từ …", thường chỉ thời gian, đứng đầu câu.', hsk3: 1, ex: `从明天起，我每天早上跑步。|Từ ngày mai, sáng nào tôi cũng chạy bộ.
+从那时起，我就喜欢上了中文。|Từ lúc đó tôi đã thích tiếng Trung.` },
   ] },
 { id: 'c11', lv: 3, t: 'Bài 11. Ôn tập cấp 3', tz: '第十一课 复习', read: 'pod2',
   goal: 'Tổng hợp: 把, 被, các kiểu so sánh, bổ ngữ khả năng, câu phức. Kể một câu chuyện ngắn.',

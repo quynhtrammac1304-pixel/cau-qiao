@@ -1452,5 +1452,73 @@ window.HSK30_ADD = {
 传统|chuántǒng|truyền thống
 而|ér|mà, còn
 再次|zàicì|một lần nữa
-有的是|yǒudeshì|có rất nhiều`
+有的是|yǒudeshì|có rất nhiều
+即使|jíshǐ|cho dù
+退休|tuìxiū|nghỉ hưu
+培训班|péixùnbān|lớp đào tạo
+无论|wúlùn|bất kể
+家务|jiāwù|việc nhà
+老家|lǎojiā|quê
+亲密|qīnmì|thân thiết
+相处|xiāngchǔ|chung sống, cư xử
+看望|kànwàng|thăm hỏi
+孙子|sūnzi|cháu nội trai
+孙女|sūnnǚ|cháu nội gái
+童年|tóngnián|tuổi thơ
+日记|rìjì|nhật ký
+如今|rújīn|ngày nay
+作为|zuòwéi|là, với tư cách
+左右|zuǒyòu|khoảng
+大约|dàyuē|khoảng chừng
+究竟|jiūjìng|rốt cuộc
+对于|duìyú|đối với
+挑选|tiāoxuǎn|lựa chọn
+质量|zhìliàng|chất lượng
+购买|gòumǎi|mua
+打折|dǎzhé|giảm giá
+名牌儿|míngpáir|hàng hiệu
+促销|cùxiāo|khuyến mãi
+降价|jiàngjià|hạ giá
+尺寸|chǐcùn|kích thước
+型号|xínghào|kiểu, mã sản phẩm
+面临|miànlín|đối mặt
+秘书|mìshū|thư ký
+自信|zìxìn|tự tin
+优秀|yōuxiù|ưu tú, xuất sắc
+不如|bùrú|không bằng
+说不定|shuōbúdìng|không chừng
+推迟|tuīchí|hoãn lại
+取消|qǔxiāo|hủy bỏ
+航班|hángbān|chuyến bay
+晚点|wǎndiǎn|trễ giờ
+预订|yùdìng|đặt trước
+却|què|lại, nhưng
+减肥|jiǎnféi|giảm cân
+体重|tǐzhòng|cân nặng
+坚持|jiānchí|kiên trì
+表扬|biǎoyáng|khen ngợi
+批评|pīpíng|phê bình
+运动员|yùndòngyuán|vận động viên
+锻炼|duànliàn|rèn luyện
+到底|dàodǐ|rốt cuộc
+然而|rán'ér|tuy nhiên
+数据|shùjù|dữ liệu
+人工智能|réngōngzhìnéng|trí tuệ nhân tạo
+机器人|jīqìrén|người máy
+网址|wǎngzhǐ|địa chỉ trang web
+周末|zhōumò|cuối tuần
+排队|páiduì|xếp hàng
+博物馆|bówùguǎn|bảo tàng
+景色|jǐngsè|cảnh sắc
+拍照|pāizhào|chụp ảnh
+导游|dǎoyóu|hướng dẫn viên
+难道|nándào|lẽ nào
+阅读|yuèdú|đọc
+小说|xiǎoshuō|tiểu thuyết
+诗|shī|thơ
+著名|zhùmíng|nổi tiếng
+作者|zuòzhě|tác giả
+图书馆|túshūguǎn|thư viện
+借|jiè|mượn
+要不|yàobù|nếu không thì`
 };

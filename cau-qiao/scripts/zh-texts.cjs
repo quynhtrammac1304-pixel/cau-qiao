@@ -2,7 +2,7 @@
    Chạy: node scripts/zh-texts.cjs > /tmp/zh-texts.json */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const pub = path.join(__dirname, '..', 'public'), w = {};
-for (const f of ['data.js', 'content.js', 'passages-more.js', 'lessons.js', 'lessons-hsk4.js', 'hsk3.js', 'hsk30.js', 'lessons-vi.js', 'adv-zh.js', 'adv-vi-zh.js', 'trans-data.js', 'texts-zh.js']) { const p = path.join(pub, f); if (fs.existsSync(p)) try { vm.runInNewContext(fs.readFileSync(p, 'utf8'), { window: w, console }); } catch (e) { console.error(f, e.message); } }
+for (const f of ['data.js', 'content.js', 'passages-more.js', 'lessons.js', 'lessons-hsk4.js', 'lessons-hsk4b.js', 'hsk3.js', 'hsk30.js', 'lessons-vi.js', 'adv-zh.js', 'adv-vi-zh.js', 'trans-data.js', 'texts-zh.js']) { const p = path.join(pub, f); if (fs.existsSync(p)) try { vm.runInNewContext(fs.readFileSync(p, 'utf8'), { window: w, console }); } catch (e) { console.error(f, e.message); } }
 const norm = s => String(s || '').normalize('NFC').replace(/\s+/g, '').replace(/^[，。！？、：；,.!?:;"“”'（）()…\-–—]+|[，。！？、：；,.!?:;"“”'（）()…\-–—]+$/g, '');
 const key = s => crypto.createHash('sha1').update(norm(s)).digest('hex').slice(0, 10);
 const texts = new Map(), add = s => { s = String(s || '').trim(); if (!s || !/[㐀-鿿]/.test(s)) return; const k = key(s); if (!texts.has(k)) texts.set(k, s); };
