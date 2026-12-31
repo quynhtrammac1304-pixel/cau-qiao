@@ -63,7 +63,7 @@ const L = {
   bridgeP: ['Hai ngôn ngữ dùng chung hàng nghìn từ gốc Hán. Nghe âm Hán-Việt là đoán được nghĩa.', '越南语里有大量汉越词，听音就能猜出意思。', 'Thousands of shared Sino words: hear the reading, guess the meaning.'],
   ffT: ['Cẩn thận "bạn giả"', '小心"假朋友"', 'Watch out for false friends'],
   ffLooks: ['Tưởng là', '看起来像', 'Looks like'], ffReal: ['Thật ra là', '其实是', 'Actually'],
-  initials: ['Thanh mẫu', '声母', 'Initials'], finals: ['Vận mẫu', '韵母', 'Finals'], tones: ['Thanh điệu', '声调', 'Tones'], tips: ['Lỗi hay gặp', '常见错误', 'Common mistakes'],
+  lecture: ['Bài giảng', '讲解课', 'Lessons'], initials: ['Thanh mẫu', '声母', 'Initials'], finals: ['Vận mẫu', '韵母', 'Finals'], tones: ['Thanh điệu', '声调', 'Tones'], tips: ['Lỗi hay gặp', '常见错误', 'Common mistakes'],
   alphabet: ['Chữ cái', '字母', 'Alphabet'], clusters: ['Phụ âm ghép', '复合辅音', 'Consonant clusters'],
   soundsZhP: ['Nhấn vào một âm để nghe và xem khẩu hình. Nút chậm đọc ở tốc độ 0.6x.', '点击一个音，听发音并看口型。', 'Tap a sound to hear it and see the mouth.'],
   soundsViP: ['点击字母听发音，并观察嘴唇和舌头的位置。慢速按钮以 0.6 倍速朗读。', '点击字母听发音，并观察嘴唇和舌头的位置。慢速按钮以 0.6 倍速朗读。', 'Tap a letter to hear it and watch the lips and tongue.'],
@@ -770,9 +770,49 @@ function soundCard(label, sub, attrs) { return `<button class="snd" ${attrs}><b>
 const ZH_CHAR = { b: '波', p: '坡', m: '摸', f: '佛', d: '得', t: '特', n: '呢', l: '了', g: '哥', k: '科', h: '喝', j: '鸡', q: '七', x: '西', zh: '知', ch: '吃', sh: '师', r: '日', z: '资', c: '词', s: '思',
   a: '啊', o: '喔', e: '鹅', i: '衣', u: '乌', 'ü': '鱼', ai: '爱', ei: '黑', ao: '奥', ou: '欧', an: '安', en: '恩', ang: '昂', eng: '灯', ong: '东', ia: '鸭', ie: '耶', iao: '腰', iu: '优', ian: '烟', in: '因', iang: '羊', ing: '英', iong: '用', ua: '蛙', uo: '我', uai: '外', ui: '为', uan: '弯', un: '温', uang: '王', 'üe': '月', 'üan': '元', 'ün': '云', er: '儿' };
 
+
+/* ---------- Bài giảng bộ vị (tư liệu của cô Hường · HuongHSK, dùng với sự đồng ý của cô) ---------- */
+const LECTURES = [
+  { f: 'buoi2', n: 'Buổi 2', t: 'Thanh mẫu 声母', d: '21 âm đầu ở 6 vị trí trong miệng · video bộ vị từng âm · thí nghiệm tờ giấy (bật hơi) · 10 bộ thủ nghe là hiểu · vè 四是四', k: 26 },
+  { f: 'buoi3', n: 'Buổi 3', t: 'Vận mẫu 韵母', d: 'Vận mẫu đơn, kép, mũi · e, ü, er · vần ẩn iu / ui / un · cặp -n / -ng · 10 địa danh Việt Nam · hội thoại 你是哪里人？', k: 30 },
+];
+function lectureHTML() {
+  return `<p class="lec-intro">Hai buổi phát âm của <b>cô Hường (HuongHSK)</b>, có hình động mặt cắt miệng cho từng âm và giọng đọc mẫu. Bấm <b>▶</b> hoặc phím → để đi từng bước, bấm vào chữ hay hình bất kỳ để nghe lại.</p>
+  <div class="lec-list">${LECTURES.map(L => `<article class="card lec" data-f="${L.f}">
+    <div class="lec-frame"><button class="lec-cover" aria-label="Mở ${L.n}"><img src="bai-giang/mouth.jpg" alt="" loading="lazy"><span class="lec-play">${ICON.play}</span></button></div>
+    <div class="lec-meta"><div><small>${L.n} · ${L.k} slide</small><h3>${L.t}</h3><p>${L.d}</p></div>
+    <a class="btn ghost lec-full" href="bai-giang/${L.f}.html" target="_blank" rel="noopener">Mở toàn màn hình</a></div></article>`).join('')}</div>
+  <p class="lec-src">Tư liệu: Khoá phát âm tiếng Trung của cô Hường · HuongHSK (huonghsk.com). Hình bộ vị trích từ video minh hoạ của Telink.</p>`;
+}
+function wireLecture(body) {
+  $$('.lec', body).forEach(c => { const b = $('.lec-cover', c); b.onclick = () => { b.parentNode.innerHTML = `<iframe src="bai-giang/${c.dataset.f}.html" title="Bài giảng ${c.dataset.f}" allow="autoplay; fullscreen" allowfullscreen></iframe>`; addXP && addXP(2); }; });
+}
+let boviIdx = null;
+const BOVI_ALIAS = { 'ü': 'v', 'üe': 've', 'ün': 'vn', 'üan': 'van' };
+const boviKey = async key => {
+  if (!key || !key.startsWith('zh-')) return null;
+  boviIdx ??= fetch('bai-giang/v/index.json').then(r => r.ok ? r.json() : []).catch(() => []);
+  const k = key.slice(3); const kk = BOVI_ALIAS[k] || k; return (await boviIdx).includes(kk) ? kk : null;
+};
+function boviAnim(el) {
+  let raf = 0, au = null, t0 = 0, k = null;
+  const frame = f => { const c = f % 8, r = Math.floor(f / 8) % 4; el.style.backgroundPosition = `${c * 100 / 7}% ${r * 100 / 3}%`; };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; if (au) { au.pause(); au = null; } };
+  return {
+    stop,
+    play(key, rate = 1) {
+      stop(); if (k !== key) { el.style.backgroundImage = `url(bai-giang/v/${key}.jpg)`; k = key; }
+      au = new Audio(`bai-giang/v/${key}.mp3`); au.playbackRate = rate; au.play().catch(() => {});
+      t0 = performance.now(); const fps = 12.5 * rate;
+      const step = now => { const f = Math.floor((now - t0) / 1000 * fps); if (f >= 32) { frame(0); raf = 0; return; } frame(f); raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }
+  };
+}
+
 function vSounds(main) {
   const zh = isZh();
-  const tabs = zh ? ['initials', 'finals', 'tones', 'tips'] : ['alphabet', 'clusters', 'tones', 'tips'];
+  const tabs = zh ? ['lecture', 'initials', 'finals', 'tones', 'tips'] : ['alphabet', 'clusters', 'tones', 'tips'];
   let tab = S.seen.soundTab && tabs.includes(S.seen.soundTab) ? S.seen.soundTab : tabs[0];
   main.innerHTML = `<div class="page wrap">
     <div class="page-head"><h1>${t('sounds')}</h1><p>${t(zh ? 'soundsZhP' : 'soundsViP')}</p></div>
@@ -781,6 +821,7 @@ function vSounds(main) {
     <div class="split"><div id="sbody"></div>
       <aside class="sticky"><div class="card viewer">
         <div class="now"><div><b id="nowL">${zh ? 'b' : 'A'}</b><span id="nowS"></span></div><div class="ctrl"><button class="icon-btn play" id="vPlay" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="vSlow" aria-label="${t('slow')}">${ICON.slow}</button></div></div>
+        <figure class="bovi" id="bovi" hidden><div class="spr" id="boviS"></div><figcaption>Bộ vị phát âm · bài giảng cô Hường</figcaption></figure>
         <div class="mouths" id="mouths"></div>
         <figure class="real" id="real" hidden><video id="realV" playsinline preload="metadata"></video><figcaption>${t('real')}</figcaption></figure>
         <p class="hint" id="vHint"></p>
@@ -795,8 +836,12 @@ function vSounds(main) {
     m.set(seq[0]); $('#nowL').textContent = label; $('#nowS').textContent = sub; $('#vHint').textContent = hint;
     play(S.rate);
   };
+  const bovi = boviAnim($('#boviS'));
   const play = async r => {
     if (!cur) return;
+    const bk = zh && await boviKey(cur.key);
+    if (bk) { $('#bovi').hidden = false; $('#real').hidden = true; bovi.play(bk, r); m.say(cur.seq, 300 / r); return; }
+    $('#bovi').hidden = true; bovi.stop();
     const v = $('#realV'); const src = await realVideo(cur.key);
     if (src) { $('#real').hidden = false; if (v.getAttribute('src') !== src) v.src = src; v.playbackRate = r; v.currentTime = 0; v.play().catch(() => {}); m.say(cur.seq, 300 / r); return; }
     $('#real').hidden = true; speak(cur.text, { rate: r, lang: cur.lang, mouth: m, seq: cur.seq, syl: [cur.seq] });
@@ -806,6 +851,8 @@ function vSounds(main) {
   const paint = () => {
     S.seen.soundTab = tab; save();
     $$('#stabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tab));
+    body.closest('.split').classList.toggle('lec-on', tab === 'lecture');
+    if (tab === 'lecture') { body.innerHTML = lectureHTML(); return wireLecture(body); }
     if (tab === 'initials') body.innerHTML = INITIALS.map(g => `<p class="group-t">${esc(S.ui === 'vi' ? g.g : g.ge)} · ${tt('shapeHint', g.shape === 'lips' ? 'lips' : g.shape)}</p><div class="sounds">${g.items.map(([l, ex, d]) => soundCard(l, `${ex} · ${S.ui === 'vi' ? d : ''}`.replace(/ · $/, ''), `data-k="${l}" data-ex="${ex}" data-sh="${l === 'f' ? 'f' : g.shape}"`)).join('')}</div>`).join('');
     if (tab === 'finals') body.innerHTML = `<div class="sounds">${FINALS.map(([l, ex, sh]) => soundCard(l, ex, `data-k="${l}" data-ex="${ex}" data-sh="${sh}"`)).join('')}</div>`;
     if (tab === 'alphabet') body.innerHTML = `<div class="sounds">${VI_ALPHA.map(([l, name, ex, zhm, sh]) => soundCard(l, name, `data-k="${l}" data-name="${name}" data-sh="${sh}"`)).join('')}</div>`;

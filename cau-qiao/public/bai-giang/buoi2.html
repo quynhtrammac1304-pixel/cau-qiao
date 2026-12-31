@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 2 · Thanh mẫu 声母 · Phát âm tiếng Trung · HuongHSK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F4; --ink:#1C2426; --sub:#6E777B; --faint:#B7BEC1; --line:#ECE6DC;
+  --jade:#0E7C6B; --amber:#E9A23B; --coral:#E0574A;
+  --t1:#E0464B; --t2:#EC8A23; --t3:#2C9A55; --t4:#2F6BD0; --t0:#9AA1A6;
+  --vi:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --zh:"Kaiti SC","STKaiti","KaiTi","BiauKai","Noto Serif SC","Songti SC",serif;
+  --emo:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#20282B;overflow:hidden;font-family:var(--vi);color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:var(--bg);overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.slide{position:absolute;inset:0;padding:70px 100px 90px;display:none;flex-direction:column}
+.slide.active{display:flex}
+.zh,.hz{font-family:var(--zh);font-weight:400 !important}
+.hz.lite{color:var(--sub)}
+.emo{font-family:var(--emo);line-height:1}
+.py{font-weight:700;letter-spacing:-.01em}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t0{color:var(--t0)}
+.kicker{font-size:18px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--jade)}
+h2{font-size:46px;font-weight:700;line-height:1.2;margin-top:10px;letter-spacing:-.01em}
+.stmt{font-size:34px;line-height:1.45}
+.sub{color:var(--sub)}
+.small{font-size:24px;color:var(--sub);line-height:1.5}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+b{font-weight:700}
+
+/* step engine */
+.s{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.s.on{opacity:1;transform:none}
+.s.keep{opacity:1;transform:none}
+.keep .lab{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.keep.on .lab{opacity:1;transform:none}
+[data-g]{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+[data-g].on{opacity:1;transform:none}
+[data-spot] .s.on.past{opacity:.28}
+[data-swap]{position:relative}
+[data-swap]>.s,[data-swap]>.init{display:none}
+[data-swap]>.cur{display:flex;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+i.s{display:none}
+
+/* tone contour */
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.on .draw,.slide.active .autodraw .draw{animation:draw 1.1s ease forwards}
+.slide.active .autodraw g:nth-of-type(2) .draw{animation-delay:.35s}
+.slide.active .autodraw g:nth-of-type(3) .draw{animation-delay:.7s}
+.slide.active .autodraw g:nth-of-type(4) .draw{animation-delay:1.05s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.half{opacity:0;transition:opacity .6s .9s}
+.on .half{opacity:.75}
+
+/* hand-drawing box */
+.hb{position:relative;flex:none}
+.hb svg{position:absolute;left:0;top:0}
+.hb .p{stroke-dasharray:1;stroke-dashoffset:1}
+.hb .f{position:absolute;left:0;top:0;font-family:var(--emo);line-height:1;offset-rotate:0deg;offset-anchor:50% 6%;offset-distance:0%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.cur .hb .p{animation:hbdraw 1.4s .35s ease-in-out forwards}
+.cur .hb .f{animation:hbmove 1.4s .35s ease-in-out forwards}
+@keyframes hbdraw{to{stroke-dashoffset:0}}
+@keyframes hbmove{from{offset-distance:0%}to{offset-distance:100%}}
+.hb.loop .p{animation:hbdrawL 2.8s ease-in-out infinite}
+.hb.loop .f{animation:hbmoveL 2.8s ease-in-out infinite}
+@keyframes hbdrawL{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+@keyframes hbmoveL{0%{offset-distance:0%}55%,100%{offset-distance:100%}}
+
+[data-say]{cursor:pointer}
+.ring{transition:box-shadow .2s;border-radius:36px}
+.playing.ring{box-shadow:0 0 0 8px rgba(14,124,107,.16)}
+.au{width:84px;height:84px;border-radius:50%;border:none;background:var(--jade);color:#fff;font-size:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:var(--emo)}
+.au.playing{background:var(--coral)}
+
+#foot{position:absolute;left:100px;right:100px;bottom:28px;display:flex;align-items:center;justify-content:space-between;font-size:17px;color:var(--faint);z-index:5}
+#foot b{color:var(--sub);font-weight:600}
+#bar{position:absolute;left:0;top:0;height:4px;background:var(--jade);transition:width .35s;z-index:6}
+#nav{display:flex;gap:6px;align-items:center}
+#nav button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--sub);cursor:pointer;font-size:14px}
+#nav button:hover{color:var(--jade);border-color:var(--jade)}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:32vh;overflow:auto;background:#11191C;color:#E6EEEC;font:16px/1.6 var(--vi);padding:14px 24px;display:none;z-index:50}
+#notes.on{display:block}
+#notes h4{color:var(--amber);font-size:13px;letter-spacing:.12em;margin-bottom:4px}
+aside.note{display:none}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#11191C;color:#fff;font:15px/1.5 var(--vi);padding:12px 20px;border-radius:12px;opacity:0;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+.ex-list{display:flex;flex-direction:column;gap:4px;margin-top:26px}
+.ex{display:grid;grid-template-columns:96px 250px 90px 1fr;align-items:center;padding:10px 22px;border-radius:22px}
+.ex .emo{font-size:60px}
+.ex .py{font-size:64px}
+.ex .hz{font-size:44px;color:var(--sub)}
+.ex .vn{font-size:28px;color:var(--sub)}
+.ex.now{background:#fff;box-shadow:0 10px 30px rgba(28,36,38,.07)}
+.tone-grid{display:grid;grid-template-columns:520px 1fr;gap:70px;align-items:center;flex:1}
+.tone-grid h2{font-size:40px}
+.tone-left{display:flex;flex-direction:column;align-items:center}
+.tone-mark{font-size:200px;font-weight:700;line-height:1}
+.tone-val{font-size:30px;font-weight:700;margin-top:4px}
+.tip{font-size:26px;color:var(--sub);line-height:1.5;border-left:4px solid var(--amber);padding:4px 0 4px 20px;margin-top:26px}
+.tip b{color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:10px 22px;font-size:24px;box-shadow:0 4px 14px rgba(28,36,38,.05)}
+.divider{background:var(--jade);color:#fff}
+.divider .kicker{color:#BDE5DA}
+.flash{flex-direction:row;align-items:center;justify-content:center;gap:90px}
+.flash .big{font-size:210px;font-weight:800;line-height:1}
+.flash .hz{font-size:56px;color:var(--sub);text-align:center;margin-top:6px}
+.flash .cnt{font-size:22px;color:var(--faint);text-align:center;margin-top:4px}
+
+/* ---- Buổi 2 add-ons ---- */
+.ini{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:10px;text-decoration-color:var(--jade)}
+.cov-grid{display:flex;flex-direction:column;gap:10px;margin-right:40px}
+.cov-grid .gn{width:40px;font-size:22px;font-weight:700;color:var(--faint);align-self:center}
+.cov-grid .gl{width:92px;font-size:66px;font-weight:800;color:var(--jade);text-align:center;line-height:1.05}
+.mouth{position:relative;flex:none;border-radius:36px;background:url(mouth.jpg) center/cover no-repeat;box-shadow:0 12px 34px rgba(28,36,38,.10)}
+.mk{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--jade);color:#fff;font:700 24px/44px var(--vi);text-align:center;box-shadow:0 0 0 5px rgba(255,255,255,.85)}
+.mouth .mk[data-g].on{transform:translate(-50%,-50%)}
+.mouth .mk[data-g]{transform:translate(-50%,-30%)}
+.glt{display:flex;gap:34px;font-size:130px;font-weight:800;color:var(--jade);line-height:1.1;margin-top:10px}
+.vcard{display:grid;grid-template-columns:600px 1fr;gap:64px;align-items:center;width:100%}
+.vbox{position:relative;width:600px;height:450px;border-radius:32px;overflow:hidden;background:#BFDDE3;box-shadow:0 14px 40px rgba(28,36,38,.12);cursor:pointer}
+.vbox .spr{position:absolute;inset:0;background-repeat:no-repeat;background-size:800% 400%;background-position:0 0}
+.vbox .snd{position:absolute;right:16px;bottom:14px;font-size:30px;background:rgba(255,255,255,.85);border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center}
+.ltr{font-size:150px;font-weight:800;line-height:1;color:var(--jade)}
+.anchor{font-size:32px;line-height:1.45;margin-top:12px}
+.anchor s,.er s{text-decoration-color:var(--coral)}
+.vcard .ex-list{margin-top:18px}
+.vcard .ex{grid-template-columns:84px 300px 110px 1fr;padding:8px 18px}
+.vcard .ex .py{font-size:56px}
+.vcard .ex .emo{font-size:54px}
+.vcard .ex .hz{font-size:40px}
+.vcard .tip{font-size:24px;margin-top:16px}
+.t21{position:relative;display:grid;grid-template-columns:260px 300px 300px 300px;grid-auto-rows:78px;justify-content:center;align-items:center}
+.t21 .tc{position:relative;z-index:1;text-align:center}
+.t21 .th{font-size:24px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.t21 .tn{font-size:28px;font-weight:600;text-align:left;color:var(--sub)}
+.t21 .tl{font-size:62px;font-weight:800;letter-spacing:.04em}
+.er{display:grid;grid-template-columns:230px 1fr 1fr;align-items:center;padding:10px 26px;font-size:30px}
+.er .erl{font-size:44px;font-weight:800;color:var(--jade)}
+.er .no{color:var(--coral);font-weight:800;margin-right:6px}
+.er .yes{color:var(--jade);font-weight:800;margin-right:6px}
+</style>
+<style>#bf{display:none}html,body{background:transparent}</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 COVER -->
+<section class="slide">
+  <div class="kicker">KHOÁ PHÁT ÂM TIẾNG TRUNG · Buổi 2 / 6</div>
+  <div class="body" style="flex-direction:row;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-size:56px;font-weight:700;color:var(--jade)"><span class="t1">shēng</span><span class="t3">mǔ</span> <span class="zh" style="font-size:44px;color:var(--sub)">声母</span></div>
+      <div style="font-size:130px;font-weight:800;line-height:1;letter-spacing:-.02em;margin-top:6px">Thanh mẫu</div>
+      <p class="stmt sub" style="margin-top:22px">21 âm đầu – nằm ở 6 vị trí trong miệng</p>
+    </div>
+    <div class="cov-grid"><div style="display:flex;gap:22px;opacity:1.00"><span class="gn">1</span><span class="gl">b</span><span class="gl">p</span><span class="gl">m</span><span class="gl">f</span></div><div style="display:flex;gap:22px;opacity:0.91"><span class="gn">2</span><span class="gl">d</span><span class="gl">t</span><span class="gl">n</span><span class="gl">l</span></div><div style="display:flex;gap:22px;opacity:0.82"><span class="gn">3</span><span class="gl">g</span><span class="gl">k</span><span class="gl">h</span></div><div style="display:flex;gap:22px;opacity:0.73"><span class="gn">4</span><span class="gl">j</span><span class="gl">q</span><span class="gl">x</span></div><div style="display:flex;gap:22px;opacity:0.64"><span class="gn">5</span><span class="gl">z</span><span class="gl">c</span><span class="gl">s</span></div><div style="display:flex;gap:22px;opacity:0.55"><span class="gn">6</span><span class="gl">zh</span><span class="gl">ch</span><span class="gl">sh</span><span class="gl">r</span></div></div>
+  </div>
+  <div style="display:flex;gap:16px;align-items:center;margin-bottom:30px">
+    <span class="small" style="font-weight:700;color:var(--amber);white-space:nowrap">HÔM NAY MANG VỀ</span>
+    <span class="chip" style="white-space:nowrap"><span class="emo">👄</span> 21 thanh mẫu</span>
+    <span class="chip" style="white-space:nowrap"><span class="emo">📄</span> Thí nghiệm tờ giấy</span>
+    <span class="chip" style="white-space:nowrap"><span class="emo">🧩</span> 10 bộ thủ nghe là hiểu</span>
+    <span class="small" style="margin-left:auto;font-size:20px;white-space:nowrap">Zalo cô Hường · <b style="color:var(--ink)">037 866 8189</b></span>
+  </div>
+  <aside class="note">← → đi từng bước · F toàn màn hình · N ghi chú. Bấm vào chữ/hình bất kỳ để nghe lại. Slide có video bộ vị: video tự chạy khi hiện, bấm vào video để xem lại có tiếng.</aside>
+</section>
+
+<!-- 2 JOURNEY -->
+<section class="slide">
+  <div class="kicker">Hành trình 6 buổi</div>
+  <h2>Buổi 1 có thanh – hôm nay thêm âm đầu</h2>
+  <div class="body">
+    <div style="position:relative;display:grid;grid-template-columns:repeat(6,1fr)">
+      <div style="position:absolute;left:8%;right:8%;top:44px;height:3px;background:var(--line)"></div>
+      <div style="text-align:center;position:relative;opacity:.8;"><div class="emo" style="width:88px;height:88px;border-radius:50%;background:#DCEFEA;border:3px solid var(--jade);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px">🎵</div><div style="font-size:18px;font-weight:700;color:var(--jade);margin-top:18px;letter-spacing:.1em">BUỔI 1 · ĐÃ HỌC ✓</div><div style="font-size:30px;font-weight:700;margin-top:6px">Thanh điệu</div><div class="small" style="margin-top:8px">Đếm 1–10</div></div><div style="text-align:center;position:relative;"><div class="emo" style="width:88px;height:88px;border-radius:50%;background:var(--jade);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px">👄</div><div style="font-size:18px;font-weight:700;color:var(--jade);margin-top:18px;letter-spacing:.1em">BUỔI 2 · HÔM NAY</div><div style="font-size:30px;font-weight:700;margin-top:6px">Thanh mẫu</div><div class="small" style="margin-top:8px">10 bộ thủ<br>nghe là hiểu</div></div><div style="text-align:center;position:relative;opacity:.55;"><div class="emo" style="width:88px;height:88px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px">🎯</div><div style="font-size:18px;font-weight:700;color:var(--sub);margin-top:18px;letter-spacing:.1em">BUỔI 3</div><div style="font-size:30px;font-weight:700;margin-top:6px">Vận mẫu</div><div class="small" style="margin-top:8px">10 địa danh<br>Việt Nam</div></div><div style="text-align:center;position:relative;opacity:.55;"><div class="emo" style="width:88px;height:88px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px">✍️</div><div style="font-size:18px;font-weight:700;color:var(--sub);margin-top:18px;letter-spacing:.1em">BUỔI 4</div><div style="font-size:30px;font-weight:700;margin-top:6px">Chính tả</div><div class="small" style="margin-top:8px">10 địa danh<br>Trung Quốc</div></div><div style="text-align:center;position:relative;opacity:.55;"><div class="emo" style="width:88px;height:88px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px">🔄</div><div style="font-size:18px;font-weight:700;color:var(--sub);margin-top:18px;letter-spacing:.1em">BUỔI 5</div><div style="font-size:30px;font-weight:700;margin-top:6px">Biến điệu</div><div class="small" style="margin-top:8px">Gọi món<br>Trung Hoa</div></div><div style="text-align:center;position:relative;opacity:.55;"><div class="emo" style="width:88px;height:88px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px">🎤</div><div style="font-size:18px;font-weight:700;color:var(--sub);margin-top:18px;letter-spacing:.1em">BUỔI 6</div><div style="font-size:30px;font-weight:700;margin-top:6px">Ngữ lưu</div><div class="small" style="margin-top:8px">Tự giới thiệu<br>30 giây</div></div>
+    </div>
+  </div>
+  <aside class="note">Ôn nhanh Buổi 1: cả lớp đếm 1–10 và ra dấu tay. Nhắc: sì / shí khác nhau ở âm đầu – hôm nay học kỹ.</aside>
+</section>
+
+<!-- 3 GOALS -->
+<section class="slide">
+  <div class="kicker">Mục tiêu buổi 2</div>
+  <h2>Hết buổi hôm nay, bạn sẽ…</h2>
+  <div class="body" data-spot style="gap:34px">
+    <div class="s stmt" style="display:flex;gap:28px;align-items:baseline"><span style="font-size:64px;font-weight:800;color:var(--jade);width:60px">1</span><span>Biết <b>21 thanh mẫu</b> nằm ở <b>6 vị trí</b> trong miệng – xem video bộ vị và bắt chước</span></div>
+    <div class="s stmt" style="display:flex;gap:28px;align-items:baseline"><span style="font-size:64px;font-weight:800;color:var(--jade);width:60px">2</span><span>Phân biệt <b>bật hơi / không bật hơi</b> và <b>lưỡi phẳng / lưỡi uốn</b></span></div>
+    <div class="s stmt" style="display:flex;gap:28px;align-items:baseline"><span style="font-size:64px;font-weight:800;color:var(--amber);width:60px">3</span><span><span class="emo">🎁</span> Đọc đúng và hiểu nghĩa <b>10 bộ thủ</b>: <span class="zh">人 口 日 月 水 火 木 山 心 女</span></span></div>
+  </div>
+</section>
+
+<!-- 4 WARM-UP -->
+<section class="slide">
+  <div class="kicker">Khởi động · Cùng vần – cùng thanh</div>
+  <h2>Cô đọc từ nào? Chỉ vào hình!</h2>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center"><div data-say="饱" class="ring" style="padding:20px 0"><div class="emo" style="font-size:150px">😋</div><div data-g="lab"><div class="py" style="font-size:80px;margin-top:16px"><span class="t3"><span class="ini">b</span>ǎo</span></div><div class="hz lite" style="font-size:44px">饱</div><div class="small">no (bụng)</div></div></div><div data-say="跑" class="ring" style="padding:20px 0"><div class="emo" style="font-size:150px">🏃</div><div data-g="lab"><div class="py" style="font-size:80px;margin-top:16px"><span class="t3"><span class="ini">p</span>ǎo</span></div><div class="hz lite" style="font-size:44px">跑</div><div class="small">chạy</div></div></div><div data-say="好" class="ring" style="padding:20px 0"><div class="emo" style="font-size:150px">👍</div><div data-g="lab"><div class="py" style="font-size:80px;margin-top:16px"><span class="t3"><span class="ini">h</span>ǎo</span></div><div class="hz lite" style="font-size:44px">好</div><div class="small">tốt</div></div></div><div data-say="草" class="ring" style="padding:20px 0"><div class="emo" style="font-size:150px">🌿</div><div data-g="lab"><div class="py" style="font-size:80px;margin-top:16px"><span class="t3"><span class="ini">c</span>ǎo</span></div><div class="hz lite" style="font-size:44px">草</div><div class="small">cỏ</div></div></div></div>
+    <i class="s" data-group="lab"></i>
+    <p class="s stmt" style="text-align:center;margin-top:40px">Cùng vần <b>ao</b>, cùng <b class="t3">thanh 3</b> – chỉ khác <b>âm đầu</b> → bốn nghĩa khác nhau.</p>
+  </div>
+  <aside class="note">Bước 0: chỉ có hình. GV bấm vào hình ngẫu nhiên 6–8 lần, HS chỉ hình. → lần 1: hiện pinyin (âm đầu gạch chân). → lần 2: kết luận. Cặp bǎo / pǎo khó nhất – để dành cho phần bật hơi.</aside>
+</section>
+
+<!-- 5 SIX POSITIONS -->
+<section class="slide">
+  <div class="kicker">Thanh mẫu 声母 = âm đầu</div>
+  <h2>21 thanh mẫu – 6 vị trí trong miệng</h2>
+  <div class="body" style="flex-direction:row;align-items:center;gap:70px">
+    <div class="mouth" style="width:600px;height:568px"><span class="mk" data-g="m1" style="left:11.0%;top:50.5%">1</span><span class="mk" data-g="m2" style="left:26.5%;top:42.3%">2</span><span class="mk" data-g="m3" style="left:73.1%;top:45.0%">3</span><span class="mk" data-g="m4" style="left:50.5%;top:34.1%">4</span><span class="mk" data-g="m5" style="left:22.6%;top:51.4%">5</span><span class="mk" data-g="m6" style="left:33.8%;top:35.5%">6</span></div>
+    <div data-spot style="flex:1;display:flex;flex-direction:column"><div class="s" data-group="m1" style="display:grid;grid-template-columns:56px 1fr 250px;align-items:center;padding:8px 0"><span class="mk" style="position:static;transform:none">1</span><span style="font-size:30px">Môi<br><span class="small" style="font-size:20px">f: răng trên chạm môi dưới</span></span><span style="font-size:44px;font-weight:800;color:var(--jade)">b p m f</span></div><div class="s" data-group="m2" style="display:grid;grid-template-columns:56px 1fr 250px;align-items:center;padding:8px 0"><span class="mk" style="position:static;transform:none">2</span><span style="font-size:30px">Đầu lưỡi – lợi trên</span><span style="font-size:44px;font-weight:800;color:var(--jade)">d t n l</span></div><div class="s" data-group="m3" style="display:grid;grid-template-columns:56px 1fr 250px;align-items:center;padding:8px 0"><span class="mk" style="position:static;transform:none">3</span><span style="font-size:30px">Cuống lưỡi – ngạc mềm</span><span style="font-size:44px;font-weight:800;color:var(--jade)">g k h</span></div><div class="s" data-group="m4" style="display:grid;grid-template-columns:56px 1fr 250px;align-items:center;padding:8px 0"><span class="mk" style="position:static;transform:none">4</span><span style="font-size:30px">Mặt lưỡi – ngạc cứng</span><span style="font-size:44px;font-weight:800;color:var(--jade)">j q x</span></div><div class="s" data-group="m5" style="display:grid;grid-template-columns:56px 1fr 250px;align-items:center;padding:8px 0"><span class="mk" style="position:static;transform:none">5</span><span style="font-size:30px">Đầu lưỡi phẳng – sau răng</span><span style="font-size:44px;font-weight:800;color:var(--jade)">z c s</span></div><div class="s" data-group="m6" style="display:grid;grid-template-columns:56px 1fr 250px;align-items:center;padding:8px 0"><span class="mk" style="position:static;transform:none">6</span><span style="font-size:30px">Đầu lưỡi uốn – ngạc trước</span><span style="font-size:44px;font-weight:800;color:var(--jade)">zh ch sh r</span></div></div>
+  </div>
+  <aside class="note">Mỗi lần →: một nhóm + chấm vị trí trên hình. Cho HS sờ lưỡi lên lợi trên, đẩy lưỡi ra sau để cảm nhận ngạc cứng – ngạc mềm. Âm không có thanh mẫu (爱 ài, 月 yuè) gọi là 零声母; y, w chỉ là chữ viết – học ở Buổi 4.</aside>
+</section>
+
+<!-- 6 TABLE -->
+<section class="slide">
+  <div class="kicker">Bảng 21 thanh mẫu</div>
+  <h2>Đọc theo hàng – nhìn theo cột</h2>
+  <div class="body">
+    <div class="t21">
+      <div data-g="asp" style="grid-row:1/8;grid-column:3;background:#FCEFD9;border-radius:26px"></div>
+      <div class="tc th" style="grid-row:1;grid-column:2">không bật hơi</div>
+      <div class="tc th" style="grid-row:1;grid-column:3;color:var(--coral)">bật hơi <span class="emo">💨</span></div>
+      <div class="tc th" style="grid-row:1;grid-column:4">còn lại</div>
+      <div class="tc tn" style="grid-row:2;grid-column:1">Môi</div><div class="tc tl" style="grid-row:2;grid-column:2">b</div><div class="tc tl" style="grid-row:2;grid-column:3;color:var(--coral)">p</div><div class="tc tl" style="grid-row:2;grid-column:4">m f</div><div class="tc tn" style="grid-row:3;grid-column:1">Đầu lưỡi</div><div class="tc tl" style="grid-row:3;grid-column:2">d</div><div class="tc tl" style="grid-row:3;grid-column:3;color:var(--coral)">t</div><div class="tc tl" style="grid-row:3;grid-column:4">n l</div><div class="tc tn" style="grid-row:4;grid-column:1">Cuống lưỡi</div><div class="tc tl" style="grid-row:4;grid-column:2">g</div><div class="tc tl" style="grid-row:4;grid-column:3;color:var(--coral)">k</div><div class="tc tl" style="grid-row:4;grid-column:4">h</div><div class="tc tn" style="grid-row:5;grid-column:1">Mặt lưỡi</div><div class="tc tl" style="grid-row:5;grid-column:2">j</div><div class="tc tl" style="grid-row:5;grid-column:3;color:var(--coral)">q</div><div class="tc tl" style="grid-row:5;grid-column:4">x</div><div class="tc tn" style="grid-row:6;grid-column:1">Lưỡi phẳng</div><div class="tc tl" style="grid-row:6;grid-column:2">z</div><div class="tc tl" style="grid-row:6;grid-column:3;color:var(--coral)">c</div><div class="tc tl" style="grid-row:6;grid-column:4">s</div><div class="tc tn" style="grid-row:7;grid-column:1">Lưỡi uốn</div><div class="tc tl" style="grid-row:7;grid-column:2">zh</div><div class="tc tl" style="grid-row:7;grid-column:3;color:var(--coral)">ch</div><div class="tc tl" style="grid-row:7;grid-column:4">sh r</div>
+    </div>
+    <i class="s" data-group="asp"></i>
+    <p class="s tip" style="margin:26px auto 0;max-width:1100px"><b>6 cặp</b> chỉ khác nhau ở <b>luồng hơi</b>: b–p · d–t · g–k · j–q · z–c · zh–ch</p>
+  </div>
+  <aside class="note">Bước 0: đọc bảng theo hàng (tên gọi chữ cái 呼读音): bo po mo fo · de te ne le · ge ke he · ji qi xi · zi ci si · zhi chi shi ri (GV đọc mẫu, thường đọc thanh 1). → lần 1: tô cột bật hơi. → lần 2: kết luận 6 cặp. Chỉ m n l r rung dây thanh, 17 âm còn lại đều vô thanh.</aside>
+</section>
+
+<!-- 7 ASPIRATION -->
+<section class="slide">
+  <div class="kicker">Then chốt · Bật hơi 送气</div>
+  <h2>Thí nghiệm tờ giấy <span class="emo">📄</span></h2>
+  <div class="body">
+    <div style="display:flex;justify-content:center;gap:180px;text-align:center">
+      <div class="s keep" data-say="爸" data-auto><div class="py" style="font-size:150px;line-height:1"><span class="t4">bà</span></div><div class="hz lite" style="font-size:50px">爸</div><div class="lab"><div class="emo" style="font-size:110px;margin-top:20px">📄</div><div class="stmt">giấy <b>đứng yên</b></div></div></div>
+      <div class="s keep" data-say="怕" data-auto><div class="py" style="font-size:150px;line-height:1"><span class="t4">pà</span></div><div class="hz lite" style="font-size:50px">怕</div><div class="lab"><div class="emo" style="font-size:110px;margin-top:20px">📄💨</div><div class="stmt">giấy <b style="color:var(--coral)">bay</b></div></div></div>
+    </div>
+    <p class="s tip" style="margin:46px auto 0;max-width:1150px">Tiếng Việt phân biệt b / p bằng <b>rung cổ</b>. Tiếng Trung phân biệt bằng <b>hơi</b>: b không có hơi, p có luồng hơi mạnh.</p>
+  </div>
+  <aside class="note">Cả lớp cầm một tờ giấy mỏng (hoặc giơ lòng bàn tay) cách miệng 5 cm. bà: giấy gần như không động; pà: giấy bay. Lớp Zoom: dùng khăn giấy trước camera. Sẽ luyện đủ 6 cặp ở cuối phần kiến thức.</aside>
+</section>
+
+<!-- 8 GROUP 1 -->
+<section class="slide">
+  <div class="kicker">Nhóm 1 · Âm môi 唇音</div>
+  <div class="body" data-swap>
+    <div class="init" style="align-items:center;justify-content:center;gap:90px;flex:1"><div class="mouth" style="width:440px;height:416px"><span class="mk" style="left:11.0%;top:50.5%">1</span></div><div><div class="kicker">Nhóm 1</div><div style="font-size:64px;font-weight:800;margin-top:8px">Âm môi</div><div class="glt"><span>b</span><span>p</span><span>m</span><span>f</span></div><p class="stmt sub" style="margin-top:18px;max-width:640px">b p m: hai môi khép lại · f: răng trên chạm môi dưới</p></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="b" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">b</span><span class="small" style="font-weight:600">không bật hơi</span></div><p class="anchor">Hai môi khép rồi bật nhẹ, <b>không rung cổ</b> – không phải b tiếng Việt</p><div class="ex-list" data-spot><div class="ex s" data-say="包" data-auto><span class="emo">👜</span><span class="py"><span class="t1">bāo</span></span><span class="hz">包</span><span class="vn">cái túi</span></div><div class="ex s" data-say="笔" data-auto><span class="emo">✏️</span><span class="py"><span class="t3">bǐ</span></span><span class="hz">笔</span><span class="vn">cây bút</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="p" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">p</span><span class="small" style="font-weight:600">bật hơi · cặp với b</span></div><p class="anchor">= <b>b + luồng hơi mạnh</b> · không bao giờ đọc thành <s>ph</s></p><div class="ex-list" data-spot><div class="ex s" data-say="怕" data-auto><span class="emo">😨</span><span class="py"><span class="t4">pà</span></span><span class="hz">怕</span><span class="vn">sợ</span></div><div class="ex s" data-say="苹果" data-auto><span class="emo">🍎</span><span class="py"><span class="t2">píng</span><span class="t3">guǒ</span></span><span class="hz">苹果</span><span class="vn">quả táo</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="m" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">m</span><span class="small" style="font-weight:600">âm mũi</span></div><p class="anchor">Giống <b>m</b> tiếng Việt <span class="emo">✅</span></p><div class="ex-list" data-spot><div class="ex s" data-say="门" data-auto><span class="emo">🚪</span><span class="py"><span class="t2">mén</span></span><span class="hz">门</span><span class="vn">cửa</span></div><div class="ex s" data-say="面" data-auto><span class="emo">🍜</span><span class="py"><span class="t4">miàn</span></span><span class="hz">面</span><span class="vn">mì</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="f" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">f</span><span class="small" style="font-weight:600">môi – răng</span></div><p class="anchor">Giống <b>ph</b> tiếng Việt: răng trên chạm môi dưới</p><div class="ex-list" data-spot><div class="ex s" data-say="饭" data-auto><span class="emo">🍚</span><span class="py"><span class="t4">fàn</span></span><span class="hz">饭</span><span class="vn">cơm</span></div><div class="ex s" data-say="飞机" data-auto><span class="emo">✈️</span><span class="py"><span class="t1">fēi</span><span class="t1">jī</span></span><span class="hz">飞机</span><span class="vn">máy bay</span></div></div></div></div></div>
+  </div>
+  <aside class="note">Mỗi lần → sang một thẻ: video chạy (lần đầu có tiếng) → 2 từ ví dụ tự phát âm. Bấm vào video để xem lại có tiếng. Thẻ p: làm lại thí nghiệm tờ giấy với 怕 pà. Lỗi hay gặp: 怕 đọc "phà".</aside>
+</section>
+
+<!-- 9 GROUP 2 -->
+<section class="slide">
+  <div class="kicker">Nhóm 2 · Đầu lưỡi 舌尖中音</div>
+  <div class="body" data-swap>
+    <div class="init" style="align-items:center;justify-content:center;gap:90px;flex:1"><div class="mouth" style="width:440px;height:416px"><span class="mk" style="left:26.5%;top:42.3%">2</span></div><div><div class="kicker">Nhóm 2</div><div style="font-size:64px;font-weight:800;margin-top:8px">Đầu lưỡi – lợi trên</div><div class="glt"><span>d</span><span>t</span><span>n</span><span>l</span></div><p class="stmt sub" style="margin-top:18px;max-width:640px">Đầu lưỡi chạm lợi trên, ngay sau răng cửa</p></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="d" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">d</span><span class="small" style="font-weight:600">không bật hơi</span></div><p class="anchor">≈ <b>t</b> tiếng Việt (tôi) – không phải <s>đ</s></p><div class="ex-list" data-spot><div class="ex s" data-say="刀" data-auto><span class="emo">🔪</span><span class="py"><span class="t1">dāo</span></span><span class="hz">刀</span><span class="vn">con dao</span></div><div class="ex s" data-say="灯" data-auto><span class="emo">💡</span><span class="py"><span class="t1">dēng</span></span><span class="hz">灯</span><span class="vn">đèn</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="t" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">t</span><span class="small" style="font-weight:600">bật hơi · cặp với d</span></div><p class="anchor">≈ <b>th</b> tiếng Việt (thơ) – có luồng hơi</p><div class="ex-list" data-spot><div class="ex s" data-say="糖" data-auto><span class="emo">🍬</span><span class="py"><span class="t2">táng</span></span><span class="hz">糖</span><span class="vn">kẹo</span></div><div class="ex s" data-say="太阳" data-auto><span class="emo">☀️</span><span class="py"><span class="t4">tài</span><span class="t2">yáng</span></span><span class="hz">太阳</span><span class="vn">mặt trời</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="n" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">n</span><span class="small" style="font-weight:600">âm mũi <span class="emo">👃</span></span></div><p class="anchor">Hơi đi qua mũi – <b>bịt mũi</b> thì không đọc được</p><div class="ex-list" data-spot><div class="ex s" data-say="牛" data-auto><span class="emo">🐮</span><span class="py"><span class="t2">niú</span></span><span class="hz">牛</span><span class="vn">con bò</span></div><div class="ex s" data-say="鸟" data-auto><span class="emo">🐦</span><span class="py"><span class="t3">niǎo</span></span><span class="hz">鸟</span><span class="vn">con chim</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="l" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">l</span><span class="small" style="font-weight:600">âm biên</span></div><p class="anchor">Hơi thoát <b>hai bên lưỡi</b> – bịt mũi vẫn đọc được</p><div class="ex-list" data-spot><div class="ex s" data-say="辣" data-auto><span class="emo">🌶️</span><span class="py"><span class="t4">là</span></span><span class="hz">辣</span><span class="vn">cay</span></div><div class="ex s" data-say="梨" data-auto><span class="emo">🍐</span><span class="py"><span class="t2">lí</span></span><span class="hz">梨</span><span class="vn">quả lê</span></div></div></div></div></div>
+  </div>
+  <aside class="note">d = "t" Việt, t = "th" Việt: quy đổi này giúp HS sửa nhanh nhất. n – l: cả lớp bịt mũi đọc niú và lí – âm nào tắc là n. Một số vùng (Bắc Bộ) hay lẫn n/l: luyện kỹ.</aside>
+</section>
+
+<!-- 10 GROUP 3 -->
+<section class="slide">
+  <div class="kicker">Nhóm 3 · Cuống lưỡi 舌根音</div>
+  <div class="body" data-swap>
+    <div class="init" style="align-items:center;justify-content:center;gap:90px;flex:1"><div class="mouth" style="width:440px;height:416px"><span class="mk" style="left:73.1%;top:45.0%">3</span></div><div><div class="kicker">Nhóm 3</div><div style="font-size:64px;font-weight:800;margin-top:8px">Cuống lưỡi – ngạc mềm</div><div class="glt"><span>g</span><span>k</span><span>h</span></div><p class="stmt sub" style="margin-top:18px;max-width:640px">Cuống lưỡi nâng lên chạm (hoặc gần) ngạc mềm</p></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="g" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">g</span><span class="small" style="font-weight:600">không bật hơi</span></div><p class="anchor">≈ <b>c / k</b> tiếng Việt (cô) – không phải <s>g</s> (gà)</p><div class="ex-list" data-spot><div class="ex s" data-say="狗" data-auto><span class="emo">🐶</span><span class="py"><span class="t3">gǒu</span></span><span class="hz">狗</span><span class="vn">con chó</span></div><div class="ex s" data-say="歌" data-auto><span class="emo">🎤</span><span class="py"><span class="t1">gē</span></span><span class="hz">歌</span><span class="vn">bài hát</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="k" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">k</span><span class="small" style="font-weight:600">bật hơi · cặp với g</span></div><p class="anchor">= <b>g + hơi mạnh</b>: chặn kín rồi bật – không phải <s>kh</s></p><div class="ex-list" data-spot><div class="ex s" data-say="哭" data-auto><span class="emo">😭</span><span class="py"><span class="t1">kū</span></span><span class="hz">哭</span><span class="vn">khóc</span></div><div class="ex s" data-say="看" data-auto><span class="emo">👀</span><span class="py"><span class="t4">kàn</span></span><span class="hz">看</span><span class="vn">nhìn, xem</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="h" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">h</span><span class="small" style="font-weight:600">âm xát</span></div><p class="anchor">≈ <b>kh</b> tiếng Việt (không khí), nhẹ hơn – không phải h tiếng Việt</p><div class="ex-list" data-spot><div class="ex s" data-say="虎" data-auto><span class="emo">🐯</span><span class="py"><span class="t3">hǔ</span></span><span class="hz">虎</span><span class="vn">con hổ</span></div><div class="ex s" data-say="喝" data-auto><span class="emo">🥤</span><span class="py"><span class="t1">hē</span></span><span class="hz">喝</span><span class="vn">uống</span></div></div></div></div></div><div class="s" style="flex-direction:column;align-items:center;justify-content:center;flex:1"><div class="kicker" style="color:var(--amber)">Bộ ba · cùng vần – cùng thanh</div><div style="display:flex;gap:70px;margin-top:20px"><div data-say="古" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">🏺</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t3">gǔ</span></div><div class="hz lite" style="font-size:46px">古</div><div class="small">cổ</div></div><div data-say="苦" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">😖</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t3">kǔ</span></div><div class="hz lite" style="font-size:46px">苦</div><div class="small">đắng</div></div><div data-say="虎" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">🐯</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t3">hǔ</span></div><div class="hz lite" style="font-size:46px">虎</div><div class="small">con hổ</div></div></div><p class="small" style="margin-top:26px;font-size:28px">g chặn kín · k chặn + bật hơi · h hé khe cho hơi xát</p></div>
+  </div>
+  <aside class="note">k ≠ kh: đặt tay trước miệng – k có một cú bật rõ, kh là luồng xát kéo dài. 看 kàn hay bị đọc "khàn". Thẻ cuối: GV đọc ngẫu nhiên gǔ / kǔ / hǔ, HS chỉ hình.</aside>
+</section>
+
+<!-- 11 GROUP 4 -->
+<section class="slide">
+  <div class="kicker">Nhóm 4 · Mặt lưỡi 舌面音</div>
+  <div class="body" data-swap>
+    <div class="init" style="align-items:center;justify-content:center;gap:90px;flex:1"><div class="mouth" style="width:440px;height:416px"><span class="mk" style="left:50.5%;top:34.1%">4</span></div><div><div class="kicker">Nhóm 4</div><div style="font-size:64px;font-weight:800;margin-top:8px">Mặt lưỡi – ngạc cứng</div><div class="glt"><span>j</span><span>q</span><span>x</span></div><p class="stmt sub" style="margin-top:18px;max-width:640px">Đầu lưỡi tì sau răng cửa dưới, mặt lưỡi áp lên ngạc cứng, môi dẹt như cười</p></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="j" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">j</span><span class="small" style="font-weight:600">không bật hơi</span></div><p class="anchor">≈ <b>ch</b> tiếng Việt (cha), mặt lưỡi rộng hơn</p><div class="ex-list" data-spot><div class="ex s" data-say="鸡" data-auto><span class="emo">🐔</span><span class="py"><span class="t1">jī</span></span><span class="hz">鸡</span><span class="vn">con gà</span></div><div class="ex s" data-say="家" data-auto><span class="emo">🏠</span><span class="py"><span class="t1">jiā</span></span><span class="hz">家</span><span class="vn">nhà</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="q" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">q</span><span class="small" style="font-weight:600">bật hơi · cặp với j</span></div><p class="anchor">= <b>j + hơi mạnh</b> · không phải <s>qu</s></p><div class="ex-list" data-spot><div class="ex s" data-say="钱" data-auto><span class="emo">💰</span><span class="py"><span class="t2">qián</span></span><span class="hz">钱</span><span class="vn">tiền</span></div><div class="ex s" data-say="去" data-auto><span class="emo">🚶</span><span class="py"><span class="t4">qù</span></span><span class="hz">去</span><span class="vn">đi</span></div></div><p class="tip s"><b>qù</b>: chữ u sau j q x thật ra đọc là <b>ü</b> (môi tròn) – học kỹ ở Buổi 3.</p></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="x" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">x</span><span class="small" style="font-weight:600">âm xát</span></div><p class="anchor">Cười rộng, đầu lưỡi ghim sau răng dưới – không phải x tiếng Việt</p><div class="ex-list" data-spot><div class="ex s" data-say="西瓜" data-auto><span class="emo">🍉</span><span class="py"><span class="t1">xī</span><span class="t1">guā</span></span><span class="hz">西瓜</span><span class="vn">dưa hấu</span></div><div class="ex s" data-say="熊猫" data-auto><span class="emo">🐼</span><span class="py"><span class="t2">xióng</span><span class="t1">māo</span></span><span class="hz">熊猫</span><span class="vn">gấu trúc</span></div></div></div></div></div><div class="s" style="flex-direction:column;align-items:center;justify-content:center;flex:1"><div class="kicker" style="color:var(--amber)">Bộ ba · cùng vần – cùng thanh</div><div style="display:flex;gap:70px;margin-top:20px"><div data-say="鸡" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">🐔</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t1">jī</span></div><div class="hz lite" style="font-size:46px">鸡</div><div class="small">con gà</div></div><div data-say="七" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">7️⃣</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t1">qī</span></div><div class="hz lite" style="font-size:46px">七</div><div class="small">bảy</div></div><div data-say="西" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">🧭</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t1">xī</span></div><div class="hz lite" style="font-size:46px">西</div><div class="small">phía tây</div></div></div><p class="small" style="margin-top:26px;font-size:28px">j q x chỉ đi với i và ü</p></div>
+  </div>
+  <aside class="note">Lỗi: q đọc "qu" (去 → "quù"), x đọc như x Việt (đầu lưỡi). Cho HS cười rộng, ghim đầu lưỡi sau răng dưới rồi đọc xī. 七 qī đã học ở Buổi 1 – nhắc lại.</aside>
+</section>
+
+<!-- 12 GROUP 5 -->
+<section class="slide">
+  <div class="kicker">Nhóm 5 · Lưỡi phẳng 舌尖前音</div>
+  <div class="body" data-swap>
+    <div class="init" style="align-items:center;justify-content:center;gap:90px;flex:1"><div class="mouth" style="width:440px;height:416px"><span class="mk" style="left:22.6%;top:51.4%">5</span></div><div><div class="kicker">Nhóm 5</div><div style="font-size:64px;font-weight:800;margin-top:8px">Đầu lưỡi phẳng</div><div class="glt"><span>z</span><span>c</span><span>s</span></div><p class="stmt sub" style="margin-top:18px;max-width:640px">Đầu lưỡi đặt sau răng cửa trên, lưỡi để phẳng</p></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="z" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">z</span><span class="small" style="font-weight:600">không bật hơi</span></div><p class="anchor">= <b>t + x</b> đọc liền một hơi (ts) – không phải <s>d / gi</s></p><div class="ex-list" data-spot><div class="ex s" data-say="早" data-auto><span class="emo">🌅</span><span class="py"><span class="t3">zǎo</span></span><span class="hz">早</span><span class="vn">sớm</span></div><div class="ex s" data-say="坐" data-auto><span class="emo">🪑</span><span class="py"><span class="t4">zuò</span></span><span class="hz">坐</span><span class="vn">ngồi</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="c" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">c</span><span class="small" style="font-weight:600">bật hơi · cặp với z</span></div><p class="anchor">= <b>z + hơi mạnh</b> · không phải c (= k) tiếng Việt</p><div class="ex-list" data-spot><div class="ex s" data-say="草" data-auto><span class="emo">🌿</span><span class="py"><span class="t3">cǎo</span></span><span class="hz">草</span><span class="vn">cỏ</span></div><div class="ex s" data-say="菜" data-auto><span class="emo">🥬</span><span class="py"><span class="t4">cài</span></span><span class="hz">菜</span><span class="vn">rau</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="s" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">s</span><span class="small" style="font-weight:600">âm xát</span></div><p class="anchor">≈ <b>x</b> tiếng Việt (xa)</p><div class="ex-list" data-spot><div class="ex s" data-say="伞" data-auto><span class="emo">☂️</span><span class="py"><span class="t3">sǎn</span></span><span class="hz">伞</span><span class="vn">cái ô</span></div><div class="ex s" data-say="四" data-auto><span class="emo">4️⃣</span><span class="py"><span class="t4">sì</span></span><span class="hz">四</span><span class="vn">bốn</span></div></div></div></div></div><div class="s" style="flex-direction:column;align-items:center;justify-content:center;flex:1"><div class="kicker" style="color:var(--amber)">Chú ý · zi ci si</div><div style="display:flex;gap:70px;margin-top:20px"><div data-say="字" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">🔤</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t4">zì</span></div><div class="hz lite" style="font-size:46px">字</div><div class="small">chữ</div></div><div data-say="词" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">📝</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t2">cí</span></div><div class="hz lite" style="font-size:46px">词</div><div class="small">từ</div></div><div data-say="四" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">4️⃣</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t4">sì</span></div><div class="hz lite" style="font-size:46px">四</div><div class="small">bốn</div></div></div><p class="small" style="margin-top:26px;font-size:28px">Sau z c s, chữ <b>i</b> đọc gần <b>"ư"</b> – giữ nguyên lưỡi. 四 không đọc "xì"</p></div>
+  </div>
+  <aside class="note">z: tập "t–x" chậm rồi nối liền. c: thêm tờ giấy. -i sau z c s là vận mẫu riêng (舌尖元音), nghe gần "ư".</aside>
+</section>
+
+<!-- 13 GROUP 6 -->
+<section class="slide">
+  <div class="kicker">Nhóm 6 · Lưỡi uốn 舌尖后音</div>
+  <div class="body" data-swap>
+    <div class="init" style="align-items:center;justify-content:center;gap:90px;flex:1"><div class="mouth" style="width:440px;height:416px"><span class="mk" style="left:33.8%;top:35.5%">6</span></div><div><div class="kicker">Nhóm 6</div><div style="font-size:64px;font-weight:800;margin-top:8px">Đầu lưỡi uốn</div><div class="glt"><span>zh</span><span>ch</span><span>sh</span><span>r</span></div><p class="stmt sub" style="margin-top:18px;max-width:640px">Đầu lưỡi cong lên, chạm phần trước ngạc cứng – uốn vừa đủ, không cuộn sâu</p></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="zh" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">zh</span><span class="small" style="font-weight:600">không bật hơi</span></div><p class="anchor">≈ <b>tr</b> giọng miền Nam, đầu lưỡi cong lên</p><div class="ex-list" data-spot><div class="ex s" data-say="猪" data-auto><span class="emo">🐷</span><span class="py"><span class="t1">zhū</span></span><span class="hz">猪</span><span class="vn">con lợn</span></div><div class="ex s" data-say="纸" data-auto><span class="emo">📄</span><span class="py"><span class="t3">zhǐ</span></span><span class="hz">纸</span><span class="vn">giấy</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="ch" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">ch</span><span class="small" style="font-weight:600">bật hơi · cặp với zh</span></div><p class="anchor">= <b>zh + hơi mạnh</b></p><div class="ex-list" data-spot><div class="ex s" data-say="茶" data-auto><span class="emo">🍵</span><span class="py"><span class="t2">chá</span></span><span class="hz">茶</span><span class="vn">trà</span></div><div class="ex s" data-say="车" data-auto><span class="emo">🚗</span><span class="py"><span class="t1">chē</span></span><span class="hz">车</span><span class="vn">xe</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="sh" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">sh</span><span class="small" style="font-weight:600">âm xát</span></div><p class="anchor">≈ <b>s</b> giọng miền Nam (sông)</p><div class="ex-list" data-spot><div class="ex s" data-say="书" data-auto><span class="emo">📚</span><span class="py"><span class="t1">shū</span></span><span class="hz">书</span><span class="vn">sách</span></div><div class="ex s" data-say="手" data-auto><span class="emo">✋</span><span class="py"><span class="t3">shǒu</span></span><span class="hz">手</span><span class="vn">tay</span></div></div></div></div></div><div class="s" style="flex:1;align-items:center"><div class="vcard"><div class="vbox" data-vid="r" title="Bấm để xem lại có tiếng"><div class="spr"></div><span class="snd emo">🔊</span></div><div><div style="display:flex;align-items:baseline;gap:26px"><span class="ltr">r</span><span class="small" style="font-weight:600">rung cổ</span></div><p class="anchor">Tư thế như <b>sh</b>, thêm rung cổ – không rung lưỡi, không đọc <s>d / gi</s></p><div class="ex-list" data-spot><div class="ex s" data-say="热" data-auto><span class="emo">🥵</span><span class="py"><span class="t4">rè</span></span><span class="hz">热</span><span class="vn">nóng</span></div><div class="ex s" data-say="肉" data-auto><span class="emo">🥩</span><span class="py"><span class="t4">ròu</span></span><span class="hz">肉</span><span class="vn">thịt</span></div></div></div></div></div><div class="s" style="flex-direction:column;align-items:center;justify-content:center;flex:1"><div class="kicker" style="color:var(--amber)">Chú ý · zhi chi shi ri</div><div style="display:flex;gap:70px;margin-top:20px"><div data-say="纸" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">📄</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t3">zhǐ</span></div><div class="hz lite" style="font-size:46px">纸</div><div class="small">giấy</div></div><div data-say="吃" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">🍽️</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t1">chī</span></div><div class="hz lite" style="font-size:46px">吃</div><div class="small">ăn</div></div><div data-say="十" class="ring" style="text-align:center;padding:14px 30px"><div class="emo" style="font-size:130px">🔟</div><div class="py" style="font-size:96px;margin-top:8px"><span class="t2">shí</span></div><div class="hz lite" style="font-size:46px">十</div><div class="small">mười</div></div></div><p class="small" style="margin-top:26px;font-size:28px">Sau zh ch sh r, chữ <b>i</b> cũng đọc gần <b>"ư"</b> – lưỡi vẫn uốn</p></div>
+  </div>
+  <aside class="note">Giọng Bắc không có tr/s cong lưỡi → mượn giọng miền Nam làm điểm tựa. r: kéo dài "sh——" rồi cho dây thanh rung. Kiểm tra: 热 rè – 乐 lè. Ngoài đời nhiều người miền Nam Trung Quốc nói lẫn phẳng/uốn – nghe hiểu nhưng không bắt chước.</aside>
+</section>
+
+<!-- 14 FLAT vs CURLED -->
+<section class="slide">
+  <div class="kicker">Lưỡi phẳng hay lưỡi uốn?</div>
+  <h2>Cô đọc hình nào? Giơ tay trái / phải!</h2>
+  <div class="body" data-swap><div class="init" style="justify-content:center;gap:150px"><div data-say="三" class="ring" style="text-align:center;padding:20px 40px"><div class="emo" style="font-size:150px">3️⃣</div><div class="py" style="font-size:96px;margin-top:10px"><span class="t1">sān</span></div><div class="hz lite" style="font-size:48px">三</div><div class="small">ba · lưỡi phẳng</div></div><div data-say="山" class="ring" style="text-align:center;padding:20px 40px"><div class="emo" style="font-size:150px">⛰️</div><div class="py" style="font-size:96px;margin-top:10px"><span class="t1">shān</span></div><div class="hz lite" style="font-size:48px">山</div><div class="small">núi · lưỡi uốn</div></div></div><div class="s" style="justify-content:center;gap:150px"><div data-say="早" class="ring" style="text-align:center;padding:20px 40px"><div class="emo" style="font-size:150px">🌅</div><div class="py" style="font-size:96px;margin-top:10px"><span class="t3">zǎo</span></div><div class="hz lite" style="font-size:48px">早</div><div class="small">sớm · lưỡi phẳng</div></div><div data-say="找" class="ring" style="text-align:center;padding:20px 40px"><div class="emo" style="font-size:150px">🔍</div><div class="py" style="font-size:96px;margin-top:10px"><span class="t3">zhǎo</span></div><div class="hz lite" style="font-size:48px">找</div><div class="small">tìm · lưỡi uốn</div></div></div><div class="s" style="justify-content:center;gap:150px"><div data-say="擦" class="ring" style="text-align:center;padding:20px 40px"><div class="emo" style="font-size:150px">🧽</div><div class="py" style="font-size:96px;margin-top:10px"><span class="t1">cā</span></div><div class="hz lite" style="font-size:48px">擦</div><div class="small">lau · lưỡi phẳng</div></div><div data-say="插" class="ring" style="text-align:center;padding:20px 40px"><div class="emo" style="font-size:150px">🔌</div><div class="py" style="font-size:96px;margin-top:10px"><span class="t1">chā</span></div><div class="hz lite" style="font-size:48px">插</div><div class="small">cắm · lưỡi uốn</div></div></div></div>
+  <aside class="note">Mỗi cặp: GV bấm ngẫu nhiên một hình, HS giơ tay trái (phẳng) / phải (uốn). Tiếp tục với 四 sì / 十 shí của Buổi 1.</aside>
+</section>
+
+<!-- 15 VN ERRORS -->
+<section class="slide">
+  <div class="kicker">Lỗi hay gặp của người Việt</div>
+  <h2>Chữ giống tiếng Việt – âm thì không</h2>
+  <div class="body" data-spot style="gap:2px"><div class="s er"><span class="erl">p</span><span><span class="no">✗</span> ph (怕 → "phà")</span><span><span class="yes">✓</span> hai môi khép, bật hơi</span></div><div class="s er"><span class="erl">d</span><span><span class="no">✗</span> đ</span><span><span class="yes">✓</span> ≈ t tiếng Việt</span></div><div class="s er"><span class="erl">t</span><span><span class="no">✗</span> t thiếu hơi</span><span><span class="yes">✓</span> ≈ th tiếng Việt</span></div><div class="s er"><span class="erl">k</span><span><span class="no">✗</span> kh (看 → "khàn")</span><span><span class="yes">✓</span> chặn kín rồi bật hơi</span></div><div class="s er"><span class="erl">q</span><span><span class="no">✗</span> qu (去 → "quù")</span><span><span class="yes">✓</span> ≈ ch + hơi mạnh</span></div><div class="s er"><span class="erl">z · c</span><span><span class="no">✗</span> d / gi · k</span><span><span class="yes">✓</span> ts · ts + hơi</span></div><div class="s er"><span class="erl">zh ch sh</span><span><span class="no">✗</span> ch ch x (giọng Bắc)</span><span><span class="yes">✓</span> uốn lưỡi: tr, s giọng Nam</span></div><div class="s er"><span class="erl">r</span><span><span class="no">✗</span> r rung lưỡi / d</span><span><span class="yes">✓</span> như sh + rung cổ</span></div></div>
+  <aside class="note">Mỗi lần → một dòng; GV đọc sai cố ý rồi đọc đúng, HS chỉ ra chỗ sai ("thám tử phát âm"). Dòng zh ch sh: HS miền Nam có lợi thế – mời HS miền Nam đọc mẫu.</aside>
+</section>
+
+<!-- 16 PAPER GAME -->
+<section class="slide">
+  <div class="kicker">Hoạt động · Tờ giấy bay</div>
+  <h2>Âm thứ hai phải làm giấy bay <span class="emo">📄💨</span></h2>
+  <div class="body" data-swap>
+    <div class="init" style="flex-direction:column;align-items:center;justify-content:center">
+      <div class="py" style="font-size:72px;display:flex;gap:46px;color:var(--ink)"><span>b–<b style="color:var(--coral)">p</b></span><span>d–<b style="color:var(--coral)">t</b></span><span>g–<b style="color:var(--coral)">k</b></span><span>j–<b style="color:var(--coral)">q</b></span><span>z–<b style="color:var(--coral)">c</b></span><span>zh–<b style="color:var(--coral)">ch</b></span></div>
+      <p class="stmt sub" style="margin-top:40px">Cầm tờ giấy trước miệng · đọc từng cặp · âm bật hơi phải làm giấy bay</p>
+    </div>
+    <div class="s flash" style="gap:160px"><div data-say="爸" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t4"><span class="ini">b</span>à</span></div><div class="hz">爸</div><div class="emo" style="font-size:80px;margin-top:10px">📄</div></div><div data-say="怕" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t4"><span class="ini">p</span>à</span></div><div class="hz">怕</div><div class="emo" style="font-size:80px;margin-top:10px">📄💨</div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0">1 / 6</div></div><div class="s flash" style="gap:160px"><div data-say="大" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t4"><span class="ini">d</span>à</span></div><div class="hz">大</div><div class="emo" style="font-size:80px;margin-top:10px">📄</div></div><div data-say="他" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t1"><span class="ini">t</span>ā</span></div><div class="hz">他</div><div class="emo" style="font-size:80px;margin-top:10px">📄💨</div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0">2 / 6</div></div><div class="s flash" style="gap:160px"><div data-say="哥" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t1"><span class="ini">g</span>ē</span></div><div class="hz">哥</div><div class="emo" style="font-size:80px;margin-top:10px">📄</div></div><div data-say="科" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t1"><span class="ini">k</span>ē</span></div><div class="hz">科</div><div class="emo" style="font-size:80px;margin-top:10px">📄💨</div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0">3 / 6</div></div><div class="s flash" style="gap:160px"><div data-say="鸡" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t1"><span class="ini">j</span>ī</span></div><div class="hz">鸡</div><div class="emo" style="font-size:80px;margin-top:10px">📄</div></div><div data-say="七" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t1"><span class="ini">q</span>ī</span></div><div class="hz">七</div><div class="emo" style="font-size:80px;margin-top:10px">📄💨</div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0">4 / 6</div></div><div class="s flash" style="gap:160px"><div data-say="知" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t1"><span class="ini">zh</span>ī</span></div><div class="hz">知</div><div class="emo" style="font-size:80px;margin-top:10px">📄</div></div><div data-say="吃" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t1"><span class="ini">ch</span>ī</span></div><div class="hz">吃</div><div class="emo" style="font-size:80px;margin-top:10px">📄💨</div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0">5 / 6</div></div><div class="s flash" style="gap:160px"><div data-say="字" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t4"><span class="ini">z</span>ì</span></div><div class="hz">字</div><div class="emo" style="font-size:80px;margin-top:10px">📄</div></div><div data-say="次" class="ring" style="text-align:center;padding:10px 30px"><div class="big"><span class="t4"><span class="ini">c</span>ì</span></div><div class="hz">次</div><div class="emo" style="font-size:80px;margin-top:10px">📄💨</div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0">6 / 6</div></div>
+  </div>
+  <aside class="note">Mỗi thẻ: GV bấm nghe 2 âm, cả lớp đọc theo với tờ giấy. Vòng 2: GV chỉ đọc một âm, HS đoán "giấy bay hay không" (bật hơi hay không). Đáp án âm bật hơi: p, t, k, q, ch, c.</aside>
+</section>
+
+<!-- 17 DIVIDER -->
+<section class="slide divider">
+  <div class="kicker">Thu hoạch buổi 2</div>
+  <div class="body" style="align-items:center;text-align:center">
+    <div class="emo" style="font-size:150px">🧩</div>
+    <div style="font-size:110px;font-weight:800;margin-top:20px">10 bộ thủ nghe là hiểu</div>
+    <p class="stmt" style="color:#D6EFE8;margin-top:16px">Bộ thủ là “mảnh ghép” của chữ Hán – nghe âm Hán-Việt là đoán được nghĩa</p>
+  </div>
+</section>
+
+<!-- 18 RAD 1-5 -->
+<section class="slide">
+  <div class="kicker">Thu hoạch · Bộ thủ 1 – 5</div>
+  <h2>Nhìn hình – đoán âm Hán-Việt – nghe pinyin</h2>
+  <div class="body">
+    <div data-spot style="display:grid;grid-template-columns:repeat(5,1fr);text-align:center"><div class="s keep" data-say="人" data-auto><div class="emo" style="font-size:80px">🧍</div><div class="hz" style="font-size:80px;line-height:1.25">人</div><div class="lab"><div class="py" style="font-size:84px"><span class="t2"><span class="ini">r</span>én</span></div><div style="font-size:30px;font-weight:700">nhân</div><div class="small" style="font-size:24px">người</div></div></div><div class="s keep" data-say="口" data-auto><div class="emo" style="font-size:80px">👄</div><div class="hz" style="font-size:80px;line-height:1.25">口</div><div class="lab"><div class="py" style="font-size:84px"><span class="t3"><span class="ini">k</span>ǒu</span></div><div style="font-size:30px;font-weight:700">khẩu</div><div class="small" style="font-size:24px">miệng</div></div></div><div class="s keep" data-say="日" data-auto><div class="emo" style="font-size:80px">☀️</div><div class="hz" style="font-size:80px;line-height:1.25">日</div><div class="lab"><div class="py" style="font-size:84px"><span class="t4"><span class="ini">r</span>ì</span></div><div style="font-size:30px;font-weight:700">nhật</div><div class="small" style="font-size:24px">mặt trời</div></div></div><div class="s keep" data-say="月" data-auto><div class="emo" style="font-size:80px">🌙</div><div class="hz" style="font-size:80px;line-height:1.25">月</div><div class="lab"><div class="py" style="font-size:84px"><span class="t4">yuè</span></div><div style="font-size:30px;font-weight:700">nguyệt</div><div class="small" style="font-size:24px">mặt trăng</div></div></div><div class="s keep" data-say="水" data-auto><div class="emo" style="font-size:80px">💧</div><div class="hz" style="font-size:80px;line-height:1.25">水</div><div class="lab"><div class="py" style="font-size:84px"><span class="t3"><span class="ini">sh</span>uǐ</span></div><div style="font-size:30px;font-weight:700">thủy</div><div class="small" style="font-size:24px">nước</div></div></div></div>
+    <p class="s tip" style="margin:46px auto 0;max-width:1100px"><b>yuè</b> không có thanh mẫu – chữ y chỉ là cách viết (Buổi 4). <b>rén</b> và <b>rì</b>: r như sh + rung cổ.</p>
+  </div>
+  <aside class="note">Mỗi lần →: hiện pinyin (thanh mẫu gạch chân) + âm Hán-Việt, tự phát âm. Trước khi bấm, cho HS đoán âm Hán-Việt từ hình. Cả lớp đọc lại 2 lần, chú ý r (人 日), k bật hơi (口), sh (水).</aside>
+</section>
+
+<!-- 19 RAD 6-10 -->
+<section class="slide">
+  <div class="kicker">Thu hoạch · Bộ thủ 6 – 10</div>
+  <h2>Hán-Việt giúp nhớ nghĩa – pinyin giúp đọc đúng</h2>
+  <div class="body">
+    <div data-spot style="display:grid;grid-template-columns:repeat(5,1fr);text-align:center"><div class="s keep" data-say="火" data-auto><div class="emo" style="font-size:80px">🔥</div><div class="hz" style="font-size:80px;line-height:1.25">火</div><div class="lab"><div class="py" style="font-size:84px"><span class="t3"><span class="ini">h</span>uǒ</span></div><div style="font-size:30px;font-weight:700">hỏa</div><div class="small" style="font-size:24px">lửa</div></div></div><div class="s keep" data-say="木" data-auto><div class="emo" style="font-size:80px">🌳</div><div class="hz" style="font-size:80px;line-height:1.25">木</div><div class="lab"><div class="py" style="font-size:84px"><span class="t4"><span class="ini">m</span>ù</span></div><div style="font-size:30px;font-weight:700">mộc</div><div class="small" style="font-size:24px">cây, gỗ</div></div></div><div class="s keep" data-say="山" data-auto><div class="emo" style="font-size:80px">⛰️</div><div class="hz" style="font-size:80px;line-height:1.25">山</div><div class="lab"><div class="py" style="font-size:84px"><span class="t1"><span class="ini">sh</span>ān</span></div><div style="font-size:30px;font-weight:700">sơn</div><div class="small" style="font-size:24px">núi</div></div></div><div class="s keep" data-say="心" data-auto><div class="emo" style="font-size:80px">❤️</div><div class="hz" style="font-size:80px;line-height:1.25">心</div><div class="lab"><div class="py" style="font-size:84px"><span class="t1"><span class="ini">x</span>īn</span></div><div style="font-size:30px;font-weight:700">tâm</div><div class="small" style="font-size:24px">tim, lòng</div></div></div><div class="s keep" data-say="女" data-auto><div class="emo" style="font-size:80px">👩</div><div class="hz" style="font-size:80px;line-height:1.25">女</div><div class="lab"><div class="py" style="font-size:84px"><span class="t3"><span class="ini">n</span>ǚ</span></div><div style="font-size:30px;font-weight:700">nữ</div><div class="small" style="font-size:24px">phụ nữ</div></div></div></div>
+    <p class="s tip" style="margin:46px auto 0;max-width:1100px"><b>huǒ</b>: h ≈ kh Việt · <b>xīn</b>: cười rộng, không phải x Việt · <b>nǚ</b>: n mũi, bịt mũi thử!</p>
+  </div>
+  <aside class="note">Hỏi nhanh: "Thủy hỏa" là gì? "Sơn thủy"? "Nhật nguyệt"? – HS dùng vốn Hán-Việt để nhớ nghĩa ngay.</aside>
+</section>
+
+<!-- 20 RADICAL FORMS -->
+<section class="slide">
+  <div class="kicker">Bộ thủ đổi dáng</div>
+  <h2>Khi đứng bên trái hoặc bên dưới, bộ thủ “thu nhỏ” lại</h2>
+  <div class="body">
+    <div data-spot style="display:grid;grid-template-columns:repeat(4,1fr)"><div class="s" style="text-align:center"><div style="display:flex;align-items:center;justify-content:center;gap:16px"><span class="hz lite" style="font-size:60px">人</span><span style="font-size:40px;color:var(--faint)">→</span><span class="hz" style="font-size:96px;color:var(--jade)">亻</span></div><div style="font-size:26px;font-weight:700;margin:4px 0 10px">nhân đứng</div><div data-say="你" style="display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:8px"><span class="py" style="font-size:52px"><span class="t3">nǐ</span></span><span class="hz lite" style="font-size:40px">你</span><span class="small">bạn</span></div><div data-say="他" style="display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:8px"><span class="py" style="font-size:52px"><span class="t1">tā</span></span><span class="hz lite" style="font-size:40px">他</span><span class="small">anh ấy</span></div></div><div class="s" style="text-align:center"><div style="display:flex;align-items:center;justify-content:center;gap:16px"><span class="hz lite" style="font-size:60px">水</span><span style="font-size:40px;color:var(--faint)">→</span><span class="hz" style="font-size:96px;color:var(--jade)">氵</span></div><div style="font-size:26px;font-weight:700;margin:4px 0 10px">ba chấm thủy</div><div data-say="河" style="display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:8px"><span class="py" style="font-size:52px"><span class="t2">hé</span></span><span class="hz lite" style="font-size:40px">河</span><span class="small">sông</span></div><div data-say="海" style="display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:8px"><span class="py" style="font-size:52px"><span class="t3">hǎi</span></span><span class="hz lite" style="font-size:40px">海</span><span class="small">biển</span></div></div><div class="s" style="text-align:center"><div style="display:flex;align-items:center;justify-content:center;gap:16px"><span class="hz lite" style="font-size:60px">心</span><span style="font-size:40px;color:var(--faint)">→</span><span class="hz" style="font-size:96px;color:var(--jade)">忄</span></div><div style="font-size:26px;font-weight:700;margin:4px 0 10px">tâm đứng</div><div data-say="忙" style="display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:8px"><span class="py" style="font-size:52px"><span class="t2">máng</span></span><span class="hz lite" style="font-size:40px">忙</span><span class="small">bận</span></div><div data-say="快" style="display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:8px"><span class="py" style="font-size:52px"><span class="t4">kuài</span></span><span class="hz lite" style="font-size:40px">快</span><span class="small">nhanh</span></div></div><div class="s" style="text-align:center"><div style="display:flex;align-items:center;justify-content:center;gap:16px"><span class="hz lite" style="font-size:60px">火</span><span style="font-size:40px;color:var(--faint)">→</span><span class="hz" style="font-size:96px;color:var(--jade)">灬</span></div><div style="font-size:26px;font-weight:700;margin:4px 0 10px">bốn chấm hỏa</div><div data-say="热" style="display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:8px"><span class="py" style="font-size:52px"><span class="t4">rè</span></span><span class="hz lite" style="font-size:40px">热</span><span class="small">nóng</span></div><div data-say="点" style="display:flex;gap:14px;align-items:baseline;justify-content:center;margin-top:8px"><span class="py" style="font-size:52px"><span class="t3">diǎn</span></span><span class="hz lite" style="font-size:40px">点</span><span class="small">điểm, giờ</span></div></div></div>
+    <p class="s tip" style="margin:44px auto 0;max-width:1100px"><span class="zh">河</span> hé, <span class="zh">海</span> hǎi có bộ thủy – gặp lại ở Buổi 3: <b>Hà Nội, Hải Phòng</b>.</p>
+  </div>
+  <aside class="note">Bấm vào từng từ để nghe. Chỉ cần HS nhận ra bộ, không yêu cầu nhớ chữ ví dụ. Hỏi: 你 và 他 có bộ gì? → nhân đứng → liên quan đến người.</aside>
+</section>
+
+<!-- 21 PRACTICE 1 -->
+<section class="slide">
+  <div class="kicker">Luyện tập · Cấp 1</div>
+  <h2>Nghe – chọn âm đầu đúng</h2>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);text-align:center"><div><div class="small" style="font-weight:700">(1)</div><button class="au" data-say="跑" style="margin:14px 0">🔊</button><div class="py" style="font-size:40px;color:var(--sub)">bǎo / pǎo</div><div class="s"><div class="py" style="font-size:72px;margin-top:10px"><span class="t3">pǎo</span></div><div class="small"><span class="zh">跑</span></div></div></div><div><div class="small" style="font-weight:700">(2)</div><button class="au" data-say="东" style="margin:14px 0">🔊</button><div class="py" style="font-size:40px;color:var(--sub)">dōng / tōng</div><div class="s"><div class="py" style="font-size:72px;margin-top:10px"><span class="t1">dōng</span></div><div class="small"><span class="zh">东</span></div></div></div><div><div class="small" style="font-weight:700">(3)</div><button class="au" data-say="女" style="margin:14px 0">🔊</button><div class="py" style="font-size:40px;color:var(--sub)">nǚ / lǚ</div><div class="s"><div class="py" style="font-size:72px;margin-top:10px"><span class="t3">nǚ</span></div><div class="small"><span class="zh">女</span></div></div></div><div><div class="small" style="font-weight:700">(4)</div><button class="au" data-say="看" style="margin:14px 0">🔊</button><div class="py" style="font-size:40px;color:var(--sub)">kàn / hàn</div><div class="s"><div class="py" style="font-size:72px;margin-top:10px"><span class="t4">kàn</span></div><div class="small"><span class="zh">看</span></div></div></div><div><div class="small" style="font-weight:700">(5)</div><button class="au" data-say="吃" style="margin:14px 0">🔊</button><div class="py" style="font-size:40px;color:var(--sub)">qī / chī</div><div class="s"><div class="py" style="font-size:72px;margin-top:10px"><span class="t1">chī</span></div><div class="small"><span class="zh">吃</span></div></div></div><div><div class="small" style="font-weight:700">(6)</div><button class="au" data-say="山" style="margin:14px 0">🔊</button><div class="py" style="font-size:40px;color:var(--sub)">sān / shān</div><div class="s"><div class="py" style="font-size:72px;margin-top:10px"><span class="t1">shān</span></div><div class="small"><span class="zh">山</span></div></div></div></div>
+  </div>
+  <aside class="note">Bấm 🔊 cho cả lớp nghe 2 lần, HS giơ 1 ngón (đáp án trái) hoặc 2 ngón (đáp án phải). Bấm → để hiện đáp án từng câu. Đáp án: pǎo 跑 · dōng 东 · nǚ 女 · kàn 看 · chī 吃 · shān 山.</aside>
+</section>
+
+<!-- 22 PRACTICE 2 -->
+<section class="slide">
+  <div class="kicker">Luyện tập · Cấp 2</div>
+  <h2>Nghe bộ thủ – điền thanh mẫu</h2>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(9,1fr)"><div data-say="人" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">🧍</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t2">én</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t2"><span class="ini">r</span>én</span></div><div class="hz lite" style="font-size:36px">人</div></div></div><div data-say="口" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">👄</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t3">ǒu</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t3"><span class="ini">k</span>ǒu</span></div><div class="hz lite" style="font-size:36px">口</div></div></div><div data-say="日" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">☀️</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t4">ì</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t4"><span class="ini">r</span>ì</span></div><div class="hz lite" style="font-size:36px">日</div></div></div><div data-say="水" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">💧</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t3">uǐ</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t3"><span class="ini">sh</span>uǐ</span></div><div class="hz lite" style="font-size:36px">水</div></div></div><div data-say="火" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">🔥</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t3">uǒ</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t3"><span class="ini">h</span>uǒ</span></div><div class="hz lite" style="font-size:36px">火</div></div></div><div data-say="木" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">🌳</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t4">ù</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t4"><span class="ini">m</span>ù</span></div><div class="hz lite" style="font-size:36px">木</div></div></div><div data-say="山" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">⛰️</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t1">ān</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t1"><span class="ini">sh</span>ān</span></div><div class="hz lite" style="font-size:36px">山</div></div></div><div data-say="心" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">❤️</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t1">īn</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t1"><span class="ini">x</span>īn</span></div><div class="hz lite" style="font-size:36px">心</div></div></div><div data-say="女" class="ring" style="text-align:center;padding:8px 0"><div class="emo" style="font-size:64px">👩</div><div class="py" style="font-size:52px;margin-top:6px"><span data-g="ans0" class="blank">_</span><span class="t3">ǚ</span></div><div data-g="ans"><div class="py" style="font-size:52px"><span class="t3"><span class="ini">n</span>ǚ</span></div><div class="hz lite" style="font-size:36px">女</div></div></div></div>
+    <i class="s" data-group="ans"></i>
+    <p class="s small" style="text-align:center;margin-top:44px;font-size:28px">r · k · r · sh · h · m · sh · x · n – đủ cả 6 nhóm vị trí!</p>
+  </div>
+  <style>.blank{display:inline-block;min-width:34px;border-bottom:4px solid var(--faint);color:transparent;margin-right:4px}.blank[data-g]{opacity:1;transform:none}</style>
+  <aside class="note">Bấm vào từng hình để nghe (thứ tự tuỳ ý), HS viết thanh mẫu ra giấy. Bấm → hiện đáp án cả hàng. Đáp án: rén, kǒu, rì, shuǐ, huǒ, mù, shān, xīn, nǚ.</aside>
+</section>
+
+<!-- 23 GAME -->
+<section class="slide">
+  <div class="kicker">Luyện tập · Cấp 2 · Trò chơi</div>
+  <h2>Ghép bộ – đoán chữ <span class="emo">🧩</span></h2>
+  <div class="body" data-swap>
+    <div class="init" style="flex-direction:column;align-items:center;justify-content:center;flex:1">
+      <div class="emo" style="font-size:120px">🧩 + 🧩 = ❓</div>
+      <p class="stmt sub" style="margin-top:30px;text-align:center">Hai mảnh ghép → một chữ mới. Đội nào đoán đúng <b style="color:var(--ink)">nghĩa</b> trước được 1 điểm,<br>đọc đúng <b style="color:var(--ink)">pinyin</b> được thêm 1 điểm.</p>
+    </div>
+    <div class="s" style="align-items:center;justify-content:center;gap:56px;flex:1"><span class="hz" style="font-size:120px">日</span><span style="font-size:80px;color:var(--faint)">+</span><span class="hz" style="font-size:120px">月</span><span style="font-size:80px;color:var(--faint)">=</span><div class="s" data-say="明" data-auto style="text-align:center;min-width:330px"><div class="hz" style="font-size:120px;line-height:1.1">明</div><div><div class="py" style="font-size:80px"><span class="t2">míng</span></div><div style="font-size:30px;font-weight:700">minh <span class="emo">💡</span></div><div class="small">sáng</div></div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:22px;color:var(--faint)">1 / 5</div></div><div class="s" style="align-items:center;justify-content:center;gap:56px;flex:1"><span class="hz" style="font-size:120px">木</span><span style="font-size:80px;color:var(--faint)">+</span><span class="hz" style="font-size:120px">木</span><span style="font-size:80px;color:var(--faint)">=</span><div class="s" data-say="林" data-auto style="text-align:center;min-width:330px"><div class="hz" style="font-size:120px;line-height:1.1">林</div><div><div class="py" style="font-size:80px"><span class="t2">lín</span></div><div style="font-size:30px;font-weight:700">lâm <span class="emo">🌲</span></div><div class="small">rừng</div></div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:22px;color:var(--faint)">2 / 5</div></div><div class="s" style="align-items:center;justify-content:center;gap:56px;flex:1"><span class="hz" style="font-size:120px">人</span><span style="font-size:80px;color:var(--faint)">+</span><span class="hz" style="font-size:120px">木</span><span style="font-size:80px;color:var(--faint)">=</span><div class="s" data-say="休" data-auto style="text-align:center;min-width:330px"><div class="hz" style="font-size:120px;line-height:1.1">休</div><div><div class="py" style="font-size:80px"><span class="t1">xiū</span></div><div style="font-size:30px;font-weight:700">hưu <span class="emo">😌</span></div><div class="small">nghỉ ngơi</div></div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:22px;color:var(--faint)">3 / 5</div></div><div class="s" style="align-items:center;justify-content:center;gap:56px;flex:1"><span class="hz" style="font-size:120px">女</span><span style="font-size:80px;color:var(--faint)">+</span><span class="hz" style="font-size:120px">子</span><span style="font-size:80px;color:var(--faint)">=</span><div class="s" data-say="好" data-auto style="text-align:center;min-width:330px"><div class="hz" style="font-size:120px;line-height:1.1">好</div><div><div class="py" style="font-size:80px"><span class="t3">hǎo</span></div><div style="font-size:30px;font-weight:700">hảo <span class="emo">👍</span></div><div class="small">tốt</div></div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:22px;color:var(--faint)">4 / 5</div></div><div class="s" style="align-items:center;justify-content:center;gap:56px;flex:1"><span class="hz" style="font-size:120px">火</span><span style="font-size:80px;color:var(--faint)">+</span><span class="hz" style="font-size:120px">火</span><span style="font-size:80px;color:var(--faint)">=</span><div class="s" data-say="炎" data-auto style="text-align:center;min-width:330px"><div class="hz" style="font-size:120px;line-height:1.1">炎</div><div><div class="py" style="font-size:80px"><span class="t2">yán</span></div><div style="font-size:30px;font-weight:700">viêm <span class="emo">🥵</span></div><div class="small">nóng bức</div></div></div><div class="cnt" style="position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:22px;color:var(--faint)">5 / 5</div></div>
+  </div>
+  <aside class="note">Mỗi thẻ 2 bước: hiện phép ghép → HS đoán nghĩa → → hiện chữ, pinyin, Hán-Việt (tự phát âm). 子 = con (chưa học, GV giới thiệu nhanh): phụ nữ bế con → tốt. 休: người tựa gốc cây → nghỉ. Lớp Zoom: chia 2 đội, trả lời trong khung chat.</aside>
+</section>
+
+<!-- 24 PRACTICE 3 -->
+<section class="slide">
+  <div class="kicker">Luyện tập · Cấp 3 · Giao tiếp</div>
+  <h2>Tên Hán-Việt của bạn có bộ thủ nào?</h2>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr)"><div data-say="明" class="ring" style="text-align:center;padding:12px 0"><div style="font-size:30px;font-weight:700">Minh</div><div class="py" style="font-size:64px"><span class="t2">Míng</span></div><div class="hz lite" style="font-size:44px">明</div><div class="small" style="font-size:24px"><span class="zh">日 + 月</span></div></div><div data-say="林" class="ring" style="text-align:center;padding:12px 0"><div style="font-size:30px;font-weight:700">Lâm</div><div class="py" style="font-size:64px"><span class="t2">Lín</span></div><div class="hz lite" style="font-size:44px">林</div><div class="small" style="font-size:24px"><span class="zh">木 + 木</span></div></div><div data-say="心" class="ring" style="text-align:center;padding:12px 0"><div style="font-size:30px;font-weight:700">Tâm</div><div class="py" style="font-size:64px"><span class="t1">Xīn</span></div><div class="hz lite" style="font-size:44px">心</div><div class="small" style="font-size:24px"><span class="zh">心</span></div></div><div data-say="海" class="ring" style="text-align:center;padding:12px 0"><div style="font-size:30px;font-weight:700">Hải</div><div class="py" style="font-size:64px"><span class="t3">Hǎi</span></div><div class="hz lite" style="font-size:44px">海</div><div class="small" style="font-size:24px"><span class="zh">氵 (水)</span></div></div><div data-say="秋" class="ring" style="text-align:center;padding:12px 0"><div style="font-size:30px;font-weight:700">Thu</div><div class="py" style="font-size:64px"><span class="t1">Qiū</span></div><div class="hz lite" style="font-size:44px">秋</div><div class="small" style="font-size:24px"><span class="zh">禾 + 火</span></div></div></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:80px;margin-top:40px">
+      <div data-say="我叫明。" class="ring" style="padding:10px 26px"><div class="py" style="font-size:60px"><span class="t3">Wǒ</span> <span class="t4">jiào</span> <span class="t2">Míng</span>.</div><div class="hz lite" style="font-size:40px">我叫明。 <span class="small" style="font-family:var(--vi)">Tôi tên là Minh.</span></div></div>
+      <div data-spot style="display:flex;flex-direction:column;gap:14px;white-space:nowrap">
+        <div class="s stmt" style="font-size:30px"><b style="color:var(--jade)">1</b>  A: <b>Wǒ jiào …</b> + tên</div>
+        <div class="s stmt" style="font-size:30px"><b style="color:var(--jade)">2</b>  B: đoán bộ thủ trong tên A</div>
+        <div class="s stmt" style="font-size:30px"><b style="color:var(--jade)">3</b>  Đổi vai <span class="emo">🔁</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="note">GV chuẩn bị trước chữ Hán của tên HS (một tên Hán-Việt có thể ứng với nhiều chữ, ví dụ Minh 明/铭 – chọn chữ thông dụng). 禾 (lúa) chưa học – chỉ cần nhận ra 火. Chấm: thanh mẫu đúng (Qiū: q bật hơi; Xīn: x mặt lưỡi), thanh điệu đúng. Tên riêng viết hoa chữ cái đầu (Buổi 4).</aside>
+</section>
+
+<!-- 25 RHYME -->
+<section class="slide">
+  <div class="kicker">Vè lưỡi phẳng – lưỡi uốn</div>
+  <h2>Bốn là bốn, mười là mười</h2>
+  <div class="body" style="align-items:center;text-align:center">
+    <div class="emo" style="font-size:110px;letter-spacing:24px">4️⃣🔟</div>
+    <div class="s py" data-say="四是四，十是十，十四是十四，四十是四十。" data-auto style="font-size:68px;margin-top:30px;line-height:1.35"><span class="t4">Sì</span> <span class="t4">shì</span> <span class="t4">sì</span>, <span class="t2">shí</span> <span class="t4">shì</span> <span class="t2">shí</span>,<br><span class="t2">shí</span><span class="t4">sì</span> <span class="t4">shì</span> <span class="t2">shí</span><span class="t4">sì</span>, <span class="t4">sì</span><span class="t2">shí</span> <span class="t4">shì</span> <span class="t4">sì</span><span class="t2">shí</span>.</div>
+    <div class="hz lite" style="font-size:52px;margin-top:14px">四是四，十是十，十四是十四，四十是四十。</div>
+    <p class="s small" style="margin-top:34px;font-size:28px">Thi đọc 3 lần liên tục, nhanh dần – s phẳng, sh uốn, đúng thanh!</p>
+  </div>
+  <aside class="note">sì (lưỡi phẳng, thanh 4) – shì (lưỡi uốn, thanh 4) – shí (lưỡi uốn, thanh 2). Chia lớp 2 đội đọc nối tiếp từng vế.</aside>
+</section>
+
+<!-- 26 SUMMARY -->
+<section class="slide">
+  <div class="kicker">Tổng kết buổi 2</div>
+  <h2>Bạn đã mang về được gì?</h2>
+  <div class="body" style="flex-direction:row;gap:80px;align-items:center">
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px">
+      <div class="s stmt"><span class="emo">✅</span> 21 thanh mẫu · 6 vị trí: môi · đầu lưỡi · cuống lưỡi · mặt lưỡi · lưỡi phẳng · lưỡi uốn</div>
+      <div class="s stmt"><span class="emo">✅</span> 6 cặp bật hơi: <b>b–p · d–t · g–k · j–q · z–c · zh–ch</b></div>
+      <div class="s stmt"><span class="emo">🎁</span> 10 bộ thủ: <span class="zh">人 口 日 月 水 火 木 山 心 女</span></div>
+    </div>
+    <div class="s" style="width:480px;background:#fff;border-radius:32px;padding:36px 40px;box-shadow:0 12px 34px rgba(28,36,38,.07)">
+      <div class="kicker" style="color:var(--amber)">Bài về nhà</div>
+      <p class="stmt" style="font-size:28px;margin-top:12px">1. Đọc bảng 21 thanh mẫu với tờ giấy<br>2. Viết và đọc 10 bộ thủ<br>3. Vè <b>Sì shì sì, shí shì shí</b></p>
+      <p class="small" style="margin-top:18px">Buổi sau: <span class="emo">🎯</span> Vận mẫu · <span class="emo">🇻🇳</span> 10 địa danh Việt Nam</p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /stage -->
+<div id="notes"><h4>GHI CHÚ GIÁO VIÊN · phím N để ẩn</h4><div id="notes-body"></div></div>
+
+<script>
+/*AUDIO_START*/const AUDIO={"饱": "a/f0dd1c50d7.mp3", "跑": "a/893ea31a65.mp3", "好": "a/276027eb58.mp3", "草": "a/fca41646bf.mp3", "爸": "a/c57927deb9.mp3", "怕": "a/a9ba104974.mp3", "包": "a/22523c4197.mp3", "笔": "a/a2caf17fea.mp3", "苹果": "a/c9606fa688.mp3", "门": "a/4d4f8a165c.mp3", "面": "a/8cc4f4b896.mp3", "饭": "a/665e206d22.mp3", "飞机": "a/e2115677e3.mp3", "刀": "a/15a66f6713.mp3", "灯": "a/cfe5b69f8c.mp3", "糖": "a/6950e26593.mp3", "太阳": "a/b8081fde01.mp3", "牛": "a/d6b2af568f.mp3", "鸟": "a/5c3270327d.mp3", "辣": "a/9430ef0627.mp3", "梨": "a/f997766d45.mp3", "狗": "a/7c390e579b.mp3", "歌": "a/cbb35c041c.mp3", "哭": "a/734862ee27.mp3", "看": "a/3be5468b6d.mp3", "虎": "a/6e29a814d3.mp3", "喝": "a/b13a972b81.mp3", "古": "a/f5b2e0c7e7.mp3", "苦": "a/e7632e5dbb.mp3", "鸡": "a/2fa7ef7151.mp3", "家": "a/e4f76575cb.mp3", "钱": "a/98b393af81.mp3", "去": "a/da1713d16f.mp3", "西瓜": "a/24a4f04eeb.mp3", "熊猫": "a/dd25b0a515.mp3", "七": "a/cb080a5736.mp3", "西": "a/66de3d77fc.mp3", "早": "a/bdd8fc45d4.mp3", "坐": "a/a4a8c77810.mp3", "菜": "a/01f5619016.mp3", "伞": "a/526c577b07.mp3", "四": "a/6df9ce1a4d.mp3", "字": "a/e3a2987e2a.mp3", "词": "a/16016492e7.mp3", "猪": "a/9176755f75.mp3", "纸": "a/6acd6e9320.mp3", "茶": "a/77634ecda7.mp3", "车": "a/a026e3ab8c.mp3", "书": "a/f334d43c99.mp3", "手": "a/994c844803.mp3", "热": "a/8f7accbe9d.mp3", "肉": "a/b2607cb39b.mp3", "吃": "a/ff851d555e.mp3", "十": "a/598762ef19.mp3", "三": "a/84e4572fd3.mp3", "山": "a/8d177edbc1.mp3", "找": "a/8e45d9dc98.mp3", "擦": "a/640dcb18f7.mp3", "插": "a/10434589f2.mp3", "大": "a/aa3ce90685.mp3", "他": "a/6a3f14bf2f.mp3", "哥": "a/51f43f846c.mp3", "科": "a/fd3e107b11.mp3", "知": "a/46798cbd09.mp3", "次": "a/637ccee259.mp3", "人": "a/85fb6914bb.mp3", "口": "a/57f339c59f.mp3", "日": "a/b6bdcb2609.mp3", "月": "a/9d01599378.mp3", "水": "a/76d68a4dfe.mp3", "火": "a/0e8df9bab3.mp3", "木": "a/ded4db1a5c.mp3", "心": "a/6f2429200f.mp3", "女": "a/2bacfc5bc1.mp3", "你": "a/1cc28ec539.mp3", "河": "a/cf21cc9654.mp3", "海": "a/710628ada7.mp3", "忙": "a/562cc3621d.mp3", "快": "a/773b75bbf1.mp3", "点": "a/f63638be97.mp3", "东": "a/3e1f6e4109.mp3", "明": "a/7b44fd3f28.mp3", "林": "a/4d1cd5dd90.mp3", "休": "a/ee67533ff5.mp3", "炎": "a/5ed808bdfd.mp3", "秋": "a/9c7dbe3dda.mp3", "我叫明。": "a/0068be23a8.mp3", "四是四，十是十，十四是十四，四十是四十。": "a/c00b580448.mp3"};/*AUDIO_END*/
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const notes=document.getElementById('notes'), notesBody=document.getElementById('notes-body');
+  const bar=document.createElement('div'); bar.id='bar'; stage.appendChild(bar);
+  const foot=document.createElement('div'); foot.id='foot';
+  foot.innerHTML='<div><b>HuongHSK</b> · Buổi 2 · Thanh mẫu</div><div id="nav"><button id="bp" title="Lùi (←)">◀</button><span id="pg" style="min-width:70px;text-align:center"></span><button id="bn" title="Tiếp (→)">▶</button><button id="bf" title="Toàn màn hình (F)">⛶</button></div>';
+  stage.appendChild(foot);
+  const pg=foot.querySelector('#pg');
+  function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  addEventListener('resize',fit); fit();
+
+  const COL={1:'var(--t1)',2:'var(--t2)',3:'var(--t3)',4:'var(--t4)'};
+  const LV={1:[5,5],2:[3,5],4:[5,1]};
+  function path(t,x0,x1,Y){
+    if(t==3) return 'M'+x0+' '+Y(2)+' C'+(x0+(x1-x0)*.28)+' '+(Y(1)+12)+', '+(x0+(x1-x0)*.55)+' '+(Y(1)+12)+', '+x1+' '+Y(4);
+    return 'M'+x0+' '+Y(LV[t][0])+' L'+x1+' '+Y(LV[t][1]);
+  }
+  function gridLines(w,Y,x0,lab){let g='';for(let l=1;l<=5;l++){g+='<line x1="'+x0+'" x2="'+(w-6)+'" y1="'+Y(l)+'" y2="'+Y(l)+'" stroke="#ECE6DC" stroke-width="2"/>'+(lab?'<text x="'+(x0-26)+'" y="'+(Y(l)+7)+'" font-size="20" fill="#B7BEC1" font-family="Be Vietnam Pro, Arial, sans-serif">'+l+'</text>':'');}return g;}
+
+  /* contour charts */
+  document.querySelectorAll('.contour').forEach(el=>{
+    const k=el.dataset.kind, w=+el.dataset.w, h=+el.dataset.h;
+    const top=24, bot=(k==='steps4')?h-90:h-24, Y=l=>top+(5-l)*(bot-top)/4;
+    let s='<svg width="'+w+'" height="'+(k==='steps4'?h+20:h)+'" viewBox="0 0 '+w+' '+(k==='steps4'?h+20:h)+'">';
+    if(k==='all4'){
+      s+=gridLines(w,Y,40,true); const seg=(w-60)/4;
+      [1,2,3,4].forEach((t,i)=>{const x0=60+i*seg+18,x1=60+(i+1)*seg-18;s+='<g><path class="draw" pathLength="1" d="'+path(t,x0,x1,Y)+'" stroke="'+COL[t]+'" stroke-width="14" fill="none" stroke-linecap="round"/></g>';});
+    } else if(k==='steps4'){
+      s+=gridLines(w,Y,60,true); const seg=(w-90)/4;
+      const py={1:'mā · 55',2:'má · 35',3:'mǎ · 214',4:'mà · 51'}, say={1:'妈',2:'麻',3:'马',4:'骂'};
+      [1,2,3,4].forEach((t,i)=>{const x0=90+i*seg+30,x1=90+(i+1)*seg-30,cx=(x0+x1)/2;
+        s+='<g class="s" data-say="'+say[t]+'" data-auto style="cursor:pointer"><path class="draw" pathLength="1" d="'+path(t,x0,x1,Y)+'" stroke="'+COL[t]+'" stroke-width="16" fill="none" stroke-linecap="round"/><text x="'+cx+'" y="'+(h-24)+'" text-anchor="middle" font-size="46" font-weight="700" fill="'+COL[t]+'" font-family="Be Vietnam Pro, Arial, sans-serif">'+py[t]+'</text><text x="'+cx+'" y="'+(h+12)+'" text-anchor="middle" font-size="24" fill="#6E777B" font-family="Be Vietnam Pro, Arial, sans-serif">Thanh '+t+'</text></g>';});
+    } else {
+      const t=+k; s+=gridLines(w,Y,40,true);
+      s+='<path class="draw" pathLength="1" d="'+path(t,70,w-40,Y)+'" stroke="'+COL[t]+'" stroke-width="16" fill="none" stroke-linecap="round"/>';
+      if(t===3) s+='<path class="half" d="M70 '+Y(2)+' L'+(w-40)+' '+Y(1)+'" stroke="'+COL[t]+'" stroke-width="7" stroke-dasharray="14 12" fill="none"/>';
+    }
+    el.innerHTML=s+'</svg>';
+  });
+
+  /* hand-drawing boxes: finger follows the tone path */
+  document.querySelectorAll('.hb').forEach(el=>{
+    const t=+el.dataset.tone, w=+el.dataset.w, h=+el.dataset.h, fs=+el.dataset.f||90;
+    const pad=Math.round(h*.12), Y=l=>pad+(5-l)*(h-2*pad)/4, x0=Math.round(w*.12), x1=Math.round(w*.88);
+    const d=path(t,x0,x1,Y);
+    el.style.width=w+'px'; el.style.height=h+'px';
+    el.innerHTML='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+gridLines(w,Y,10,false)+'<path class="p" pathLength="1" d="'+d+'" stroke="'+COL[t]+'" stroke-width="'+Math.round(h/16)+'" fill="none" stroke-linecap="round"/></svg><div class="f" style="font-size:'+fs+'px;offset-path:path(\''+d+'\')">☝️</div>';
+  });
+  function replayHB(card){card.querySelectorAll('.hb:not(.loop) .p, .hb:not(.loop) .f').forEach(x=>{x.style.animation='none';void x.offsetWidth;x.style.animation='';});}
+
+  /* audio: recorded clips via Web Audio (works even where <audio> data: URLs are blocked) → Google voice → device voice */
+  const toast=document.createElement('div');toast.id='toast';document.body.appendChild(toast);
+  function say(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),4200);}
+  let actx=null;
+  function ctx(){if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C();}if(actx.state==='suspended')actx.resume();return actx;}
+  function ab(uri){const bin=atob(uri.slice(uri.indexOf(',')+1));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;}
+  const bufs=new Map();
+  function getBuf(t){if(!bufs.has(t)){const c=ctx();bufs.set(t,c?new Promise((res,rej)=>{try{const r=fetch(AUDIO[t]).then(r=>r.arrayBuffer()).then(b=>{const r2=c.decodeAudioData(b,res,rej);if(r2&&r2.catch)r2.catch(rej);}).catch(rej);if(r&&r.catch)r.catch(rej);}catch(e){rej(e);}}):Promise.reject('no ctx'));}return bufs.get(t);}
+  function preload(slide){if(!actx)return;slide.querySelectorAll('[data-say]').forEach(e=>{if(AUDIO[e.dataset.say])getBuf(e.dataset.say).catch(()=>{});});}
+  const GURL=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q='+encodeURIComponent(t);
+  let zhVoice=null;
+  function pickVoice(){const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/google/i.test(x.name)&&/zh[-_]CN/i.test(x.lang))||v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null;}
+  if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+  let keepU=null,warned=false;
+  function speak(t,el,why){
+    if(!warned&&why){warned=true;say(why);}
+    if(!('speechSynthesis' in window)){done(el);return;}
+    speechSynthesis.cancel(); const txt=t.length<=2?t+'。':t;
+    setTimeout(()=>{const u=new SpeechSynthesisUtterance(txt);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.8;u.onend=u.onerror=()=>done(el);keepU=u;speechSynthesis.speak(u);},80);
+  }
+  function done(el){el&&el.classList.remove('playing');}
+  let curEl=null,curSrc=null,token=0;
+  function stopAll(){if(curSrc){try{curSrc.stop();}catch(e){}curSrc=null;}if(curEl){curEl.pause();curEl=null;}if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));}
+  function playURL(url,el,onfail){const a=new Audio(url);curEl=a;a.onended=()=>done(el);a.onerror=onfail;const p=a.play();if(p&&p.catch)p.catch(onfail);}
+  function play(el){
+    const t=el.dataset.say; if(!t)return;
+    stopAll(); el.classList.add('playing'); const my=++token;
+    if(AUDIO[t]){
+      getBuf(t).then(buf=>{if(my!==token)return;const c=ctx();const s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=()=>{if(curSrc===s)done(el);};curSrc=s;s.start(0);})
+      .catch(()=>{if(my!==token)return;
+        let url;try{url=AUDIO[t];}catch(e){}
+        const fail=()=>speak(t,el,'Trình duyệt này chặn file âm thanh thu sẵn – đang dùng tạm giọng máy. Hãy mở file bằng Chrome hoặc Safari.');
+        if(url)playURL(url,el,fail);else fail();});
+      return;
+    }
+    speak(t,el,'',('Câu này chưa có bản thu – đang dùng giọng máy.'));
+  }
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-say]'); if(el){e.stopPropagation();play(el);if(el.classList.contains('flash'))replayHB(el);}});
+
+  /* step engine */
+  let si=0,k=0;
+  const steps=i=>[...slides[i].querySelectorAll('.s')];
+  function render(i,kk){
+    const sl=slides[i], st=steps(i);
+    st.forEach((e,j)=>{e.classList.toggle('on',j<kk);e.classList.toggle('now',j===kk-1);
+      if(e.dataset.group) sl.querySelectorAll('[data-g="'+e.dataset.group+'"]').forEach(x=>x.classList.toggle('on',j<kk));});
+    const lastOn=st[kk-1];
+    sl.querySelectorAll('[data-spot]').forEach(c=>{const on=[...c.querySelectorAll('.s.on')];const inside=lastOn&&c.contains(lastOn);on.forEach((e,j)=>e.classList.toggle('past',inside&&j<on.length-1));c.querySelectorAll('.s:not(.on)').forEach(e=>e.classList.remove('past'));});
+    sl.querySelectorAll('[data-swap]').forEach(c=>{const items=[...c.children].filter(x=>x.classList.contains('s')||x.classList.contains('init'));let last=null;items.forEach(x=>{if(x.classList.contains('init')||x.classList.contains('on'))last=x;});items.forEach(x=>x.classList.toggle('cur',x===last));});
+  }
+  function show(i,full){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(s=>s.classList.remove('active'));
+    const sl=slides[i]; sl.classList.add('active');
+    si=i; k=full?steps(i).length:0; render(i,k);
+    pg.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    const n=sl.querySelector('aside.note'); notesBody.textContent=n?n.textContent:'—';
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+    preload(sl); if(slides[i+1]) preload(slides[i+1]);
+  }
+  function next(){
+    const st=steps(si);
+    if(k<st.length){k++;render(si,k);const e=st[k-1];const a=e.matches('[data-auto][data-say]')?e:e.querySelector('[data-auto][data-say]');if(a)play(a);return;}
+    if(si<slides.length-1) show(si+1,false);
+  }
+  function prev(){ if(k>0){k--;render(si,k);return;} if(si>0) show(si-1,true); }
+  function fs(){
+    const d=document.documentElement;
+    if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+    const req=d.requestFullscreen||d.webkitRequestFullscreen;
+    const blocked=()=>say('Khung xem trước không cho phép toàn màn hình. Hãy tải file về, mở bằng Chrome hoặc Safari rồi bấm F.');
+    if(!req||document.fullscreenEnabled===false){blocked();return;}
+    try{const r=req.call(d);if(r&&r.catch)r.catch(blocked);}catch(e){blocked();}
+  }
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1,true);}
+    else if(e.key==='f'||e.key==='F'){fs();}
+    else if(e.key==='n'||e.key==='N'){notes.classList.toggle('on');}
+  });
+  foot.querySelector('#bn').onclick=e=>{e.stopPropagation();next();};
+  foot.querySelector('#bp').onclick=e=>{e.stopPropagation();prev();};
+  foot.querySelector('#bf').onclick=e=>{e.stopPropagation();fs();};
+  let tx=null; stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(dx<-60)next();else if(dx>60)prev();tx=null;});
+  const h=parseInt((location.hash||'#1').slice(1),10);
+  show(isNaN(h)?0:h-1,false);
+  window.__deck={show,next,steps:()=>steps(si).length};
+})();
+</script>
+
+<script>
+/*VIDEO_START*/const VIDEO={"b": {"s": "v/b.jpg", "a": "v/b.mp3", "n": 31}, "p": {"s": "v/p.jpg", "a": "v/p.mp3", "n": 32}, "m": {"s": "v/m.jpg", "a": "v/m.mp3", "n": 32}, "f": {"s": "v/f.jpg", "a": "v/f.mp3", "n": 32}, "z": {"s": "v/z.jpg", "a": "v/z.mp3", "n": 32}, "c": {"s": "v/c.jpg", "a": "v/c.mp3", "n": 32}, "s": {"s": "v/s.jpg", "a": "v/s.mp3", "n": 32}, "d": {"s": "v/d.jpg", "a": "v/d.mp3", "n": 32}, "t": {"s": "v/t.jpg", "a": "v/t.mp3", "n": 32}, "n": {"s": "v/n.jpg", "a": "v/n.mp3", "n": 32}, "l": {"s": "v/l.jpg", "a": "v/l.mp3", "n": 32}, "zh": {"s": "v/zh.jpg", "a": "v/zh.mp3", "n": 32}, "ch": {"s": "v/ch.jpg", "a": "v/ch.mp3", "n": 32}, "sh": {"s": "v/sh.jpg", "a": "v/sh.mp3", "n": 32}, "r": {"s": "v/r.jpg", "a": "v/r.mp3", "n": 32}, "j": {"s": "v/j.jpg", "a": "v/j.mp3", "n": 32}, "q": {"s": "v/q.jpg", "a": "v/q.mp3", "n": 32}, "x": {"s": "v/x.jpg", "a": "v/x.mp3", "n": 32}, "g": {"s": "v/g.jpg", "a": "v/g.mp3", "n": 32}, "k": {"s": "v/k.jpg", "a": "v/k.mp3", "n": 32}, "h": {"s": "v/h.jpg", "a": "v/h.mp3", "n": 32}};/*VIDEO_END*/
+/* video bộ vị dạng ảnh động (sprite 8x4, 12.5 hình/giây) + tiếng qua Web Audio – chạy được cả trong khung xem trước.
+   Tự chạy khi thẻ hiện (lần đầu có tiếng), sau đó lặp không tiếng; bấm vào khung để xem lại có tiếng. */
+(function(){
+  const FPS=12.5, COLS=8, ROWS=4;
+  const boxes=[...document.querySelectorAll('.vbox[data-vid]')];
+  let ac=null; const bufs={};
+  function ctx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();}if(ac.state==='suspended')ac.resume();return ac;}
+  function ab(uri){const bin=atob(uri.slice(uri.indexOf(',')+1));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;}
+  function buf(k){if(!bufs[k]){const c=ctx();bufs[k]=c?new Promise((res,rej)=>{try{const r=fetch(VIDEO[k].a).then(r=>r.arrayBuffer()).then(b=>{const r2=c.decodeAudioData(b,res,rej);if(r2&&r2.catch)r2.catch(rej);}).catch(rej);if(r&&r.catch)r.catch(rej);}catch(e){rej(e);}}):Promise.reject();}return bufs[k];}
+  let src=null;
+  function sound(k){try{if(src){try{src.stop();}catch(e){}src=null;}buf(k).then(b=>{const c=ctx();const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);src=s;}).catch(()=>{});}catch(e){}}
+  function frame(box,f){const sp=box._spr;const c=f%COLS,r=Math.floor(f/COLS);sp.style.backgroundPosition=(c*100/(COLS-1))+'% '+(r*100/(ROWS-1))+'%';}
+  boxes.forEach(b=>{const k=b.dataset.vid;b._spr=b.querySelector('.spr');b._spr.style.backgroundImage=VIDEO[k]?'none':'url(mouth.jpg)';if(!VIDEO[k])b._spr.style.backgroundSize='cover';frame(b,0);});
+  const running=new Set();
+  function start(b,withSound){const k0=b.dataset.vid;if(!VIDEO[k0])return;if(!b._ld){b._ld=1;b._spr.style.backgroundImage='url('+VIDEO[k0].s+')';}b._t0=performance.now();running.add(b);if(withSound)sound(b.dataset.vid);tick();}
+  let raf=null;
+  function tick(){if(raf)return;raf=requestAnimationFrame(function step(now){raf=null;running.forEach(b=>{const n=VIDEO[b.dataset.vid].n;const f=Math.floor((now-b._t0)/1000*FPS)%n;frame(b,f);});if(running.size)raf=requestAnimationFrame(step);});}
+  function visible(b){const sl=b.closest('.slide');if(!sl||!sl.classList.contains('active'))return false;const card=b.closest('[data-swap] > *');return !card||card.classList.contains('cur');}
+  const st=new Map();
+  function sync(){boxes.forEach(b=>{const vis=visible(b),was=st.get(b)||false;if(vis&&!was)start(b,true);else if(!vis&&was){running.delete(b);frame(b,0);}st.set(b,vis);});}
+  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;sync();});}).observe(document.getElementById('stage'),{subtree:true,attributes:true,attributeFilter:['class']});
+  document.addEventListener('click',e=>{const b=e.target.closest('.vbox');if(b){e.stopPropagation();ctx();start(b,true);}},true);
+  document.addEventListener('keydown',()=>ctx(),true);
+  sync();
+})();
+</script>
+</body>
+</html>
