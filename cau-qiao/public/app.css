@@ -889,3 +889,11 @@ a.excard:hover{transform:translateY(-2px)}.excard.soon{opacity:.6;box-shadow:non
 .plist .prole{font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;background:#0066cc;color:#fff}
 .plist .pmed{margin-left:auto;display:flex;gap:4px;font-size:13px}
 .plist .pmed .off{opacity:.25;filter:grayscale(1)}
+.plist .pbtn{border:0;background:#f2f2f4;border-radius:8px;padding:2px 6px;font-size:13px;cursor:pointer;line-height:1.4}
+.plist .pbtn:hover{background:#e6e6ea}
+.plist .pbtn.off{opacity:.35;filter:grayscale(1)}
+.pctl{margin-top:10px;flex-wrap:wrap;gap:6px}
+.pctl[hidden]{display:none}
+.vtile .voff{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#d1d1d6;background:#1d1d1f}
+.vtile.camoff .voff{display:flex}
+.vtile.camoff.wait .voff{display:none}

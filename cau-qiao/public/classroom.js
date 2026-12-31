@@ -28,6 +28,11 @@ const T = {
   teacher: ['Giáo viên', '老师', 'Teacher'], you: ['Bạn', '你', 'You'],
   /* room */
   connecting: ['Đang kết nối…', '正在连接…', 'Connecting…'], reconnecting: ['Mất tín hiệu, đang nối lại…', '信号中断，正在重连…', 'Reconnecting…'], cantConnect: ['Không nối được video. Thử tải lại trang hoặc đổi mạng (Wi-Fi ⇄ 4G).', '视频连接失败。请刷新页面或换个网络（Wi-Fi ⇄ 4G）。', 'Video could not connect. Reload or switch network.'], tapSound: ['Bấm để bật tiếng', '点击开启声音', 'Tap for sound'], noScreen: ['Trình duyệt hoặc điện thoại này không chia sẻ màn hình được. Hãy dùng Chrome / Edge trên máy tính.', '此浏览器或手机不支持共享屏幕，请在电脑上使用 Chrome / Edge。', 'Screen sharing is not supported here. Use Chrome or Edge on a computer.'],
+  camIsOff: ['Camera đang tắt', '摄像头已关闭', 'Camera off'],
+  muteAll: ['Tắt mic cả lớp', '全员静音', 'Mute all'], camAll: ['Tắt camera cả lớp', '关闭全员摄像头', 'Cameras off'], muteOne: ['Tắt micro của học viên này', '关闭该学员麦克风', 'Mute'], camOffOne: ['Tắt camera của học viên này', '关闭该学员摄像头', 'Camera off'], askOn: ['Mời học viên bật lại', '请学员打开', 'Ask to turn on'],
+  mutedOne: ['Đã tắt micro của {n}', '已关闭 {n} 的麦克风', 'Muted {n}'], camOffDone: ['Đã tắt camera của {n}', '已关闭 {n} 的摄像头', 'Camera off for {n}'], askSent: ['Đã gửi lời mời bật cho {n}', '已请 {n} 打开', 'Asked {n}'], mutedAll: ['Đã tắt micro cả lớp', '已全员静音', 'Everyone muted'], camAllDone: ['Đã tắt camera cả lớp', '已关闭全员摄像头', 'All cameras off'],
+  tMutedYou: ['Giáo viên đã tắt micro của bạn. Bấm nút Micro để bật lại khi cần nói.', '老师已关闭你的麦克风。需要发言时点“麦克风”打开。', 'The teacher muted you.'], tCamYou: ['Giáo viên đã tắt camera của bạn.', '老师已关闭你的摄像头。', 'The teacher turned off your camera.'],
+  askMic: ['Giáo viên mời bạn bật micro', '老师请你打开麦克风', 'The teacher asks you to unmute'], askCam: ['Giáo viên mời bạn bật camera', '老师请你打开摄像头', 'The teacher asks you to turn on your camera'], turnOn: ['Bật', '打开', 'Turn on'], notNow: ['Để sau', '稍后', 'Not now'],
   people: ['Người trong lớp', '课堂成员', 'People'], inRoom: ['người trong lớp', '人在课堂', 'in class'], online: ['Đã kết nối', '已连接', 'Connected'],
   leave: ['Rời lớp', '离开', 'Leave'], cam: ['Camera', '摄像头', 'Camera'], mic: ['Micro', '麦克风', 'Mic'], screen: ['Chia sẻ màn hình', '共享屏幕', 'Share screen'], stopScreen: ['Dừng chia sẻ', '停止共享', 'Stop sharing'],
   pen: ['Bút', '笔', 'Pen'], eraser: ['Tẩy', '橡皮', 'Eraser'], clear: ['Xóa bảng', '清空', 'Clear'], bg: ['Nền', '背景', 'Paper'], blank: ['Trắng', '空白', 'Blank'], grid: ['Ô vuông', '方格', 'Grid'], tian: ['Ô chữ 田', '田字格', 'Tian grid'],
@@ -244,7 +249,7 @@ async function roomView(main, id) {
         <div class="bwrap" id="bwrap"><canvas id="bcv"></canvas><div class="cursors" id="curs"></div><div class="bwait muted" id="bwait">${tr('waitingT')}</div></div></div>
       <aside class="rside">
         <div class="vids" id="vids"><div class="vtile me"><video id="vme" autoplay playsinline muted></video><span>${tr('you')}</span></div></div>
-        <div class="rpanel card"><h3>${tr('people')} <span class="muted" id="pcount"></span></h3><ul class="plist" id="plist"></ul></div>
+        <div class="rpanel card"><h3>${tr('people')} <span class="muted" id="pcount"></span></h3><ul class="plist" id="plist"></ul>${teacher ? `<div class="ctrl pctl" id="pctl" hidden><button class="btn soft sm" id="pMuteAll">🔇 ${tr('muteAll')}</button><button class="btn soft sm" id="pCamAll">🚫 ${tr('camAll')}</button></div>` : '<div id="pctl" hidden></div>'}</div>
         <div class="rpanel card" id="qbox">${teacher ? `<h3>${tr('quiz')}</h3><button class="btn soft sm" id="qNew">+ ${tr('newQuiz')}</button><div id="qRes"></div>` : `<h3>${tr('quiz')}</h3><div id="qStu"><p class="muted" style="font-size:14px">—</p></div>`}</div>
         <div class="rpanel card"><h3>${tr('chat')}</h3><div class="chatlog" id="chat"></div><form id="cform" class="chatf"><input id="cin" autocomplete="off" placeholder="…"><button class="btn sm">${tr('send')}</button></form></div>
       </aside></div></div>`;
@@ -313,8 +318,9 @@ async function roomView(main, id) {
   catch { try { local = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { local = null; toast(tr('camOff')); } }
   if (!alive(main)) { local?.getTracks().forEach(x => x.stop()); return; }
   $('#vme').srcObject = local;
-  const track = k => (k === 'video' && screen ? screen.getVideoTracks()[0] : local?.getTracks().find(x => x.kind === k)) || null;
-  const tile = (pid, name) => { let el = $(`#v-${CSS.escape(pid)}`); if (!el) { el = document.createElement('div'); el.className = 'vtile wait'; el.id = 'v-' + pid; el.innerHTML = `<video autoplay playsinline></video><span>${esc(name || '')}</span><em class="vst">${tr('connecting')}</em><button class="vunmute" hidden>🔊 ${tr('tapSound')}</button>`; $('#vids').append(el); const bt = $('.vunmute', el); bt.onclick = () => { const v = $('video', el); v.muted = false; v.play().catch(() => {}); bt.hidden = true; }; } else if (name) $('span', el).textContent = name; return el; };
+  let camOff = false; /* camera tắt thì ngừng gửi hình hẳn (đỡ tốn dung lượng chuyển tiếp) */
+  const track = k => (k === 'video' ? (screen ? screen.getVideoTracks()[0] : camOff ? null : local?.getVideoTracks()[0]) : local?.getAudioTracks()[0]) || null;
+  const tile = (pid, name) => { let el = $(`#v-${CSS.escape(pid)}`); if (!el) { el = document.createElement('div'); el.className = 'vtile wait'; el.id = 'v-' + pid; el.innerHTML = `<video autoplay playsinline></video><span>${esc(name || '')}</span><em class="vst">${tr('connecting')}</em><i class="voff">${tr('camIsOff')}</i><button class="vunmute" hidden>🔊 ${tr('tapSound')}</button>`; $('#vids').append(el); const bt = $('.vunmute', el); bt.onclick = () => { const v = $('video', el); v.muted = false; v.play().catch(() => {}); bt.hidden = true; }; } else if (name) $('span', el).textContent = name; return el; };
   const playV = (el, v) => { const pr = v.play(); if (pr) pr.catch(() => { v.muted = true; v.play().catch(() => {}); $('.vunmute', el).hidden = false; }); };
   const setSt = (pid, txt) => { const el = $(`#v-${CSS.escape(pid)}`); if (!el) return; $('.vst', el).textContent = txt || ''; el.classList.toggle('wait', !!txt); };
   const drop = pid => { const p = peers.get(pid); if (p) { clearTimeout(p.tm); try { p.pc.close(); } catch {} peers.delete(pid); } };
@@ -349,17 +355,28 @@ async function roomView(main, id) {
     } catch (e) { console.warn('rtc', e); }
   };
   const presName = pid => (ch.presenceState()[pid] || [])[0]?.n || '';
-  const meta = () => ({ n: me.full_name, t: teacher, u: me.id, mic: !!local?.getAudioTracks()[0]?.enabled, cam: !!(screen || local?.getVideoTracks()[0]?.enabled), scr: !!screen });
+  const meta = () => ({ n: me.full_name, t: teacher, u: me.id, mic: !!local?.getAudioTracks()[0]?.enabled, cam: !!(screen || (!camOff && local?.getVideoTracks()[0]?.enabled)), scr: !!screen });
   const retrack = () => ch.track(meta()).catch(() => {});
   const paintPeople = () => {
     const st = ch.presenceState(); const rows = Object.keys(st).map(k => ({ k, ...(st[k][0] || {}) })).sort((a, b) => (b.k === myKey) - (a.k === myKey) || (b.t ? 1 : 0) - (a.t ? 1 : 0) || String(a.n).localeCompare(String(b.n)));
     $('#pcount').textContent = `(${rows.length})`;
     $('#plist').innerHTML = rows.map(r => { const pc = peers.get(r.k)?.pc, cs = r.k === myKey ? 'me' : pc?.connectionState === 'connected' ? 'ok' : 'wait';
-      return `<li class="${cs}"><i class="pdot" title="${cs === 'ok' ? tr('online') : cs === 'me' ? tr('you') : tr('connecting')}"></i><b>${esc(r.n || '—')}</b>${r.k === myKey ? ` <span class="muted">(${tr('you')})</span>` : ''}${r.t ? `<em class="prole">${tr('teacher')}</em>` : ''}<span class="pmed">${r.scr ? '🖥️' : ''}<span class="${r.mic ? '' : 'off'}" title="${tr('mic')}">🎙️</span><span class="${r.cam ? '' : 'off'}" title="${tr('cam')}">📷</span></span></li>`; }).join('');
+      return `<li class="${cs}"><i class="pdot" title="${cs === 'ok' ? tr('online') : cs === 'me' ? tr('you') : tr('connecting')}"></i><b>${esc(r.n || '—')}</b>${r.k === myKey ? ` <span class="muted">(${tr('you')})</span>` : ''}${r.t ? `<em class="prole">${tr('teacher')}</em>` : ''}<span class="pmed">${r.scr ? '🖥️' : ''}${teacher && r.k !== myKey && !r.t
+        ? `<button class="pbtn ${r.mic ? '' : 'off'}" data-k="${esc(r.k)}" data-m="mic" title="${tr(r.mic ? 'muteOne' : 'askOn')}">🎙️</button><button class="pbtn ${r.cam ? '' : 'off'}" data-k="${esc(r.k)}" data-m="cam" title="${tr(r.cam ? 'camOffOne' : 'askOn')}">📷</button>`
+        : `<span class="${r.mic ? '' : 'off'}" title="${tr('mic')}">🎙️</span><span class="${r.cam ? '' : 'off'}" title="${tr('cam')}">📷</span>`}</span></li>`; }).join('');
+    $('#pctl').hidden = !teacher || rows.filter(r => !r.t).length === 0;
+    rows.forEach(r => { const el = r.k !== myKey && $(`#v-${CSS.escape(r.k)}`); if (el) el.classList.toggle('camoff', !r.cam); });
+    $$('#plist .pbtn').forEach(b => b.onclick = () => { const r = rows.find(x => x.k === b.dataset.k); if (!r) return; const m = b.dataset.m, on = r[m];
+      if (on) { send('ctl', { to: r.k, [m]: false }); toast(tr(m === 'mic' ? 'mutedOne' : 'camOffDone').replace('{n}', r.n || '')); } else { send('ctl', { to: r.k, ask: m }); toast(tr('askSent').replace('{n}', r.n || '')); } });
   };
+  /* bật/tắt micro, camera (do mình bấm hoặc giáo viên yêu cầu) */
+  const setMic = (on, byT) => { const t = local?.getAudioTracks()[0]; if (!t) { if (!byT) toast(tr('camOff')); return; } t.enabled = on; $('#bMic').setAttribute('aria-pressed', on); retrack(); if (byT && !on) toast(tr('tMutedYou')); };
+  const setCam = (on, byT) => { const t = local?.getVideoTracks()[0]; if (!t) { if (!byT) toast(tr('camOff')); return; } t.enabled = on; camOff = !on; $('#bCam').setAttribute('aria-pressed', on); if (!screen) peers.forEach(p => p.pc.getTransceivers().forEach(tc => { if (tc.receiver.track.kind === 'video') tc.sender.replaceTrack(track('video')).catch(() => {}); })); retrack(); if (byT && !on) toast(tr('tCamYou')); };
+  const askOn = m => { const bg = sheet(`<h2 style="font-size:24px">${tr(m === 'mic' ? 'askMic' : 'askCam')}</h2><div class="ctrl" style="margin-top:16px"><button class="btn" id="askY">${tr('turnOn')}</button><button class="btn soft" id="askN">${tr('notNow')}</button></div>`); $('#askY', bg).onclick = () => { (m === 'mic' ? setMic : setCam)(true); bg.close(); }; $('#askN', bg).onclick = () => bg.close(); };
   const connectTo = async (pid, force) => { if (pid === myKey || (!force && peers.has(pid))) return; const p = makePeer(pid, presName(pid), true); await p.pc.setLocalDescription(await p.pc.createOffer()); send('sig', { to: pid, from: myKey, sdp: p.pc.localDescription.toJSON() }); };
-  $('#bMic').onclick = e => { const t = local?.getAudioTracks()[0]; if (!t) { toast(tr('camOff')); return; } t.enabled = !t.enabled; e.currentTarget.setAttribute('aria-pressed', t.enabled); retrack(); };
-  $('#bCam').onclick = e => { const t = local?.getVideoTracks()[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.setAttribute('aria-pressed', t.enabled); retrack(); };
+  $('#bMic').onclick = () => setMic(!local?.getAudioTracks()[0]?.enabled);
+  $('#bCam').onclick = () => setCam(camOff || !local?.getVideoTracks()[0]?.enabled);
+  if (teacher) { $('#pMuteAll').onclick = () => { send('ctl', { to: 'all', mic: false }); toast(tr('mutedAll')); }; $('#pCamAll').onclick = () => { send('ctl', { to: 'all', cam: false }); toast(tr('camAllDone')); }; }
   $('#bScr').onclick = async () => {
     if (screen) { screen.getTracks().forEach(x => x.stop()); screen = null; } else { if (!navigator.mediaDevices?.getDisplayMedia) { toast(tr('noScreen')); return; } try { screen = await navigator.mediaDevices.getDisplayMedia({ video: true }); screen.getVideoTracks()[0].onended = () => { screen = null; swapVideo(); }; } catch (e) { if (e?.name !== 'NotAllowedError' && e?.name !== 'AbortError') toast(tr('noScreen')); return; } }
     swapVideo();
@@ -375,6 +392,7 @@ async function roomView(main, id) {
     .on('broadcast', { event: 'quiz' }, ({ payload }) => !teacher && showQuiz(payload))
     .on('broadcast', { event: 'ans' }, ({ payload }) => { if (teacher && quiz && payload.id === quiz.id) { answers.set(payload.uid, payload); paintRes(); } })
     .on('broadcast', { event: 'reveal' }, ({ payload }) => { if (!teacher && quiz?.id === payload.id) { const fb = $('#qFb'); if (fb) fb.innerHTML += ` <span class="muted">${tr('correctIs')} ${esc(payload.a)}</span>`; } })
+    .on('broadcast', { event: 'ctl' }, ({ payload: c }) => { if (teacher || (c.to !== 'all' && c.to !== myKey)) return; if (c.mic === false) setMic(false, true); if (c.cam === false) setCam(false, true); if (c.ask) askOn(c.ask); })
     .on('broadcast', { event: 'end' }, ({ payload }) => { if (teacher) return; ended = true; sheet(`<h2 style="font-size:26px">${tr('ended')}</h2>${payload.lesson ? `<p style="margin-top:10px"><b>${tr('lesson')}:</b> ${esc(lessonName(payload.lesson, cls.course))}</p>` : ''}${payload.progress ? `<p><b>${tr('progress')}:</b> ${esc(payload.progress)}</p>` : ''}${payload.homework ? `<p><b>${tr('hw')}:</b> ${esc(payload.homework)}</p>` : ''}<a class="btn" href="#class" style="margin-top:16px">${tr('cls')}</a>`); })
     .on('presence', { event: 'sync' }, () => {
       const st = ch.presenceState(), ids = Object.keys(st);
