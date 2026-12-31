@@ -877,3 +877,15 @@ a.excard:hover{transform:translateY(-2px)}.excard.soon{opacity:.6;box-shadow:non
 .pyt-m{font-size:18px;font-weight:700}.pyt-tones .han{font-size:20px;color:var(--blue)}
 .pyt-no{display:grid;justify-items:center;align-content:center;color:var(--muted);font-size:14px;border:1px dashed var(--hair);border-radius:var(--r-md)}.pyt-no small{font-size:11px}
 .noacc{margin-top:12px;font-size:14px;opacity:.85}
+.vtile .vst{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13px;font-style:normal;color:#fff;background:rgba(0,0,0,.45)}
+.vtile.wait .vst{display:flex}
+.vtile .vunmute{position:absolute;top:6px;right:6px;border:0;border-radius:999px;padding:4px 10px;font-size:12px;background:#fff;color:#1d1d1f;cursor:pointer}
+.vtile .vunmute[hidden]{display:none}
+.plist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+.plist li{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.plist li b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plist .pdot{flex:none;width:8px;height:8px;border-radius:50%;background:#d97706}
+.plist li.ok .pdot,.plist li.me .pdot{background:#1f9d55}
+.plist .prole{font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;background:#0066cc;color:#fff}
+.plist .pmed{margin-left:auto;display:flex;gap:4px;font-size:13px}
+.plist .pmed .off{opacity:.25;filter:grayscale(1)}

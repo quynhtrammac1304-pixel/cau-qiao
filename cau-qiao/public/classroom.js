@@ -27,6 +27,8 @@ const T = {
   shareLink: ['Gửi link này cho học viên để đăng ký:', '把这个链接发给学员注册：', 'Send this link to students:'], copy: ['Chép link', '复制链接', 'Copy link'], copied: ['Đã chép', '已复制', 'Copied'],
   teacher: ['Giáo viên', '老师', 'Teacher'], you: ['Bạn', '你', 'You'],
   /* room */
+  connecting: ['Đang kết nối…', '正在连接…', 'Connecting…'], reconnecting: ['Mất tín hiệu, đang nối lại…', '信号中断，正在重连…', 'Reconnecting…'], cantConnect: ['Không nối được video. Thử tải lại trang hoặc đổi mạng (Wi-Fi ⇄ 4G).', '视频连接失败。请刷新页面或换个网络（Wi-Fi ⇄ 4G）。', 'Video could not connect. Reload or switch network.'], tapSound: ['Bấm để bật tiếng', '点击开启声音', 'Tap for sound'], noScreen: ['Trình duyệt hoặc điện thoại này không chia sẻ màn hình được. Hãy dùng Chrome / Edge trên máy tính.', '此浏览器或手机不支持共享屏幕，请在电脑上使用 Chrome / Edge。', 'Screen sharing is not supported here. Use Chrome or Edge on a computer.'],
+  people: ['Người trong lớp', '课堂成员', 'People'], inRoom: ['người trong lớp', '人在课堂', 'in class'], online: ['Đã kết nối', '已连接', 'Connected'],
   leave: ['Rời lớp', '离开', 'Leave'], cam: ['Camera', '摄像头', 'Camera'], mic: ['Micro', '麦克风', 'Mic'], screen: ['Chia sẻ màn hình', '共享屏幕', 'Share screen'], stopScreen: ['Dừng chia sẻ', '停止共享', 'Stop sharing'],
   pen: ['Bút', '笔', 'Pen'], eraser: ['Tẩy', '橡皮', 'Eraser'], clear: ['Xóa bảng', '清空', 'Clear'], bg: ['Nền', '背景', 'Paper'], blank: ['Trắng', '空白', 'Blank'], grid: ['Ô vuông', '方格', 'Grid'], tian: ['Ô chữ 田', '田字格', 'Tian grid'],
   allowDraw: ['Cho học viên viết', '允许学员写', 'Let students draw'], putText: ['Đưa câu lên bảng', '把句子放到白板', 'Put text on board'], chat: ['Trò chuyện', '聊天', 'Chat'], send: ['Gửi', '发送', 'Send'],
@@ -221,7 +223,10 @@ function classForm(c, studs, done) {
 }
 
 /* ---------- classroom ---------- */
-const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }] };
+/* STUN: chọn máy chủ vào được từ cả Trung Quốc lẫn Việt Nam (Google bị chặn ở TQ). TURN lấy từ /api/turn nếu đã cấu hình. */
+const STUN = [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.miwifi.com:3478', 'stun:stun.qq.com:3478'] }, { urls: ['stun:stun.l.google.com:19302'] }];
+let iceP = null;
+const getIce = () => iceP ||= fetch('/api/turn').then(r => r.ok ? r.json() : {}).then(j => ({ iceServers: [...STUN, ...(j.iceServers || [])] })).catch(() => ({ iceServers: STUN }));
 const COLORS = ['#1d1d1f', '#d14343', '#0066cc', '#1f9d55', '#d97706'];
 async function roomView(main, id) {
   const s = await client();
@@ -239,14 +244,17 @@ async function roomView(main, id) {
         <div class="bwrap" id="bwrap"><canvas id="bcv"></canvas><div class="cursors" id="curs"></div><div class="bwait muted" id="bwait">${tr('waitingT')}</div></div></div>
       <aside class="rside">
         <div class="vids" id="vids"><div class="vtile me"><video id="vme" autoplay playsinline muted></video><span>${tr('you')}</span></div></div>
+        <div class="rpanel card"><h3>${tr('people')} <span class="muted" id="pcount"></span></h3><ul class="plist" id="plist"></ul></div>
         <div class="rpanel card" id="qbox">${teacher ? `<h3>${tr('quiz')}</h3><button class="btn soft sm" id="qNew">+ ${tr('newQuiz')}</button><div id="qRes"></div>` : `<h3>${tr('quiz')}</h3><div id="qStu"><p class="muted" style="font-size:14px">—</p></div>`}</div>
         <div class="rpanel card"><h3>${tr('chat')}</h3><div class="chatlog" id="chat"></div><form id="cform" class="chatf"><input id="cin" autocomplete="off" placeholder="…"><button class="btn sm">${tr('send')}</button></form></div>
       </aside></div></div>`;
   /* ---- realtime channel ---- */
-  const ch = s.channel('room-' + id, { config: { broadcast: { self: false, ack: false }, presence: { key: me.id } } });
+  const myKey = me.id + '.' + Math.random().toString(36).slice(2, 8); /* mỗi tab một khóa: tải lại trang hay cùng tài khoản ở 2 máy vẫn nối được */
+  const ICE = await getIce();
+  const ch = s.channel('room-' + id, { config: { broadcast: { self: false, ack: false }, presence: { key: myKey } } });
   const peers = new Map(); let local = null, screen = null, allowDraw = true, bgKind = 'blank', strokes = [], texts = [], quiz = null, answers = new Map(), ended = false;
   const send = (event, payload) => ch.send({ type: 'broadcast', event, payload });
-  C.onCleanup(() => { try { local?.getTracks().forEach(x => x.stop()); screen?.getTracks().forEach(x => x.stop()); } catch {} peers.forEach(p => p.pc.close()); peers.clear(); s.removeChannel(ch); });
+  C.onCleanup(() => { try { local?.getTracks().forEach(x => x.stop()); screen?.getTracks().forEach(x => x.stop()); } catch {} peers.forEach(p => { clearTimeout(p.tm); p.pc.close(); }); peers.clear(); s.removeChannel(ch); });
   /* ---- board ---- */
   const cv = $('#bcv'), wrap = $('#bwrap'), ctx2 = cv.getContext('2d'); let W = 0, H = 0;
   const resize = () => { const r = wrap.getBoundingClientRect(); W = r.width; H = r.height; const d = devicePixelRatio || 1; cv.width = W * d; cv.height = H * d; ctx2.setTransform(d, 0, 0, d, 0, 0); redraw(); };
@@ -306,32 +314,57 @@ async function roomView(main, id) {
   if (!alive(main)) { local?.getTracks().forEach(x => x.stop()); return; }
   $('#vme').srcObject = local;
   const track = k => (k === 'video' && screen ? screen.getVideoTracks()[0] : local?.getTracks().find(x => x.kind === k)) || null;
-  const tile = (pid, name) => { let el = $(`#v-${CSS.escape(pid)}`); if (!el) { el = document.createElement('div'); el.className = 'vtile'; el.id = 'v-' + pid; el.innerHTML = `<video autoplay playsinline></video><span>${esc(name || '')}</span>`; $('#vids').append(el); } return el; };
+  const tile = (pid, name) => { let el = $(`#v-${CSS.escape(pid)}`); if (!el) { el = document.createElement('div'); el.className = 'vtile wait'; el.id = 'v-' + pid; el.innerHTML = `<video autoplay playsinline></video><span>${esc(name || '')}</span><em class="vst">${tr('connecting')}</em><button class="vunmute" hidden>🔊 ${tr('tapSound')}</button>`; $('#vids').append(el); const bt = $('.vunmute', el); bt.onclick = () => { const v = $('video', el); v.muted = false; v.play().catch(() => {}); bt.hidden = true; }; } else if (name) $('span', el).textContent = name; return el; };
+  const playV = (el, v) => { const pr = v.play(); if (pr) pr.catch(() => { v.muted = true; v.play().catch(() => {}); $('.vunmute', el).hidden = false; }); };
+  const setSt = (pid, txt) => { const el = $(`#v-${CSS.escape(pid)}`); if (!el) return; $('.vst', el).textContent = txt || ''; el.classList.toggle('wait', !!txt); };
+  const drop = pid => { const p = peers.get(pid); if (p) { clearTimeout(p.tm); try { p.pc.close(); } catch {} peers.delete(pid); } };
   const makePeer = (pid, name, initiator) => {
-    const pc = new RTCPeerConnection(ICE); const p = { pc, name };
-    peers.set(pid, p);
+    const n0 = peers.get(pid)?.n || 0; drop(pid);
+    const pc = new RTCPeerConnection(ICE); const p = { pc, name, q: [], n: n0 };
+    peers.set(pid, p); tile(pid, name); setSt(pid, n0 ? tr('reconnecting') : tr('connecting'));
     if (initiator) { pc.addTransceiver('audio', { direction: 'sendrecv' }); pc.addTransceiver('video', { direction: 'sendrecv' }); attach(pc); }
-    pc.onicecandidate = e => e.candidate && send('sig', { to: pid, from: me.id, ice: e.candidate.toJSON() });
-    pc.ontrack = e => { const v = $('video', tile(pid, name)); v.srcObject = e.streams[0] || new MediaStream([...(v.srcObject?.getTracks() || []), e.track]); if (!e.streams[0]) { const ms = v.srcObject; if (!ms.getTracks().includes(e.track)) ms.addTrack(e.track); } };
-    pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) { $(`#v-${CSS.escape(pid)}`)?.remove(); } };
+    pc.onicecandidate = e => e.candidate && send('sig', { to: pid, from: myKey, ice: e.candidate.toJSON() });
+    pc.ontrack = e => { const el = tile(pid, name), v = $('video', el); let ms = v.srcObject; if (!ms) { ms = new MediaStream(); v.srcObject = ms; } if (!ms.getTracks().includes(e.track)) ms.addTrack(e.track); playV(el, v); };
+    pc.onconnectionstatechange = () => {
+      const st = pc.connectionState; if (peers.get(pid)?.pc !== pc) return;
+      paintPeople();
+      if (st === 'connected') { clearTimeout(p.tm); p.n = 0; setSt(pid, ''); }
+      else if (st === 'disconnected') { setSt(pid, tr('reconnecting')); clearTimeout(p.tm); p.tm = setTimeout(() => pc.connectionState !== 'connected' && retry(pid), 6000); }
+      else if (st === 'failed') retry(pid);
+    };
+    p.tm = setTimeout(() => pc.connectionState !== 'connected' && retry(pid), 15000);
     return p;
   };
+  /* thử lại: bên khởi tạo tạo kết nối mới, bên kia nhờ bên khởi tạo gọi lại */
+  const retry = pid => { const p = peers.get(pid); if (!p) return; p.n++; if (p.n > 5) { clearTimeout(p.tm); setSt(pid, tr('cantConnect')); return; } setSt(pid, tr('reconnecting')); if (myKey < pid) connectTo(pid, true); else send('sig', { to: pid, from: myKey, again: 1 }); };
   const attach = pc => pc.getTransceivers().forEach(tc => { const k = tc.receiver.track.kind; tc.direction = 'sendrecv'; tc.sender.replaceTrack(track(k)).catch(() => {}); });
+  const flush = async p => { for (const c of p.q.splice(0)) { try { await p.pc.addIceCandidate(c); } catch {} } };
   const onSig = async m => {
-    if (m.to !== me.id) return; let p = peers.get(m.from);
-    if (m.sdp?.type === 'offer') { if (!p) p = makePeer(m.from, presName(m.from), false); await p.pc.setRemoteDescription(m.sdp); attach(p.pc); await p.pc.setLocalDescription(await p.pc.createAnswer()); send('sig', { to: m.from, from: me.id, sdp: p.pc.localDescription.toJSON() }); }
-    else if (m.sdp?.type === 'answer' && p) await p.pc.setRemoteDescription(m.sdp);
-    else if (m.ice && p) { try { await p.pc.addIceCandidate(m.ice); } catch {} }
+    if (m.to !== myKey) return; let p = peers.get(m.from);
+    try {
+      if (m.again) { if (myKey < m.from) connectTo(m.from, true); return; }
+      if (m.sdp?.type === 'offer') { p = makePeer(m.from, presName(m.from), false); await p.pc.setRemoteDescription(m.sdp); attach(p.pc); await p.pc.setLocalDescription(await p.pc.createAnswer()); send('sig', { to: m.from, from: myKey, sdp: p.pc.localDescription.toJSON() }); flush(p); }
+      else if (m.sdp?.type === 'answer' && p && p.pc.signalingState === 'have-local-offer') { await p.pc.setRemoteDescription(m.sdp); flush(p); }
+      else if (m.ice && p) { if (p.pc.remoteDescription) { try { await p.pc.addIceCandidate(m.ice); } catch {} } else p.q.push(m.ice); }
+    } catch (e) { console.warn('rtc', e); }
   };
   const presName = pid => (ch.presenceState()[pid] || [])[0]?.n || '';
-  const connectTo = async pid => { if (peers.has(pid) || pid === me.id) return; const p = makePeer(pid, presName(pid), true); await p.pc.setLocalDescription(await p.pc.createOffer()); send('sig', { to: pid, from: me.id, sdp: p.pc.localDescription.toJSON() }); };
-  $('#bMic').onclick = e => { const t = local?.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.setAttribute('aria-pressed', t.enabled); };
-  $('#bCam').onclick = e => { const t = local?.getVideoTracks()[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.setAttribute('aria-pressed', t.enabled); };
+  const meta = () => ({ n: me.full_name, t: teacher, u: me.id, mic: !!local?.getAudioTracks()[0]?.enabled, cam: !!(screen || local?.getVideoTracks()[0]?.enabled), scr: !!screen });
+  const retrack = () => ch.track(meta()).catch(() => {});
+  const paintPeople = () => {
+    const st = ch.presenceState(); const rows = Object.keys(st).map(k => ({ k, ...(st[k][0] || {}) })).sort((a, b) => (b.k === myKey) - (a.k === myKey) || (b.t ? 1 : 0) - (a.t ? 1 : 0) || String(a.n).localeCompare(String(b.n)));
+    $('#pcount').textContent = `(${rows.length})`;
+    $('#plist').innerHTML = rows.map(r => { const pc = peers.get(r.k)?.pc, cs = r.k === myKey ? 'me' : pc?.connectionState === 'connected' ? 'ok' : 'wait';
+      return `<li class="${cs}"><i class="pdot" title="${cs === 'ok' ? tr('online') : cs === 'me' ? tr('you') : tr('connecting')}"></i><b>${esc(r.n || '—')}</b>${r.k === myKey ? ` <span class="muted">(${tr('you')})</span>` : ''}${r.t ? `<em class="prole">${tr('teacher')}</em>` : ''}<span class="pmed">${r.scr ? '🖥️' : ''}<span class="${r.mic ? '' : 'off'}" title="${tr('mic')}">🎙️</span><span class="${r.cam ? '' : 'off'}" title="${tr('cam')}">📷</span></span></li>`; }).join('');
+  };
+  const connectTo = async (pid, force) => { if (pid === myKey || (!force && peers.has(pid))) return; const p = makePeer(pid, presName(pid), true); await p.pc.setLocalDescription(await p.pc.createOffer()); send('sig', { to: pid, from: myKey, sdp: p.pc.localDescription.toJSON() }); };
+  $('#bMic').onclick = e => { const t = local?.getAudioTracks()[0]; if (!t) { toast(tr('camOff')); return; } t.enabled = !t.enabled; e.currentTarget.setAttribute('aria-pressed', t.enabled); retrack(); };
+  $('#bCam').onclick = e => { const t = local?.getVideoTracks()[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.setAttribute('aria-pressed', t.enabled); retrack(); };
   $('#bScr').onclick = async () => {
-    if (screen) { screen.getTracks().forEach(x => x.stop()); screen = null; } else { try { screen = await navigator.mediaDevices.getDisplayMedia({ video: true }); screen.getVideoTracks()[0].onended = () => { screen = null; swapVideo(); }; } catch { return; } }
+    if (screen) { screen.getTracks().forEach(x => x.stop()); screen = null; } else { if (!navigator.mediaDevices?.getDisplayMedia) { toast(tr('noScreen')); return; } try { screen = await navigator.mediaDevices.getDisplayMedia({ video: true }); screen.getVideoTracks()[0].onended = () => { screen = null; swapVideo(); }; } catch (e) { if (e?.name !== 'NotAllowedError' && e?.name !== 'AbortError') toast(tr('noScreen')); return; } }
     swapVideo();
   };
-  const swapVideo = () => { $('#bScr').textContent = tr(screen ? 'stopScreen' : 'screen'); $('#vme').srcObject = screen || local; peers.forEach(p => p.pc.getTransceivers().forEach(tc => { if (tc.receiver.track.kind === 'video') tc.sender.replaceTrack(track('video')).catch(() => {}); })); };
+  const swapVideo = () => { retrack(); $('#bScr').textContent = tr(screen ? 'stopScreen' : 'screen'); $('#vme').srcObject = screen || local; peers.forEach(p => p.pc.getTransceivers().forEach(tc => { if (tc.receiver.track.kind === 'video') tc.sender.replaceTrack(track('video')).catch(() => {}); })); };
   /* ---- wire events ---- */
   ch.on('broadcast', { event: 'sig' }, ({ payload }) => onSig(payload))
     .on('broadcast', { event: 'stroke' }, ({ payload }) => remoteStroke(payload))
@@ -345,12 +378,13 @@ async function roomView(main, id) {
     .on('broadcast', { event: 'end' }, ({ payload }) => { if (teacher) return; ended = true; sheet(`<h2 style="font-size:26px">${tr('ended')}</h2>${payload.lesson ? `<p style="margin-top:10px"><b>${tr('lesson')}:</b> ${esc(lessonName(payload.lesson, cls.course))}</p>` : ''}${payload.progress ? `<p><b>${tr('progress')}:</b> ${esc(payload.progress)}</p>` : ''}${payload.homework ? `<p><b>${tr('hw')}:</b> ${esc(payload.homework)}</p>` : ''}<a class="btn" href="#class" style="margin-top:16px">${tr('cls')}</a>`); })
     .on('presence', { event: 'sync' }, () => {
       const st = ch.presenceState(), ids = Object.keys(st);
-      $('#rwho').textContent = `${tr('here')}: ${ids.map(k => st[k][0]?.n).filter(Boolean).join(', ')}`;
+      $('#rwho').textContent = `${ids.length} ${tr('inRoom')}`; paintPeople();
       $('#bwait').hidden = ids.length > 1;
-      ids.forEach(pid => { if (pid !== me.id && me.id < pid) connectTo(pid); });
-      peers.forEach((p, pid) => { if (!ids.includes(pid)) { p.pc.close(); peers.delete(pid); $(`#v-${CSS.escape(pid)}`)?.remove(); } });
+      ids.forEach(pid => { if (pid === myKey) return; if (myKey < pid) connectTo(pid); else if (!peers.has(pid)) { tile(pid, st[pid][0]?.n); } });
+      [...peers.keys()].forEach(pid => { if (!ids.includes(pid)) drop(pid); });
+      $$('#vids .vtile:not(.me)').forEach(el => { if (!ids.includes(el.id.slice(2))) el.remove(); });
     })
-    .subscribe(async status => { if (status === 'SUBSCRIBED') { await ch.track({ n: me.full_name, t: teacher }); if (!teacher) send('need', {}); } });
+    .subscribe(async status => { if (status === 'SUBSCRIBED') { await retrack(); if (!teacher) send('need', {}); } });
 }
 function textPicker(lessons, course, done) {
   const opts = lessons.flatMap(L => (L.phrases || []).map(p => ({ L, z: p[0], m: p[1] })));

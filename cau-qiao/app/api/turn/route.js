@@ -1,0 +1,22 @@
+/* Máy chủ TURN cho lớp học video. Khi hai bên ở hai mạng khác nhau (Trung Quốc ⇄ Việt Nam, mạng 4G),
+   kết nối trực tiếp thường không đi được, cần TURN chuyển tiếp. Đặt biến môi trường trên Vercel:
+   - Cloudflare Realtime TURN (miễn phí 1000 GB/tháng): CF_TURN_KEY_ID, CF_TURN_API_TOKEN
+   - hoặc Metered: METERED_DOMAIN (vd. cauqiao.metered.live), METERED_API_KEY
+   Không có biến nào thì trả danh sách rỗng, trình duyệt chỉ dùng STUN. */
+export const dynamic = 'force-dynamic';
+const H = { 'cache-control': 'no-store' };
+export async function GET() {
+  try {
+    const { CF_TURN_KEY_ID: id, CF_TURN_API_TOKEN: tok, METERED_DOMAIN: md, METERED_API_KEY: mk } = process.env;
+    if (id && tok) {
+      const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${id}/credentials/generate-ice-servers`, {
+        method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' }, body: JSON.stringify({ ttl: 86400 }) });
+      if (r.ok) { const j = await r.json(); return Response.json({ iceServers: j.iceServers ? [].concat(j.iceServers) : [] }, { headers: H }); }
+    }
+    if (md && mk) {
+      const r = await fetch(`https://${md}/api/v1/turn/credentials?apiKey=${encodeURIComponent(mk)}`);
+      if (r.ok) return Response.json({ iceServers: await r.json() }, { headers: H });
+    }
+  } catch {}
+  return Response.json({ iceServers: [] }, { headers: H });
+}
