@@ -7,17 +7,20 @@ export const dynamic = 'force-dynamic';
 export const preferredRegion = 'sin1'; /* Singapore: gần Việt Nam nhất, để Metered chọn máy chủ chuyển tiếp gần người học */
 const H = { 'cache-control': 'no-store' };
 export async function GET() {
+  let why = 'no-config';
   try {
     const { CF_TURN_KEY_ID: id, CF_TURN_API_TOKEN: tok, METERED_DOMAIN: md, METERED_API_KEY: mk } = process.env;
     if (id && tok) {
       const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${id}/credentials/generate-ice-servers`, {
         method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' }, body: JSON.stringify({ ttl: 86400 }) });
       if (r.ok) { const j = await r.json(); return Response.json({ iceServers: j.iceServers ? [].concat(j.iceServers) : [] }, { headers: H }); }
+      why = 'cloudflare ' + r.status;
     }
     if (md && mk) {
       const r = await fetch(`https://${md}/api/v1/turn/credentials?apiKey=${encodeURIComponent(mk)}`);
-      if (r.ok) return Response.json({ iceServers: await r.json() }, { headers: H });
+      if (r.ok) { const j = await r.json(); if (Array.isArray(j) && j.length) return Response.json({ iceServers: j }, { headers: H }); why = 'metered empty'; }
+      else why = 'metered ' + r.status + ' ' + (await r.text()).slice(0, 120).replace(/[A-Za-z0-9_-]{24,}/g, '…');
     }
-  } catch {}
-  return Response.json({ iceServers: [] }, { headers: H });
+  } catch (e) { why = 'error ' + (e?.message || e); }
+  return Response.json({ iceServers: [], why }, { headers: H });
 }
