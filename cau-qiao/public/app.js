@@ -777,12 +777,12 @@ const LECTURES = [
   { f: 'buoi3', n: 'Buổi 3', t: 'Vận mẫu 韵母', d: 'Vận mẫu đơn, kép, mũi · e, ü, er · vần ẩn iu / ui / un · cặp -n / -ng · 10 địa danh Việt Nam · hội thoại 你是哪里人？', k: 30 },
 ];
 function lectureHTML() {
-  return `<p class="lec-intro">Hai buổi phát âm của <b>cô Hường (HuongHSK)</b>, có hình động mặt cắt miệng cho từng âm và giọng đọc mẫu. Bấm <b>▶</b> hoặc phím → để đi từng bước, bấm vào chữ hay hình bất kỳ để nghe lại.</p>
+  return `<p class="lec-intro">Hai buổi phát âm có hình động mặt cắt miệng cho từng âm và giọng đọc mẫu. Bấm <b>▶</b> hoặc phím → để đi từng bước, bấm vào chữ hay hình bất kỳ để nghe lại.</p>
   <div class="lec-list">${LECTURES.map(L => `<article class="card lec" data-f="${L.f}">
     <div class="lec-frame"><button class="lec-cover" aria-label="Mở ${L.n}"><img src="bai-giang/mouth.jpg" alt="" loading="lazy"><span class="lec-play">${ICON.play}</span></button></div>
     <div class="lec-meta"><div><small>${L.n} · ${L.k} slide</small><h3>${L.t}</h3><p>${L.d}</p></div>
     <a class="btn ghost lec-full" href="bai-giang/${L.f}.html" target="_blank" rel="noopener">Mở toàn màn hình</a></div></article>`).join('')}</div>
-  <p class="lec-src">Tư liệu: Khoá phát âm tiếng Trung của cô Hường · HuongHSK (huonghsk.com). Hình bộ vị trích từ video minh hoạ của Telink.</p>`;
+  <p class="lec-src">Nguồn: cô Hường · HuongHSK</p>`;
 }
 function wireLecture(body) {
   $$('.lec', body).forEach(c => { const b = $('.lec-cover', c); b.onclick = () => { b.parentNode.innerHTML = `<iframe src="bai-giang/${c.dataset.f}.html" title="Bài giảng ${c.dataset.f}" allow="autoplay; fullscreen" allowfullscreen></iframe>`; addXP && addXP(2); }; });
@@ -821,7 +821,7 @@ function vSounds(main) {
     <div class="split"><div id="sbody"></div>
       <aside class="sticky"><div class="card viewer">
         <div class="now"><div><b id="nowL">${zh ? 'b' : 'A'}</b><span id="nowS"></span></div><div class="ctrl"><button class="icon-btn play" id="vPlay" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="vSlow" aria-label="${t('slow')}">${ICON.slow}</button></div></div>
-        <figure class="bovi" id="bovi" hidden><div class="spr" id="boviS"></div><figcaption>Bộ vị phát âm · bài giảng cô Hường</figcaption></figure>
+        <figure class="bovi" id="bovi" hidden><div class="spr" id="boviS"></div><figcaption>Bộ vị phát âm</figcaption></figure>
         <div class="mouths" id="mouths"></div>
         <figure class="real" id="real" hidden><video id="realV" playsinline preload="metadata"></video><figcaption>${t('real')}</figcaption></figure>
         <p class="hint" id="vHint"></p>
