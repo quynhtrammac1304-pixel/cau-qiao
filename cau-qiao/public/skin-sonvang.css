@@ -218,3 +218,5 @@
 :root[data-skin=sonvang] .snav a[aria-current=page]{color:#fff}
 :root[data-skin=sonvang] .lcard{color:var(--ink)}
 :root[data-skin=sonvang] .lcard h3{color:var(--navy)}
+@media (min-width:1025px){:root[data-skin=sonvang] .snav a{padding:8px 10px}}
+@media (min-width:1025px) and (max-width:1360px){:root[data-skin=sonvang] .snav a{padding:8px 8px;font-size:13.5px}}

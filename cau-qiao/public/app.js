@@ -129,6 +129,8 @@ const L = {
   seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'],
   mybooks: ['Tài liệu của tôi', '我的资料', 'My materials'],
   truyen: ['Truyện giao tiếp', '会话故事', 'Story dialogues'],
+  truyenTab: ['Truyện', '故事', 'Stories'],
+  mTruyen: ['Nghe truyện trước, ngữ pháp sau — cho người mới', '先听故事，后学语法——适合初学者', 'Listen first, grammar later — for beginners'],
   amtiet: ['Bảng âm tiết', '音节表', 'Syllable table'], exam: ['Thi thử', '模拟考试', 'Mock test'], examP: ['Đề thi thử HSK theo cấu trúc HSK 3.0, có bài nghe, chấm điểm từng phần.', '按 HSK 3.0 结构编写的模拟试卷，含听力，分项评分。', 'HSK 3.0-style mock tests with listening.'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
   pathE: ['Lộ trình', '学习路线', 'Path'], pathT: ['Đi từng bước, từ âm đầu tiên đến cao cấp', '一步一步，从第一个音到高级', 'Step by step'], pathP: ['Mỗi cấp có bài học, từ vựng, ngữ pháp và bài tập về nhà. Cấp cao có đoạn văn theo chủ đề để dịch và shadowing.', '每一级都有课文、词汇、语法和作业；高级有主题文章，可以笔译和跟读。', 'Lessons, words, grammar and homework at every level.'],
   featE: ['Học gì ở Cầu · 桥', '在 Cầu · 桥 学什么', 'What you get'], featT: ['Mọi kỹ năng trong một nơi', '所有技能，一个地方', 'Every skill in one place'],
@@ -588,11 +590,11 @@ const writerOpts = (extra = {}) => ({ width: 300, height: 300, padding: 18, show
 
 /* ---------- nav ---------- */
 const tabL = k => t(L[k + 'Tab'] ? k + 'Tab' : k);
-const ROUTES = ['home', 'lessons', 'class', 'sounds', 'words', 'practice', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'];
+const ROUTES = ['home', 'lessons', 'truyen', 'class', 'sounds', 'words', 'practice', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'];
 if (document.documentElement.dataset.owner) ROUTES.push('mybooks');
 function paintNav() {
   const r = route();
-  $('#snav').innerHTML = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('') + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
+  $('#snav').innerHTML = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''} title="${t(k)}">${k === 'truyen' ? tabL(k) : t(k)}</a>`).join('') + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
   { const nw = $('#snav'); const fit = () => nw.classList.toggle('ovf', nw.scrollWidth > nw.clientWidth + 2); fit(); if (!window.__navFit) { window.__navFit = 1; addEventListener('resize', () => { const n = document.getElementById('snav'); n && n.classList.toggle('ovf', n.scrollWidth > n.clientWidth + 2); }); } nw.querySelector('[aria-current=page]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   $$('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
   $('#uiLang').value = S.ui; $('#enToggle').checked = S.en;
@@ -610,10 +612,10 @@ const TAB_ICON = {
   more: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
 };
 function paintTabs() {
-  const r = route(); const inMore = ['home', 'sounds', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'].includes(r);
+  const r = route(); const inMore = ['home', 'truyen', 'sounds', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'].includes(r);
   $('#tabbar').innerHTML = ['lessons', 'class', 'practice', 'words', 'more'].map(k => `<${k === 'more' ? 'button type="button" id="tbMore"' : `a href="#${k}"`} class="tb" ${(k === r || (k === 'more' && inMore)) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TAB_ICON[k]}</svg><span>${tabL(k === 'more' && inMore ? r : k)}</span></${k === 'more' ? 'button' : 'a'}>`).join('');
   $('#tbMore').onclick = () => {
-    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'sounds', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', sounds: 'mSounds', translate: 'trP', exam: 'examP', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
+    const bg = sheet(`<h2 style="font-size:28px;margin-bottom:16px">${t('more')}</h2><div class="morelist">${['home', 'truyen', 'sounds', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'].map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}><b>${t(k)}</b><span>${t({ home: 'modsT', truyen: 'mTruyen', sounds: 'mSounds', translate: 'trP', exam: 'examP', talk: 'mTalk', shadow: 'mShadow', sing: 'mKara', progress: 'progressP' }[k])}</span></a>`).join('')}</div><p class="muted" style="margin-top:18px;font-size:14px"><b style="color:var(--ink)">${S.xp}</b> XP · <b style="color:var(--ink)">${S.streak}</b> ${t('streak')}</p>`);
     $$('.morelist a', bg).forEach(a => a.addEventListener('click', () => bg.close()));
   };
 }
@@ -651,8 +653,8 @@ function grade(w, g) {
 const addCard = w => { if (!S.srs[w.id]) { S.srs[w.id] = { b: 0, d: today() }; save(); } toast(t('added')); };
 
 /* ---------- Hôm nay học gì ---------- */
-/* đang chờ duyệt: chỉ hiện với chủ web (link ?owner=…) */
-const PREVIEW = !!document.documentElement.dataset.owner;
+/* đã duyệt 31/12/2026: hiện cho mọi người */
+const PREVIEW = true;
 function todayPlan() {
   const P = S.seen.story || {}, sess = ['b1', 'b2', 'b3'], names = { b1: 'Buổi 1 · Nghe và hiểu', b2: 'Buổi 2 · Tự khám phá', b3: 'Buổi 3 · Nói và dùng' };
   const d = today(); let next = null;
