@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm');const w={};const P=__dirname+'/../public/';
 for(const f of ['data.js','content.js','lessons.js','hsk3.js','hsk30.js']) vm.runInNewContext(fs.readFileSync(P+f,'utf8'),{window:w,console});
-for(const f of ['a','b','c','d']) vm.runInNewContext(fs.readFileSync(__dirname+'/texts-zh-src/'+f+'.js','utf8'),{window:w});
+for(const f of ['a','b','c','d','e']) vm.runInNewContext(fs.readFileSync(__dirname+'/texts-zh-src/'+f+'.js','utf8'),{window:w});
 const D=new Map();
 const add=(z,py,vi)=>{z=(z||'').trim(); if(z&&!D.has(z)) D.set(z,[py,vi]);};
 for(const l of w.VOCAB_RAW.trim().split('\n')){const a=l.split('|');add(a[0],a[1],a[2]);}

@@ -1,0 +1,33 @@
+Object.assign(window.TEXTS_ZH, {
+s1: { t: '你叫什么名字？', vi: 'Bạn tên là gì?', s: [
+  ['李月', '你好！', 'Chào bạn!'],
+  ['阿兰', '你好！', 'Chào bạn!'],
+  ['李月', '我叫李月。你叫什么名字？', 'Mình tên là Lý Nguyệt. Bạn tên là gì?'],
+  ['阿兰', '我叫阿兰。', 'Mình tên là Lan.'],
+  ['李月', '你是中国人吗？', 'Bạn là người Trung Quốc à?'],
+  ['阿兰', '不是，我是越南人。你呢？', 'Không phải, mình là người Việt Nam. Còn bạn?'],
+  ['李月', '我是中国人，我是北京人。', 'Mình là người Trung Quốc, mình là người Bắc Kinh.'],
+  ['阿兰', '认识你很高兴！', 'Rất vui được làm quen với bạn!'],
+  ['李月', '我也很高兴！', 'Mình cũng rất vui!'] ] },
+s2: { t: '你家有几口人？', vi: 'Nhà bạn có mấy người?', s: [
+  ['阿兰', '李月，你今年多大？', 'Lý Nguyệt, năm nay bạn bao nhiêu tuổi?'],
+  ['李月', '我十九岁。你呢？', 'Mình mười chín tuổi. Còn bạn?'],
+  ['阿兰', '我二十岁。', 'Mình hai mươi tuổi.'],
+  ['李月', '你家有几口人？', 'Nhà bạn có mấy người?'],
+  ['阿兰', '我家有四口人：爸爸、妈妈、哥哥和我。', 'Nhà mình có bốn người: bố, mẹ, anh trai và mình.'],
+  ['李月', '你哥哥做什么工作？', 'Anh trai bạn làm nghề gì?'],
+  ['阿兰', '他是老师。你有哥哥吗？', 'Anh ấy là giáo viên. Bạn có anh trai không?'],
+  ['李月', '我没有哥哥，我有一个妹妹。', 'Mình không có anh trai, mình có một em gái.'],
+  ['阿兰', '你妹妹几岁？', 'Em gái bạn mấy tuổi?'],
+  ['李月', '她八岁。', 'Em ấy tám tuổi.'] ] },
+s3: { t: '现在几点？', vi: 'Bây giờ mấy giờ?', s: [
+  ['李月', '阿兰，现在几点？', 'Lan ơi, bây giờ mấy giờ?'],
+  ['阿兰', '七点半。', 'Bảy giờ rưỡi.'],
+  ['李月', '我们几点上课？', 'Chúng mình mấy giờ vào học?'],
+  ['阿兰', '八点。今天星期一，我们有汉语课。', 'Tám giờ. Hôm nay thứ Hai, chúng mình có giờ tiếng Hán.'],
+  ['李月', '你今天下午有课吗？', 'Chiều nay bạn có tiết không?'],
+  ['阿兰', '没有。下午我去商店。', 'Không có. Buổi chiều mình đi cửa hàng.'],
+  ['李月', '我也去！我们一起去吧。', 'Mình cũng đi! Chúng mình cùng đi nhé.'],
+  ['阿兰', '好啊！两点去，怎么样？', 'Được đấy! Hai giờ đi, thế nào?'],
+  ['李月', '好，下午见！', 'Được, chiều gặp nhé!'] ] },
+});

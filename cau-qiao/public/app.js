@@ -36,6 +36,9 @@ const L = {
   home: ['Trang chủ', '首页', 'Home'], sounds: ['Bảng chữ cái', '字母与发音', 'Alphabet & sounds'], words: ['Từ vựng', '词汇', 'Words'], practice: ['Bài tập củng cố', '巩固练习', 'Review exercises'],
   class: ['Lớp học', '课堂', 'Classes'], mClass: ['Lịch học, vào lớp trực tuyến với giáo viên', '课表，和老师在线上课', 'Timetable and live classes'], talk: ['Giao tiếp', '会话', 'Conversation'], shadow: ['Shadowing', '跟读', 'Shadowing'], sing: ['Học hát', '学唱歌', 'Sing along'], lessons: ['Giáo trình', '课程', 'Lessons'], progress: ['Tiến độ', '进度', 'Progress'],
   streak: ['ngày liên tiếp', '天连续', 'day streak'],
+  heroZh2: ['Học tiếng Trung bằng chính vốn Hán-Việt của bạn.', '用你熟悉的汉越音学中文。', 'Learn Chinese with the Sino-Vietnamese you already know.'],
+  leadZh2: ['Khoảng 60% từ tiếng Việt có gốc Hán: 学习 học tập, 经济 kinh tế, 准备 chuẩn bị… Cầu chỉ cho bạn mối liên hệ đó ở từng từ, kèm truyện giao tiếp nghe trước – ngữ pháp sau, lộ trình HSK 3.0 đến cấp 9, đề thi thử có bài nghe, dịch Trung ⇄ Việt hai chiều. Miễn phí, học thử ngay không cần tài khoản.', '约六成越南语词汇源自汉语。Cầu 在每个词旁标出汉越音，配合先听后学语法的会话故事、HSK 3.0 一至九级课程、带听力的模拟考试和中越双向翻译。免费，无需注册即可开始。', 'About 60% of Vietnamese words come from Chinese. Cầu shows that link on every word, plus listen-first story dialogues, an HSK 3.0 path to level 9, mock tests with listening and two-way translation. Free, no account needed.'],
+  noAcc: ['Không cần tài khoản · tiến độ lưu ngay trên máy bạn', '无需注册 · 进度保存在本机', 'No account needed · progress saved on your device'],
   heroZh: ['Cây cầu từ tiếng Việt sang tiếng Trung.', '从越南语通往中文的桥。', 'Your bridge from Vietnamese to Chinese.'],
   heroVi: ['Cây cầu từ tiếng Trung sang tiếng Việt.', '从中文通往越南语的桥。', 'Your bridge from Chinese to Vietnamese.'],
   eyeZh: ['Khóa tiếng Trung · Pinyin → HSK 7–9', '中文课程 · 拼音 → HSK 7–9', 'Chinese course · Pinyin → HSK 7–9'], eyeVi: ['Khóa tiếng Việt · Ngữ âm → Cao cấp', '越南语课程 · 语音 → 高级', 'Vietnamese course · Sounds → Advanced'],
@@ -124,7 +127,9 @@ const L = {
   songWords: ['Từ mới trong bài', '歌曲生词', 'New words in this song'], inCourse: ['có trong giáo trình', '课程词汇', 'in the course'], wrongSong: ['Sai bài? Chọn lại', '不对？重新选择', 'Wrong song? Pick again'], approxTiming: ['lời không có mốc thời gian, chữ chạy ước lượng', '歌词无时间轴，滚动为估算', 'no timestamps, timing estimated'],
   singPh: ['Link YouTube / TikTok / Spotify, tên bài, hoặc một đoạn lời', '链接、歌名或一段歌词', 'Link, title or lyrics'], find: ['Tìm', '搜索', 'Find'],
   seg60: ['Đoạn 60 giây', '60 秒片段', '60-second part'], segAll: ['Cả bài', '整首', 'Whole song'], offset: ['Lệch lời', '歌词偏移', 'Lyric offset'],
-  mybooks: ['Tài liệu của tôi', '我的资料', 'My materials'], exam: ['Thi thử', '模拟考试', 'Mock test'], examP: ['Đề thi thử HSK theo cấu trúc HSK 3.0, có bài nghe, chấm điểm từng phần.', '按 HSK 3.0 结构编写的模拟试卷，含听力，分项评分。', 'HSK 3.0-style mock tests with listening.'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
+  mybooks: ['Tài liệu của tôi', '我的资料', 'My materials'],
+  truyen: ['Truyện giao tiếp', '会话故事', 'Story dialogues'],
+  amtiet: ['Bảng âm tiết', '音节表', 'Syllable table'], exam: ['Thi thử', '模拟考试', 'Mock test'], examP: ['Đề thi thử HSK theo cấu trúc HSK 3.0, có bài nghe, chấm điểm từng phần.', '按 HSK 3.0 结构编写的模拟试卷，含听力，分项评分。', 'HSK 3.0-style mock tests with listening.'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
   pathE: ['Lộ trình', '学习路线', 'Path'], pathT: ['Đi từng bước, từ âm đầu tiên đến cao cấp', '一步一步，从第一个音到高级', 'Step by step'], pathP: ['Mỗi cấp có bài học, từ vựng, ngữ pháp và bài tập về nhà. Cấp cao có đoạn văn theo chủ đề để dịch và shadowing.', '每一级都有课文、词汇、语法和作业；高级有主题文章，可以笔译和跟读。', 'Lessons, words, grammar and homework at every level.'],
   featE: ['Học gì ở Cầu · 桥', '在 Cầu · 桥 学什么', 'What you get'], featT: ['Mọi kỹ năng trong một nơi', '所有技能，一个地方', 'Every skill in one place'],
   f1: ['Giáo trình theo cấp, mỗi bài có từ vựng, mẫu câu, ngữ pháp so sánh Việt–Trung và bài tập về nhà nhiều dạng.', '按级别的课程，每课有词汇、句型、中越对比语法和多种作业。', 'Graded lessons with homework.'], f2: ['Thẻ nhớ lặp lại ngắt quãng, nghe – chọn – điền – sắp xếp câu, ôn đúng từ sắp quên.', '间隔重复卡片，听、选、填、排序，复习快忘的词。', 'Spaced review.'],
@@ -613,7 +618,7 @@ function paintTabs() {
   };
 }
 const paintXP = () => { const n = $('#xpN'); if (n) n.textContent = S.xp; };
-const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-') || h.startsWith('hw-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; if (h.startsWith('tr-')) return 'translate'; if (h.startsWith('exam-')) return 'exam'; return ROUTES.includes(h) ? h : 'home'; };
+const route = () => { const h = location.hash.slice(1); if (h.startsWith('lesson-') || h.startsWith('hw-')) return 'lessons'; if (h.startsWith('room-')) return 'class'; if (h.startsWith('tr-')) return 'translate'; if (h.startsWith('exam-')) return 'exam'; if (h.startsWith('truyen')) return 'truyen'; if (h === 'amtiet') return 'amtiet'; return ROUTES.includes(h) ? h : 'home'; };
 
 $('#modeSeg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -629,13 +634,13 @@ function stopAll() { stopSpeak(); cleanup.forEach(f => { try { f(); } catch {} }
 function render() {
   stopAll(); paintNav();
   const main = $('#main'); const r = route();
-  ({ mybooks: m => window.vMyBooks ? window.vMyBooks(m) : vHome(m), home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, translate: vTranslate, exam: m => window.vExam ? window.vExam(m) : (m.innerHTML = ''), class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
+  ({ amtiet: m => window.vPyTable ? window.vPyTable(m) : vSounds(m), truyen: m => window.vStories ? window.vStories(m) : vHome(m), mybooks: m => window.vMyBooks ? window.vMyBooks(m) : vHome(m), home: vHome, sounds: vSounds, words: vWords, practice: vPractice, talk: vTalk, shadow: vShadow, sing: vSing, lessons: vLessons, progress: vProgress, translate: vTranslate, exam: m => window.vExam ? window.vExam(m) : (m.innerHTML = ''), class: m => window.vClass ? window.vClass(m) : (m.innerHTML = '') })[r](main);
   const first = main.querySelector('h1'); document.title = (r === 'home' ? '' : t(r) + ' · ') + 'Cầu · 桥';
   if (first && r !== 'home') first.setAttribute('tabindex', '-1');
 }
 
 /* ---------- SRS ---------- */
-const INT = [0, 1, 2, 4, 7, 15, 30];
+const INT = [0, 1, 3, 7, 14, 30, 60]; /* ôn lại sau 1 – 3 – 7 – 14 – 30 ngày */
 const dueWords = pool => pool.filter(w => S.srs[w.id] && S.srs[w.id].d <= today());
 const learned = pool => pool.filter(w => (S.srs[w.id]?.b || 0) >= 2);
 function grade(w, g) {
@@ -644,6 +649,31 @@ function grade(w, g) {
   c.d = today() + (g === 0 ? 0 : INT[c.b]); S.srs[w.id] = c; save();
 }
 const addCard = w => { if (!S.srs[w.id]) { S.srs[w.id] = { b: 0, d: today() }; save(); } toast(t('added')); };
+
+/* ---------- Hôm nay học gì ---------- */
+/* đang chờ duyệt: chỉ hiện với chủ web (link ?owner=…) */
+const PREVIEW = !!document.documentElement.dataset.owner;
+function todayPlan() {
+  const P = S.seen.story || {}, sess = ['b1', 'b2', 'b3'], names = { b1: 'Buổi 1 · Nghe và hiểu', b2: 'Buổi 2 · Tự khám phá', b3: 'Buổi 3 · Nói và dùng' };
+  const d = today(); let next = null;
+  for (const st of window.STORIES_ZH || []) { for (const k of sess) { const p = P[st.id] || {}; if (!p[k]) { next = { st, k, name: names[k], doneToday: Object.values(p).some(t => Math.floor((t - new Date(t).getTimezoneOffset() * 60000) / 864e5) === d) }; break; } } if (next) break; }
+  return { next, due: dueWords(VV()).length };
+}
+function todayHTML() {
+  const { next, due } = todayPlan(), mini = !!S.seen.mini, d = today();
+  const week = Array.from({ length: 7 }, (_, i) => d - 6 + i).map(x => `<i class="${S.log[x] ? 'on' : ''}${x === d ? ' now' : ''}" title="${S.log[x] || 0} XP"></i>`).join('');
+  const cards = mini ? Math.min(due, 10) : due;
+  return `<section class="tile light"><div class="wrap"><div class="today">
+    <div class="today-h"><div><span class="eyebrow">Hôm nay học gì</span><h2>${S.streak ? `Chuỗi ${S.streak} ngày liên tiếp` : 'Bắt đầu chuỗi ngày học của bạn'}</h2></div>
+      <div class="today-week" aria-label="7 ngày gần nhất">${week}</div>
+      <label class="chk today-mini"><input type="checkbox" id="tMini" ${mini ? 'checked' : ''}> Hôm nay bận: chế độ 5 phút</label></div>
+    <div class="today-g">
+      ${next && !mini ? `<a class="today-c" href="#truyen-${next.st.id}-${next.k}"><span class="today-n">1</span><b>${esc(next.st.t)}</b><small>${next.name} · khoảng 15 phút</small></a>` : ''}
+      ${mini && next ? `<a class="today-c" href="#truyen-${next.st.id}-b1"><span class="today-n">1</span><b>Nghe lại một truyện</b><small>${esc(next.st.t)} · 2 phút, chỉ nghe</small></a>` : ''}
+      <a class="today-c${cards ? '' : ' off'}" href="#practice" data-flash><span class="today-n">${next ? 2 : 1}</span><b>${cards ? `Ôn ${cards} thẻ đến hạn` : 'Chưa có thẻ đến hạn'}</b><small>${cards ? (mini ? 'tối đa 10 thẻ · 3 phút' : 'ôn đúng lúc sắp quên: sau 1–3–7–14–30 ngày') : 'Học truyện hoặc bài mới để có thẻ ôn'}</small></a>
+      ${!next ? `<a class="today-c" href="#lessons"><span class="today-n">2</span><b>Học bài tiếp theo</b><small>Giáo trình HSK</small></a>` : ''}
+    </div></div></div></section>`;
+}
 
 /* ---------- views ---------- */
 const SV_LANT = `<div class="sv-deco sv-lanterns" aria-hidden="true"><svg width="58" height="124" viewBox="0 0 70 150" style="margin-top:0px"><line x1="35" y1="0" x2="35" y2="20" stroke="#F9BD04" stroke-width="2"/><rect x="22" y="18" width="26" height="9" rx="2" fill="#F9BD04"/><ellipse cx="35" cy="62" rx="32" ry="36" fill="#D42A2F"/><path d="M35 26C20 40 20 84 35 98M35 26C50 40 50 84 35 98M35 26C8 44 8 80 35 98M35 26C62 44 62 80 35 98" stroke="#F9BD04" stroke-width="1.5" fill="none" opacity=".75"/><rect x="22" y="96" width="26" height="9" rx="2" fill="#F9BD04"/><line x1="35" y1="105" x2="35" y2="113" stroke="#F9BD04" stroke-width="2"/><path d="M29 113h12l-2 34h-8z" fill="#F9BD04"/><text x="35" y="71" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="24" font-weight="900" fill="#F9BD04">福</text></svg><svg width="44" height="94" viewBox="0 0 70 150" style="margin-top:-10px"><line x1="35" y1="0" x2="35" y2="20" stroke="#F9BD04" stroke-width="2"/><rect x="22" y="18" width="26" height="9" rx="2" fill="#F9BD04"/><ellipse cx="35" cy="62" rx="32" ry="36" fill="#D42A2F"/><path d="M35 26C20 40 20 84 35 98M35 26C50 40 50 84 35 98M35 26C8 44 8 80 35 98M35 26C62 44 62 80 35 98" stroke="#F9BD04" stroke-width="1.5" fill="none" opacity=".75"/><rect x="22" y="96" width="26" height="9" rx="2" fill="#F9BD04"/><line x1="35" y1="105" x2="35" y2="113" stroke="#F9BD04" stroke-width="2"/><path d="M29 113h12l-2 34h-8z" fill="#F9BD04"/><text x="35" y="71" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="24" font-weight="900" fill="#F9BD04">春</text></svg><svg width="44" height="94" viewBox="0 0 70 150" style="margin-top:-10px"><line x1="35" y1="0" x2="35" y2="20" stroke="#F9BD04" stroke-width="2"/><rect x="22" y="18" width="26" height="9" rx="2" fill="#F9BD04"/><ellipse cx="35" cy="62" rx="32" ry="36" fill="#D42A2F"/><path d="M35 26C20 40 20 84 35 98M35 26C50 40 50 84 35 98M35 26C8 44 8 80 35 98M35 26C62 44 62 80 35 98" stroke="#F9BD04" stroke-width="1.5" fill="none" opacity=".75"/><rect x="22" y="96" width="26" height="9" rx="2" fill="#F9BD04"/><line x1="35" y1="105" x2="35" y2="113" stroke="#F9BD04" stroke-width="2"/><path d="M29 113h12l-2 34h-8z" fill="#F9BD04"/><text x="35" y="71" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="24" font-weight="900" fill="#F9BD04">喜</text></svg><svg width="58" height="124" viewBox="0 0 70 150" style="margin-top:0px"><line x1="35" y1="0" x2="35" y2="20" stroke="#F9BD04" stroke-width="2"/><rect x="22" y="18" width="26" height="9" rx="2" fill="#F9BD04"/><ellipse cx="35" cy="62" rx="32" ry="36" fill="#D42A2F"/><path d="M35 26C20 40 20 84 35 98M35 26C50 40 50 84 35 98M35 26C8 44 8 80 35 98M35 26C62 44 62 80 35 98" stroke="#F9BD04" stroke-width="1.5" fill="none" opacity=".75"/><rect x="22" y="96" width="26" height="9" rx="2" fill="#F9BD04"/><line x1="35" y1="105" x2="35" y2="113" stroke="#F9BD04" stroke-width="2"/><path d="M29 113h12l-2 34h-8z" fill="#F9BD04"/><text x="35" y="71" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="24" font-weight="900" fill="#F9BD04">吉</text></svg></div>`;
@@ -656,9 +686,9 @@ function vHome(main) {
     <div>
       <img class="hero-logo old-only" src="logo.svg?v=1" alt="Cầu · 桥" width="268" height="128"><img class="hero-logo sv-only" src="logo-sv.svg?v=2" alt="Cầu · 桥" width="242" height="110">
       <span class="eyebrow"><span class="sv-deco sv-seal" aria-hidden="true">学</span>${t(isZh() ? 'eyeZh' : 'eyeVi')}</span>
-      <h1>${t(isZh() ? 'heroZh' : 'heroVi')}</h1>
-      <p class="lead">${t(isZh() ? 'leadZh' : 'leadVi')}</p>
-      <div class="cta"><a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#sounds">${t('sounds')}</a></div>
+      <h1>${t(isZh() ? (PREVIEW ? 'heroZh2' : 'heroZh') : 'heroVi')}</h1>
+      <p class="lead">${t(isZh() ? (PREVIEW ? 'leadZh2' : 'leadZh') : 'leadVi')}</p>
+      <div class="cta">${isZh() && PREVIEW ? `<a class="btn" href="#truyen-s1-b1">Học thử truyện đầu tiên</a><a class="btn ghost" href="#lessons">${t('startCourse')}</a>` : `<a class="btn" href="#lessons">${t('startCourse')}</a><a class="btn ghost" href="#sounds">${t('sounds')}</a>`}</div>${PREVIEW ? `<p class="noacc">${t('noAcc')}</p>` : ''}
       <div class="facts"><div><b>${(isZh() ? window.LESSONS_ZH : window.LESSONS_VI || []).length}</b>${t('fLessons')}</div><div><b>${VV().length}</b>${t('fWords')}</div><div><b>${(window.PASSAGES || []).length + (window.ADV_ZH || []).length + (window.ADV_VI || []).length}</b>${t('fPass')}</div><div><b>${trItems().length}</b>${t('fTr')}</div></div>
     </div>
     <div class="wotd">
@@ -669,6 +699,7 @@ function vHome(main) {
       <div class="row"><button class="icon-btn play" id="wotdP" aria-label="${t('listen')}">${ICON.play}</button><button class="icon-btn" id="wotdSl" aria-label="${t('slow')}">${ICON.slow}</button><button class="btn soft sm" id="wotdA">${t('addCard')}</button></div>
     </div>
   </div></section>
+  ${isZh() && PREVIEW ? todayHTML() : ''}
   <section class="tile light"><div class="wrap">
     <div class="head"><div><span class="eyebrow">${t('pathE')}</span><h2>${t('pathT')}</h2><p class="lead" style="margin-top:10px">${t('pathP')}</p></div></div>
     <ol class="path">${(isZh() ? (window.COURSE_LEVELS?.zh || []) : (window.COURSE_LEVELS?.vi || [])).map(L => { const n = (isZh() ? LESSONS_ZH : (window.LESSONS_VI || [])).filter(x => String(x.lv) === L.id).length; const adv = isZh() ? (window.ADV_ZH || []).filter(x => x.lv === L.name).length + (L.id === '7-9' ? (window.ADV_VI || []).length : 0) : (L.id === '5' ? (window.ADV_ZH || []).length + (window.ADV_VI || []).length : 0);
@@ -723,7 +754,8 @@ function vHome(main) {
   const mouthless = () => {};
   $('#wotdP').onclick = () => play(S.rate); $('#wotdSl').onclick = () => play(.6); $('#wotdA').onclick = () => addCard(w);
   $$('[data-say]', main).forEach(b => b.onclick = () => speak(b.dataset.say, { lang: b.dataset.lang }));
-  const fl = $('[data-flash]', main); if (fl) fl.onclick = () => { pendingEx = 'flash'; };
+  $$('[data-flash]', main).forEach(fl => fl.onclick = () => { pendingEx = 'flash'; if (S.seen.mini) LP = dueWords(VV()).slice(0, 10); });
+  $('#tMini')?.addEventListener('change', e => { S.seen.mini = e.target.checked; save(); render(); });
   if (isZh()) {
     const host = $('#wotdS'); const chars = [...w.zh]; let i = 0, alive = true; cleanup.push(() => alive = false);
     const size = host.clientWidth || 280;
@@ -742,6 +774,7 @@ function vSounds(main) {
   let tab = S.seen.soundTab && tabs.includes(S.seen.soundTab) ? S.seen.soundTab : tabs[0];
   main.innerHTML = `<div class="page wrap">
     <div class="page-head"><h1>${t('sounds')}</h1><p>${t(zh ? 'soundsZhP' : 'soundsViP')}</p></div>
+    ${zh ? `<a class="pyt-link" href="#amtiet"><b>Bảng 408 âm tiết đầy đủ</b><span>Thanh mẫu × vận mẫu, bấm ô nào nghe ô đó với cả 4 thanh</span></a>` : ''}
     <div class="tabs" id="stabs">${tabs.map(k => `<button data-t="${k}" aria-pressed="${k === tab}">${t(k)}</button>`).join('')}</div>
     <div class="split"><div id="sbody"></div>
       <aside class="sticky"><div class="card viewer">
@@ -2103,7 +2136,7 @@ function openCoach(text, meaning = '') {
   return bg;
 }
 
-window.CQ = { $, $$, esc, toast, sheet, S, save, UI, isZh, isZhText, ruby, colorVi, speak, openCoach, addXP, onCleanup: f => cleanup.push(f), render };
+window.CQ = { $, $$, esc, toast, sheet, S, save, UI, isZh, isZhText, ruby, colorVi, speak, openCoach, addXP, onCleanup: f => cleanup.push(f), render, kTextHTML, wireKText, V, today };
 
 render();
 }
