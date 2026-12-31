@@ -103,6 +103,244 @@ window.STORIES_ZH = [
     { q: '你下午有课吗？', vi: 'Chiều nay bạn có tiết không?', a: '没有，下午我去商店。', av: 'Không có, chiều tôi đi cửa hàng.' },
   ],
   me: { tpl: '我每天{时间}上课。今天下午我去{地方}。', vi: 'Hằng ngày tôi vào học lúc … Chiều nay tôi đi …', fields: { '时间': 'Giờ (ví dụ: 八点)', '地方': 'Nơi (ví dụ: 商店)' } } },
+{ id: 's4', lv: 1, cast: { '王老师': 'Thầy Vương, giáo viên tiếng Hán', '阿兰': 'Lan' },
+  t: 'Truyện 4. Bạn sống ở đâu?', scene: 'Buổi học đầu tiên, thầy Vương hỏi chuyện Lan.', icon: 'school',
+  words: [['同学', 'tóngxué', 'bạn học'], ['住', 'zhù', 'ở, sống'], ['哪儿', 'nǎr', 'đâu'], ['学校', 'xuéxiào', 'trường học'], ['房间', 'fángjiān', 'căn phòng'], ['在', 'zài', 'ở; ở tại'], ['医生', 'yīshēng', 'bác sĩ'], ['医院', 'yīyuàn', 'bệnh viện'], ['工作', 'gōngzuò', 'làm việc'], ['大学', 'dàxué', 'đại học'], ['的', 'de', '(của)'], ['电话', 'diànhuà', 'điện thoại'], ['打电话', 'dǎ diànhuà', 'gọi điện'], ['谢谢', 'xièxie', 'cảm ơn']],
+  quiz: [
+    { q: 'Lan sống ở đâu?', o: ['Ở Hà Nội', 'Trong trường, cùng phòng với Lý Nguyệt', 'Nhà thầy Vương'], a: 1 },
+    { q: 'Bố Lan làm nghề gì?', o: ['Giáo viên', 'Bác sĩ', 'Học sinh'], a: 1 },
+    { q: 'Mẹ Lan làm việc ở đâu?', o: ['Bệnh viện', 'Một trường đại học', 'Cửa hàng'], a: 1 },
+  ],
+  find: [
+    { ex: ['我住在学校里。', '我爸爸在医院工作。'], hl: ['在学校', '在医院'], q: '"在 + nơi chốn" đứng ở đâu so với động từ 工作?', o: ['Trước động từ', 'Sau động từ', 'Cuối câu'], a: 0,
+      rule: 'Nơi làm việc: Chủ ngữ + 在 + nơi + động từ (在医院工作). Riêng 住 thường nói 住在 + nơi.', err: 'Người Việt hay nói 我工作在医院 ✗ → 我在医院工作 ✓' },
+    { ex: ['你住在哪儿？', '你爸爸妈妈在哪儿？'], hl: ['哪儿'], q: '哪儿 nghĩa là gì?', o: ['Cái gì', 'Ở đâu', 'Khi nào'], a: 1,
+      rule: '哪儿 = "đâu". Vẫn giữ quy tắc: từ để hỏi đứng đúng chỗ câu trả lời (在哪儿 → 在河内).', err: '' },
+    { ex: ['这是我的电话。', '我爸爸是医生。'], hl: ['我的', '我爸爸'], q: 'Vì sao câu thứ hai không có 的?', o: ['Vì quên', 'Người thân thiết, gia đình thường bỏ 的', 'Vì 爸爸 là động từ'], a: 1,
+      rule: 'Sở hữu: A 的 B (我的电话 — điện thoại của tôi). Với người thân, bạn bè, đơn vị của mình thường bỏ 的: 我爸爸, 我们学校.', err: 'Thứ tự ngược tiếng Việt: "điện thoại của tôi" → 我的电话, không nói 电话的我.' },
+    { ex: ['有问题给我打电话。'], hl: ['给我'], q: '"Gọi điện cho tôi" nói thế nào?', o: ['打电话给我 hoặc 给我打电话', 'Chỉ 我打电话'], a: 0,
+      rule: '给 + người + 打电话: gọi điện cho ai. Khẩu ngữ hay đặt 给我 trước động từ.', err: '' },
+  ],
+  drill: [
+    { pat: '我住在 ___ 。', fill: ['学校里', '河内', '北京'], vi: 'Tôi sống ở ___.' },
+    { pat: '我爸爸在 ___ 工作。', fill: ['医院', '学校', '大学'], vi: 'Bố tôi làm việc ở ___.' },
+  ],
+  order: [
+    { ok: ['你', '住', '在', '哪儿', '？'], vi: 'Bạn sống ở đâu?' },
+    { ok: ['我', '妈妈', '在', '大学', '工作', '。'], vi: 'Mẹ tôi làm việc ở trường đại học.' },
+    { ok: ['这', '是', '我', '的', '电话', '。'], vi: 'Đây là số điện thoại của tôi.' },
+  ],
+  ask: [
+    { q: '你住在哪儿？', vi: 'Bạn sống ở đâu?', a: '我住在学校里。', av: 'Tôi sống trong trường.' },
+    { q: '你爸爸做什么工作？', vi: 'Bố bạn làm nghề gì?', a: '我爸爸是医生。', av: 'Bố tôi là bác sĩ.' },
+    { q: '你妈妈在哪儿工作？', vi: 'Mẹ bạn làm việc ở đâu?', a: '她在大学工作。', av: 'Mẹ tôi làm ở trường đại học.' },
+  ],
+  me: { tpl: '我住在{地方}。我爸爸是{工作1}，我妈妈是{工作2}。', vi: 'Tôi sống ở … Bố tôi là … mẹ tôi là …', fields: { '地方': 'Nơi ở (ví dụ: 河内)', '工作1': 'Nghề của bố (ví dụ: 医生)', '工作2': 'Nghề của mẹ (ví dụ: 老师)' } } },
+
+{ id: 's5', lv: 1, cast: { '李月': 'Lý Nguyệt', '阿兰': 'Lan', '服务员': 'Nhân viên phục vụ' },
+  t: 'Truyện 5. Bạn muốn ăn gì?', scene: 'Buổi trưa, hai bạn vào quán ăn gần trường.', icon: 'food',
+  words: [['饿', 'è', 'đói'], ['饭店', 'fàndiàn', 'quán ăn, nhà hàng'], ['吃饭', 'chī fàn', 'ăn cơm'], ['想', 'xiǎng', 'muốn'], ['要', 'yào', 'cần, lấy, muốn'], ['碗', 'wǎn', 'bát'], ['面条', 'miàntiáo', 'mì sợi'], ['鸡蛋', 'jīdàn', 'trứng gà'], ['米饭', 'mǐfàn', 'cơm'], ['菜', 'cài', 'món ăn'], ['好吃', 'hǎochī', 'ngon'], ['喝', 'hē', 'uống'], ['杯', 'bēi', 'cốc, ly'], ['茶', 'chá', 'trà'], ['太…了', 'tài…le', '… quá']],
+  quiz: [
+    { q: 'Lý Nguyệt gọi món gì?', o: ['Một bát cơm', 'Một bát mì và một quả trứng', 'Hai cốc trà'], a: 1 },
+    { q: 'Lan muốn ăn gì?', o: ['Mì', 'Cơm và một món ăn', 'Trứng'], a: 1 },
+    { q: 'Hai bạn uống gì?', o: ['Hai cốc trà', 'Hai cốc nước', 'Không uống gì'], a: 0 },
+  ],
+  find: [
+    { ex: ['我要一碗面条。', '两杯茶。'], hl: ['一碗', '两杯'], q: 'Giữa số và tên món ăn có gì?', o: ['Không có gì', 'Lượng từ chỉ đồ đựng: 碗, 杯'], a: 1,
+      rule: 'Số + lượng từ + danh từ: 一碗米饭, 一杯茶, 一个鸡蛋. Hai cái là 两, không dùng 二: 两杯茶.', err: '二杯茶 ✗ → 两杯茶 ✓' },
+    { ex: ['我想吃米饭。', '我要这个菜。'], hl: ['想', '要'], q: 'Khi gọi món với nhân viên, câu nào dứt khoát hơn?', o: ['我想吃…', '我要…'], a: 1,
+      rule: '想 + động từ: muốn (mong muốn nhẹ). 要 + danh từ: lấy, gọi (dứt khoát) — rất hay dùng khi gọi món, mua hàng.', err: '' },
+    { ex: ['我饿了。'], hl: ['了'], q: '了 trong câu này cho biết gì?', o: ['Việc trong quá khứ xa', 'Trạng thái đã thay đổi: (giờ thì) đói rồi'], a: 1,
+      rule: 'Tính từ / trạng thái + 了 ở cuối câu: báo một thay đổi mới ("… rồi"): 我饿了, 下雨了.', err: '' },
+    { ex: ['这个菜太好吃了！'], hl: ['太', '了'], q: 'Cấu trúc nào nghĩa là "… quá!"?', o: ['太 + tính từ + 了', '很 + tính từ + 了'], a: 0,
+      rule: '太 + tính từ + 了: "… quá!" (cảm thán). 太贵了 đắt quá, 太好了 tuyệt quá.', err: '' },
+  ],
+  drill: [
+    { pat: '我要一碗 ___ 。', fill: ['米饭', '面条', '汤'], vi: 'Tôi lấy một bát ___.' },
+    { pat: '我想喝 ___ 。', fill: ['茶', '水', '咖啡'], vi: 'Tôi muốn uống ___.' },
+  ],
+  order: [
+    { ok: ['你', '想', '吃', '什么', '？'], vi: 'Bạn muốn ăn gì?' },
+    { ok: ['我', '要', '两', '杯', '茶', '。'], vi: 'Tôi lấy hai cốc trà.' },
+    { ok: ['这个', '菜', '太', '好吃', '了', '！'], vi: 'Món này ngon quá!' },
+  ],
+  ask: [
+    { q: '你想吃什么？', vi: 'Bạn muốn ăn gì?', a: '我想吃面条。', av: 'Tôi muốn ăn mì.' },
+    { q: '你喝什么？', vi: 'Bạn uống gì?', a: '我要一杯茶。', av: 'Tôi lấy một cốc trà.' },
+    { q: '这个菜好吃吗？', vi: 'Món này ngon không?', a: '很好吃！', av: 'Ngon lắm!' },
+  ],
+  me: { tpl: '我饿了。我要一碗{吃的}和一杯{喝的}。', vi: 'Tôi đói rồi. Tôi lấy một bát … và một cốc …', fields: { '吃的': 'Món ăn (ví dụ: 米饭)', '喝的': 'Đồ uống (ví dụ: 茶)' } } },
+
+{ id: 's6', lv: 1, cast: { '阿兰': 'Lan', '售货员': 'Người bán hàng' },
+  t: 'Truyện 6. Cái này bao nhiêu tiền?', scene: 'Lan đi mua một cái cốc ở cửa hàng gần ký túc xá.', icon: 'shop',
+  words: [['这个', 'zhège', 'cái này'], ['那个', 'nàge', 'cái kia'], ['多少', 'duōshao', 'bao nhiêu'], ['钱', 'qián', 'tiền'], ['块', 'kuài', 'tệ (đồng)'], ['贵', 'guì', 'đắt'], ['便宜', 'piányi', 'rẻ'], ['一点儿', 'yìdiǎnr', 'một chút'], ['杯子', 'bēizi', 'cái cốc'], ['大', 'dà', 'to, lớn'], ['小', 'xiǎo', 'nhỏ'], ['买', 'mǎi', 'mua'], ['给', 'gěi', 'đưa cho'], ['不客气', 'bú kèqi', 'không có gì'], ['再见', 'zàijiàn', 'tạm biệt']],
+  quiz: [
+    { q: 'Lúc đầu cái cốc nhỏ giá bao nhiêu?', o: ['20 tệ', '30 tệ', '40 tệ'], a: 1 },
+    { q: 'Cuối cùng Lan mua với giá bao nhiêu?', o: ['25 tệ', '30 tệ', '40 tệ'], a: 0 },
+    { q: 'Lan mua cái cốc nào?', o: ['Cái to', 'Cái nhỏ'], a: 1 },
+  ],
+  find: [
+    { ex: ['这个杯子多少钱？', '那个四十块。'], hl: ['这个', '那个'], q: '这个 và 那个 khác nhau thế nào?', o: ['Này (gần) – kia (xa)', 'Một – nhiều'], a: 0,
+      rule: '这 (này) / 那 (kia) + lượng từ + danh từ: 这个杯子, 那个杯子. Có thể bỏ danh từ: 我买这个.', err: 'Đừng nói 这杯子 trong khẩu ngữ thông thường; nhớ thêm lượng từ 个.' },
+    { ex: ['三十块。', '二十五块。'], hl: ['块'], q: 'Khi nói giá tiền, 块 đứng ở đâu?', o: ['Trước số', 'Sau số'], a: 1,
+      rule: 'Số + 块 (tệ). Khẩu ngữ dùng 块, giấy tờ viết 元. Hỏi giá: … 多少钱？', err: '' },
+    { ex: ['便宜一点儿吧。'], hl: ['一点儿'], q: '"Rẻ một chút" — 一点儿 đứng ở đâu?', o: ['Sau tính từ', 'Trước tính từ'], a: 0,
+      rule: 'Tính từ + 一点儿: "… hơn một chút" (dùng khi đề nghị, so sánh): 便宜一点儿, 慢一点儿.', err: '一点儿便宜 ✗ → 便宜一点儿 ✓' },
+    { ex: ['我买这个小的吧。'], hl: ['小的'], q: '这个小的 ở đây nghĩa là gì?', o: ['Cái nhỏ này', 'Rất nhỏ'], a: 0,
+      rule: 'Tính từ + 的 thay cho danh từ đã biết: 小的 (cái nhỏ), 大的 (cái to), 红的 (cái màu đỏ).', err: '' },
+  ],
+  drill: [
+    { pat: '这个 ___ 多少钱？', fill: ['杯子', '苹果', '包'], vi: '___ này bao nhiêu tiền?' },
+    { pat: '太贵了，___ 一点儿吧。', fill: ['便宜', '小', '快'], vi: 'Đắt quá, ___ một chút đi.' },
+  ],
+  order: [
+    { ok: ['这个', '多少', '钱', '？'], vi: 'Cái này bao nhiêu tiền?' },
+    { ok: ['便宜', '一点儿', '吧', '。'], vi: 'Rẻ một chút đi.' },
+    { ok: ['我', '买', '这个', '小', '的', '。'], vi: 'Tôi mua cái nhỏ này.' },
+  ],
+  ask: [
+    { q: '这个杯子多少钱？', vi: 'Cái cốc này bao nhiêu tiền?', a: '三十块。', av: 'Ba mươi tệ.' },
+    { q: '你买大的还是小的？', vi: 'Bạn mua cái to hay cái nhỏ?', a: '我买小的。', av: 'Tôi mua cái nhỏ.' },
+    { q: '二十五块，怎么样？', vi: 'Hai mươi lăm tệ, thế nào?', a: '好，我买。', av: 'Được, tôi mua.' },
+  ],
+  me: { tpl: '这个{东西}多少钱？太贵了，便宜一点儿吧。', vi: '… này bao nhiêu tiền? Đắt quá, rẻ một chút đi.', fields: { '东西': 'Đồ vật (ví dụ: 杯子)' } } },
+
+{ id: 's7', lv: 1, cast: { '阿兰': 'Lan', '路人': 'Người đi đường' },
+  t: 'Truyện 7. Cửa hàng ở đâu?', scene: 'Lan đi dạo quanh trường và hỏi đường một người qua đường.', icon: 'map',
+  words: [['请问', 'qǐngwèn', 'xin hỏi'], ['这儿', 'zhèr', 'ở đây'], ['前面', 'qiánmiàn', 'phía trước'], ['远', 'yuǎn', 'xa'], ['右边', 'yòubian', 'bên phải'], ['左边', 'zuǒbian', 'bên trái'], ['怎么', 'zěnme', 'thế nào, làm sao'], ['走', 'zǒu', 'đi (bộ)'], ['分钟', 'fēnzhōng', 'phút'], ['到', 'dào', 'đến'], ['火车站', 'huǒchēzhàn', 'ga tàu'], ['坐', 'zuò', 'ngồi; đi (xe)'], ['出租车', 'chūzūchē', 'taxi'], ['就', 'jiù', 'ngay, là']],
+  quiz: [
+    { q: 'Cửa hàng ở đâu?', o: ['Bên trái bệnh viện', 'Bên phải bệnh viện', 'Ở ga tàu'], a: 1 },
+    { q: 'Đi bộ đến cửa hàng mất bao lâu?', o: ['5 phút', '15 phút', '1 tiếng'], a: 0 },
+    { q: 'Người đi đường khuyên Lan đến ga tàu bằng gì?', o: ['Đi bộ', 'Taxi', 'Xe buýt'], a: 1 },
+  ],
+  find: [
+    { ex: ['就在医院的右边。', '商店在前面。'], hl: ['在医院的右边', '在前面'], q: 'Nói "bên phải bệnh viện", thứ tự thế nào?', o: ['右边医院', '医院(的)右边'], a: 1,
+      rule: 'Vị trí: Vật + 在 + mốc + (的) + từ phương hướng: 在医院(的)右边, 在学校前面. Mốc đứng TRƯỚC, phương hướng đứng SAU.', err: 'Ngược tiếng Việt: "bên phải bệnh viện" → 医院右边.' },
+    { ex: ['我怎么去？'], hl: ['怎么'], q: '怎么 + động từ dùng để hỏi gì?', o: ['Hỏi cách làm', 'Hỏi lý do'], a: 0,
+      rule: '怎么 + động từ: hỏi cách thức ("đi bằng cách nào", "làm thế nào"): 怎么去, 怎么说, 怎么写.', err: '' },
+    { ex: ['你坐出租车去吧。'], hl: ['坐出租车去'], q: 'Phương tiện đứng ở đâu?', o: ['Sau 去', 'Trước 去, với 坐'], a: 1,
+      rule: 'Chủ ngữ + 坐 + phương tiện + 去 + nơi: 坐出租车去火车站. Xe đạp, xe máy dùng 骑.', err: '我去火车站坐出租车 nghĩa khác: đến ga rồi mới đi taxi.' },
+    { ex: ['五分钟就到了。'], hl: ['就'], q: '就 ở đây nhấn mạnh điều gì?', o: ['Nhanh, sớm, gần', 'Chậm, muộn'], a: 0,
+      rule: 'Số lượng/thời gian + 就 + động từ: nhấn mạnh nhanh, ít, dễ ("… là tới rồi").', err: '' },
+  ],
+  drill: [
+    { pat: '商店在医院的 ___ 。', fill: ['右边', '左边', '前面'], vi: 'Cửa hàng ở ___ bệnh viện.' },
+    { pat: '你坐 ___ 去吧。', fill: ['出租车', '公共汽车', '飞机'], vi: 'Bạn đi bằng ___ nhé.' },
+  ],
+  order: [
+    { ok: ['请问', '，', '商店', '在', '哪儿', '？'], vi: 'Xin hỏi, cửa hàng ở đâu?' },
+    { ok: ['我', '怎么', '去', '？'], vi: 'Tôi đi bằng cách nào?' },
+    { ok: ['五', '分钟', '就', '到', '了', '。'], vi: 'Năm phút là tới.' },
+  ],
+  ask: [
+    { q: '请问，商店在哪儿？', vi: 'Xin hỏi, cửa hàng ở đâu?', a: '在前面，医院的右边。', av: 'Ở phía trước, bên phải bệnh viện.' },
+    { q: '远不远？', vi: 'Có xa không?', a: '不远，五分钟就到了。', av: 'Không xa, năm phút là tới.' },
+    { q: '火车站怎么去？', vi: 'Đến ga tàu đi thế nào?', a: '你坐出租车去吧。', av: 'Bạn đi taxi đi.' },
+  ],
+  me: { tpl: '请问，{地方}在哪儿？我怎么去？', vi: 'Xin hỏi, … ở đâu? Tôi đi bằng cách nào?', fields: { '地方': 'Nơi muốn đến (ví dụ: 火车站)' } } },
+
+{ id: 's8', lv: 1, cast: { '李月': 'Lý Nguyệt', '阿兰': 'Lan' },
+  t: 'Truyện 8. Bạn thích làm gì?', scene: 'Cuối tuần sắp đến, hai bạn nói về sở thích.', icon: 'heart',
+  words: [['星期六', 'xīngqīliù', 'thứ Bảy'], ['看', 'kàn', 'xem'], ['电影', 'diànyǐng', 'phim'], ['喜欢', 'xǐhuan', 'thích'], ['听', 'tīng', 'nghe'], ['歌', 'gē', 'bài hát'], ['会', 'huì', 'biết (làm)'], ['唱', 'chàng', 'hát'], ['做菜', 'zuò cài', 'nấu ăn'], ['可是', 'kěshì', 'nhưng'], ['学', 'xué', 'học'], ['星期天', 'xīngqītiān', 'Chủ nhật'], ['能', 'néng', 'có thể, được'], ['都', 'dōu', 'đều'], ['朋友', 'péngyou', 'bạn bè']],
+  quiz: [
+    { q: 'Thứ Bảy Lan muốn làm gì?', o: ['Xem phim', 'Nấu ăn', 'Đi học'], a: 0 },
+    { q: 'Lan có biết nấu món Trung Quốc không?', o: ['Biết', 'Không biết nhưng muốn học'], a: 1 },
+    { q: 'Chủ nhật hai bạn đi đâu?', o: ['Rạp chiếu phim', 'Nhà Lý Nguyệt', 'Thư viện'], a: 1 },
+  ],
+  find: [
+    { ex: ['你会唱中国歌吗？', '我能去你家吗？'], hl: ['会', '能'], q: '会 ở câu đầu nói về điều gì?', o: ['Kỹ năng học mới biết', 'Được phép'], a: 0,
+      rule: '会: biết làm nhờ học (会唱歌, 会说汉语). 能: có khả năng / điều kiện cho phép (我能去吗? — tôi đi được không?).', err: 'Hỏi xin phép nên dùng 能/可以, không dùng 会.' },
+    { ex: ['我也喜欢听歌。', '我们都喜欢朋友来。'], hl: ['也', '都'], q: '也 và 都 đứng ở đâu?', o: ['Đầu câu', 'Sau chủ ngữ, trước động từ'], a: 1,
+      rule: '也 (cũng), 都 (đều) luôn đứng sau chủ ngữ, trước động từ. Đi cùng nhau: 也都.', err: 'Người Việt hay nói 也我喜欢 ✗ → 我也喜欢 ✓' },
+    { ex: ['我会唱一点儿。'], hl: ['一点儿'], q: '"Hát được một chút" — 一点儿 đứng ở đâu?', o: ['Sau động từ', 'Trước 会'], a: 0,
+      rule: 'Động từ + 一点儿: làm một chút, một ít (喝一点儿, 会一点儿).', err: '' },
+    { ex: ['不会，可是我很想学。'], hl: ['可是'], q: '可是 nghĩa là gì?', o: ['Vì vậy', 'Nhưng'], a: 1,
+      rule: '可是 = 但是 = "nhưng", đứng đầu vế sau.', err: '' },
+  ],
+  drill: [
+    { pat: '我喜欢 ___ 。', fill: ['看电影', '听歌', '做菜'], vi: 'Tôi thích ___.' },
+    { pat: '你会 ___ 吗？', fill: ['唱歌', '做中国菜', '说汉语'], vi: 'Bạn biết ___ không?' },
+  ],
+  order: [
+    { ok: ['你', '喜欢', '做', '什么', '？'], vi: 'Bạn thích làm gì?' },
+    { ok: ['我', '也', '喜欢', '听', '歌', '。'], vi: 'Tôi cũng thích nghe nhạc.' },
+    { ok: ['我', '能', '去', '你', '家', '吗', '？'], vi: 'Tôi đến nhà bạn được không?' },
+  ],
+  ask: [
+    { q: '你喜欢做什么？', vi: 'Bạn thích làm gì?', a: '我喜欢看电影。', av: 'Tôi thích xem phim.' },
+    { q: '你会唱中国歌吗？', vi: 'Bạn biết hát bài hát Trung Quốc không?', a: '我会唱一点儿。', av: 'Tôi hát được một chút.' },
+    { q: '星期天你能来吗？', vi: 'Chủ nhật bạn đến được không?', a: '能，我星期天有时间。', av: 'Được, Chủ nhật tôi có thời gian.' },
+  ],
+  me: { tpl: '我喜欢{爱好}。我会{会的}，可是我不会{不会的}。', vi: 'Tôi thích … Tôi biết … nhưng tôi không biết …', fields: { '爱好': 'Sở thích (ví dụ: 听歌)', '会的': 'Việc bạn biết làm (ví dụ: 做菜)', '不会的': 'Việc chưa biết (ví dụ: 唱中国歌)' } } },
+
+{ id: 's9', lv: 1, cast: { '李月': 'Lý Nguyệt', '阿兰': 'Lan' },
+  t: 'Truyện 9. Hôm nay thời tiết thế nào?', scene: 'Một sáng mùa đông ở Bắc Kinh, Lan thấy trong người không khỏe.', icon: 'sun',
+  words: [['天气', 'tiānqì', 'thời tiết'], ['怎么样', 'zěnmeyàng', 'thế nào'], ['冷', 'lěng', 'lạnh'], ['热', 'rè', 'nóng'], ['外面', 'wàimiàn', 'bên ngoài'], ['下雨', 'xià yǔ', 'mưa'], ['怎么了', 'zěnme le', 'sao vậy'], ['有点儿', 'yǒudiǎnr', 'hơi, có chút'], ['舒服', 'shūfu', 'dễ chịu, khỏe'], ['热水', 'rè shuǐ', 'nước nóng'], ['冬天', 'dōngtiān', 'mùa đông'], ['夏天', 'xiàtiān', 'mùa hè'], ['明天', 'míngtiān', 'ngày mai'], ['晴天', 'qíngtiān', 'trời nắng'], ['不太', 'bú tài', 'không … lắm']],
+  quiz: [
+    { q: 'Hôm nay thời tiết thế nào?', o: ['Nóng và nắng', 'Lạnh, bên ngoài đang mưa', 'Ấm áp'], a: 1 },
+    { q: 'Lan bị làm sao?', o: ['Hơi khó chịu, không muốn ăn', 'Đau chân', 'Rất vui'], a: 0 },
+    { q: 'Mùa hè ở Hà Nội thế nào?', o: ['Rất lạnh', 'Rất nóng', 'Không nóng lắm'], a: 1 },
+  ],
+  find: [
+    { ex: ['我有点儿不舒服。', '多喝点儿热水吧。'], hl: ['有点儿', '点儿'], q: 'Câu nào nói "hơi khó chịu" (điều không như ý)?', o: ['有点儿 + tính từ', 'Động từ + 一点儿'], a: 0,
+      rule: '有点儿 + tính từ: "hơi …" — thường là điều không vừa ý (有点儿冷, 有点儿贵). Động từ / tính từ + (一)点儿: "thêm một chút".', err: '我有点儿高兴 nghe lạ; khen thì dùng 很高兴.' },
+    { ex: ['今天天气怎么样？', '你怎么了？'], hl: ['怎么样', '怎么了'], q: '你怎么了？ dùng khi nào?', o: ['Hỏi ý kiến', 'Thấy người khác có vẻ không ổn: "Bạn sao vậy?"'], a: 1,
+      rule: '… 怎么样？ hỏi tình hình / ý kiến ("thế nào?"). 你怎么了？ hỏi thăm khi thấy có chuyện.', err: '' },
+    { ex: ['外面下雨了。'], hl: ['下雨了'], q: '下雨了 nghĩa là gì?', o: ['Mưa rồi (vừa bắt đầu mưa)', 'Hôm qua mưa'], a: 0,
+      rule: 'Hiện tượng thời tiết + 了: báo tình hình mới xảy ra: 下雨了, 下雪了, 天晴了.', err: '' },
+    { ex: ['不太冷。', '很冷。'], hl: ['不太', '很'], q: '不太冷 nghĩa là gì?', o: ['Rất lạnh', 'Không lạnh lắm'], a: 1,
+      rule: '不太 + tính từ: "không … lắm" — cách nói giảm, lịch sự hơn 不.', err: '' },
+  ],
+  drill: [
+    { pat: '今天很 ___ 。', fill: ['冷', '热', '好'], vi: 'Hôm nay rất ___.' },
+    { pat: '我有点儿 ___ 。', fill: ['冷', '累', '不舒服'], vi: 'Tôi hơi ___.' },
+  ],
+  order: [
+    { ok: ['今天', '天气', '怎么样', '？'], vi: 'Hôm nay thời tiết thế nào?' },
+    { ok: ['我', '有点儿', '不', '舒服', '。'], vi: 'Tôi hơi khó chịu.' },
+    { ok: ['外面', '下雨', '了', '。'], vi: 'Bên ngoài mưa rồi.' },
+  ],
+  ask: [
+    { q: '今天天气怎么样？', vi: 'Hôm nay thời tiết thế nào?', a: '今天很冷，外面下雨了。', av: 'Hôm nay rất lạnh, bên ngoài mưa rồi.' },
+    { q: '你怎么了？', vi: 'Bạn sao vậy?', a: '我有点儿不舒服。', av: 'Tôi hơi khó chịu.' },
+    { q: '河内夏天热吗？', vi: 'Mùa hè Hà Nội có nóng không?', a: '河内夏天很热。', av: 'Mùa hè Hà Nội rất nóng.' },
+  ],
+  me: { tpl: '今天天气{天气}。{城市}的夏天很热，冬天{冬天}。', vi: 'Hôm nay thời tiết … Mùa hè ở … rất nóng, mùa đông …', fields: { '天气': 'Thời tiết (ví dụ: 很好)', '城市': 'Thành phố (ví dụ: 河内)', '冬天': 'Mùa đông thế nào (ví dụ: 不太冷)' } } },
+
+{ id: 's10', lv: 1, cast: { '李月': 'Lý Nguyệt', '阿兰': 'Lan' },
+  t: 'Truyện 10. A lô, bạn đang làm gì đấy?', scene: 'Buổi chiều, Lý Nguyệt gọi điện cho Lan đang ở thư viện.', icon: 'phone',
+  words: [['喂', 'wéi', 'a lô'], ['正在…呢', 'zhèngzài…ne', 'đang …'], ['图书馆', 'túshūguǎn', 'thư viện'], ['看书', 'kàn shū', 'đọc sách'], ['什么时候', 'shénme shíhou', 'khi nào'], ['回来', 'huílai', 'trở về'], ['事', 'shì', 'việc'], ['请', 'qǐng', 'mời'], ['前面', 'qiánmiàn', 'phía trước'], ['到', 'dào', 'đến'], ['等', 'děng', 'đợi'], ['一下', 'yíxià', 'một chút'], ['一会儿', 'yíhuìr', 'một lát']],
+  quiz: [
+    { q: 'Lan đang làm gì?', o: ['Ăn cơm', 'Đọc sách ở thư viện', 'Ngủ'], a: 1 },
+    { q: 'Ai muốn mời hai bạn ăn cơm?', o: ['Thầy Vương', 'Vương Minh', 'Mẹ Lý Nguyệt'], a: 1 },
+    { q: 'Lan hẹn đến lúc mấy giờ?', o: ['6 giờ', '6 giờ rưỡi', '7 giờ'], a: 1 },
+  ],
+  find: [
+    { ex: ['你在做什么呢？', '我正在图书馆看书呢。'], hl: ['在', '正在', '呢'], q: 'Cấu trúc nào nghĩa là "đang …"?', o: ['(正)在 + động từ (+ 呢)', 'Động từ + 了'], a: 0,
+      rule: '正在 / 在 + động từ + (呢): hành động đang diễn ra. 呢 cuối câu làm câu mềm, tự nhiên hơn.', err: '' },
+    { ex: ['你什么时候回来？', '六点回来。'], hl: ['什么时候', '六点'], q: '什么时候 hỏi về điều gì?', o: ['Thời gian', 'Nơi chốn'], a: 0,
+      rule: '什么时候 = "khi nào"; trả lời bằng giờ/ngày đứng TRƯỚC động từ: 六点回来.', err: '回来六点 ✗' },
+    { ex: ['你们等我一下。'], hl: ['一下'], q: '等我一下 nghĩa là gì?', o: ['Đợi tôi một chút', 'Đợi tôi một ngày'], a: 0,
+      rule: 'Động từ + 一下: làm một chút, một lát — nghe nhẹ nhàng, lịch sự hơn.', err: '' },
+    { ex: ['他想请我们吃饭。'], hl: ['请我们吃饭'], q: 'Ai là người sẽ ăn cơm?', o: ['Chỉ Vương Minh', 'Chúng tôi (được mời ăn)'], a: 1,
+      rule: '请 + người + động từ: mời ai làm gì. Người được mời vừa là tân ngữ của 请, vừa là người làm việc sau.', err: '' },
+  ],
+  drill: [
+    { pat: '我正在 ___ 呢。', fill: ['看书', '吃饭', '上课'], vi: 'Tôi đang ___.' },
+    { pat: '你 ___ 回来？', fill: ['什么时候', '几点', '明天'], vi: 'Bạn ___ về?' },
+  ],
+  order: [
+    { ok: ['你', '在', '做', '什么', '呢', '？'], vi: 'Bạn đang làm gì đấy?' },
+    { ok: ['你', '什么时候', '回来', '？'], vi: 'Khi nào bạn về?' },
+    { ok: ['你们', '等', '我', '一下', '。'], vi: 'Mọi người đợi tôi một chút.' },
+  ],
+  ask: [
+    { q: '喂，你在做什么呢？', vi: 'A lô, bạn đang làm gì đấy?', a: '我正在看书呢。', av: 'Tôi đang đọc sách.' },
+    { q: '你什么时候回来？', vi: 'Khi nào bạn về?', a: '我六点回来。', av: 'Sáu giờ tôi về.' },
+    { q: '晚上我请你吃饭，好吗？', vi: 'Tối nay tôi mời bạn ăn cơm, được không?', a: '好啊，谢谢！', av: 'Được đấy, cảm ơn!' },
+  ],
+  me: { tpl: '喂，我正在{做什么}呢。我{时间}回来。', vi: 'A lô, tôi đang … Tôi … về.', fields: { '做什么': 'Việc đang làm (ví dụ: 上课)', '时间': 'Thời gian (ví dụ: 五点)' } } },
+
 ];
 
 /* các câu được ghép trong bài luyện (để tạo sẵn giọng đọc) */
@@ -114,13 +352,20 @@ window.STORIES_SAY = window.STORIES_ZH.flatMap(s => [...s.drill.flatMap(d => d.f
     { k: 'b2', t: 'Buổi 2 · Tự khám phá', d: 'Nói theo từng câu, tự tìm quy tắc trong truyện, luyện thay từ và sắp xếp câu.' },
     { k: 'b3', t: 'Buổi 3 · Nói và dùng', d: 'Trả lời câu hỏi bằng lời, nhập vai với nhân vật, nói về chính bạn.' },
   ];
-  const COL = { '阿兰': ['#B8171F', '#FFE3E4'], '李月': ['#032D65', '#DCE6F5'], '王老师': ['#8A6400', '#FFF3CF'] };
+  const COL = { '阿兰': ['#B8171F', '#FFE3E4'], '李月': ['#032D65', '#DCE6F5'], '王老师': ['#8A6400', '#FFF3CF'], '服务员': ['#1E7A47', '#E3F3EA'], '售货员': ['#1E7A47', '#E3F3EA'], '路人': ['#4A5875', '#EEF1F6'] };
   const ICONS = {
     door: '<path d="M18 8h28v52H18z"/><path d="M40 34h2"/><path d="M10 60h44"/>',
     home: '<path d="M8 30 32 10l24 20"/><path d="M14 26v30h36V26"/><path d="M27 56V40h10v16"/>',
     clock: '<circle cx="32" cy="32" r="24"/><path d="M32 18v14l9 6"/>',
+    school: '<path d="M6 24 32 12l26 12-26 12z"/><path d="M16 29v14c8 6 24 6 32 0V29"/><path d="M58 24v16"/>',
+    food: '<path d="M10 34h44a22 22 0 0 1-44 0z"/><path d="M24 22c0-4 4-4 4-8M34 22c0-4 4-4 4-8"/>',
+    shop: '<path d="M12 22h40l-4 32H16z"/><path d="M24 22a8 8 0 0 1 16 0"/>',
+    map: '<path d="M32 56s-16-16-16-28a16 16 0 0 1 32 0c0 12-16 28-16 28z"/><circle cx="32" cy="28" r="6"/>',
+    heart: '<path d="M32 52S10 38 10 24a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 14-22 28-22 28z"/>',
+    sun: '<circle cx="32" cy="32" r="10"/><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M15 49l4-4M45 19l4-4"/>',
+    phone: '<rect x="20" y="8" width="24" height="48" rx="4"/><path d="M29 48h6"/>',
   };
-  const av = sp => { const c = COL[sp] || ['#4A5875', '#EEF1F6']; return `<span class="st-av" style="background:${c[1]};color:${c[0]}" aria-hidden="true">${sp.slice(-1)}</span>`; };
+  const av = sp => { const c = COL[sp] || ['#4A5875', '#EEF1F6']; const ch = /员|人$/.test(sp) ? sp[0] : sp.slice(-1); return `<span class="st-av" style="background:${c[1]};color:${c[0]}" aria-hidden="true">${ch}</span>`; };
   const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 
   window.vStories = main => {
