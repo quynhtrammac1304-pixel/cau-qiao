@@ -4,6 +4,7 @@
    - hoặc Metered: METERED_DOMAIN (vd. cauqiao.metered.live), METERED_API_KEY
    Không có biến nào thì trả danh sách rỗng, trình duyệt chỉ dùng STUN. */
 export const dynamic = 'force-dynamic';
+export const preferredRegion = 'sin1'; /* Singapore: gần Việt Nam nhất, để Metered chọn máy chủ chuyển tiếp gần người học */
 const H = { 'cache-control': 'no-store' };
 export async function GET() {
   try {
