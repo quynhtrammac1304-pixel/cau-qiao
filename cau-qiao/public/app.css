@@ -641,8 +641,6 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 .snav .xp{margin-left:8px}
 .snav .xp{display:none}
 @media (max-width:1240px){.snav a{padding:8px 9px;font-size:13.5px}}
-@media (min-width:721px) and (max-width:1120px){.snav .wrap{display:grid;grid-template-columns:repeat(6,1fr);height:auto;padding-block:8px;gap:4px;overflow:visible}.snav a{padding:7px 6px;font-size:13.5px;text-align:center;white-space:nowrap}html{scroll-padding-top:150px}.pstage,#pfl{scroll-margin-top:150px}}
-.snav .wrap.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 
 /* câu hot */
 .hot{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -923,3 +921,20 @@ a.excard:hover{transform:translateY(-2px)}.excard.soon{opacity:.6;box-shadow:non
 .bovi[hidden]{display:none}
 .split.lec-on{display:block}
 .split.lec-on>aside{display:none}
+
+/* menu thu gọn ☰ */
+.snav .wrap{overflow:hidden}
+.snav a[hidden],.snav .navbtn[hidden]{display:none}
+.snav .navbtn{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair);background:var(--canvas,#fff);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer}
+.snav .navbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.snav .navbtn[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.navdrop{position:absolute;left:0;right:0;top:100%;background:var(--canvas,#fff);border-bottom:1px solid var(--hair);box-shadow:0 18px 40px rgba(0,0,0,.12);padding:12px 0 16px;z-index:60}
+.navdrop[hidden]{display:none}
+.navin{max-width:1200px;margin:0 auto;padding-inline:max(22px,4vw)}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.navgrid a{display:block;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 14px;border-radius:10px}
+.navgrid a:hover{background:var(--chip)}
+.navgrid a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+:root[data-skin=sonvang] .snav .navbtn{border-radius:4px}
+:root[data-skin=sonvang] .snav .navbtn[aria-expanded=true],:root[data-skin=sonvang] .navgrid a[aria-current=page]{background:var(--red);color:#fff}
+:root[data-skin=sonvang] .navgrid a{border-radius:4px;font-weight:500}

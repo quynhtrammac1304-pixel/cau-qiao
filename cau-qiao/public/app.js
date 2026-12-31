@@ -131,7 +131,7 @@ const L = {
   truyen: ['Truyện giao tiếp', '会话故事', 'Story dialogues'],
   truyenTab: ['Truyện', '故事', 'Stories'],
   mTruyen: ['Nghe truyện trước, ngữ pháp sau — cho người mới', '先听故事，后学语法——适合初学者', 'Listen first, grammar later — for beginners'],
-  amtiet: ['Bảng âm tiết', '音节表', 'Syllable table'], exam: ['Thi thử', '模拟考试', 'Mock test'], examP: ['Đề thi thử HSK theo cấu trúc HSK 3.0, có bài nghe, chấm điểm từng phần.', '按 HSK 3.0 结构编写的模拟试卷，含听力，分项评分。', 'HSK 3.0-style mock tests with listening.'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
+  amtiet: ['Bảng âm tiết', '音节表', 'Syllable table'], exam: ['Thi thử', '模拟考试', 'Mock test'], examP: ['Đề thi thử HSK theo cấu trúc HSK 3.0, có bài nghe, chấm điểm từng phần.', '按 HSK 3.0 结构编写的模拟试卷，含听力，分项评分。', 'HSK 3.0-style mock tests with listening.'], kT: ['Bài khóa', '课文', 'Text'], kTrans: ['Dịch nghĩa', '译文', 'Translation'], kPlay: ['Nghe cả bài', '听全文', 'Play all'], kP: ['Rê chuột hoặc chạm vào từ để xem pinyin và nghĩa. Từ mới của bài được gạch chân màu hồng.', '把鼠标移到词语上或点一下，可以看拼音和意思。本课生词用粉色下划线标出。', 'Hover or tap a word for pinyin and meaning. New words are underlined.'], practiceTab: ['Củng cố', '巩固', 'Review'], soundsTab: ['Chữ cái', '字母', 'Alphabet'], allTabs: ['Tất cả', '全部', 'All'], translateTab: ['Dịch viết', '笔译', 'Translate'], pickOther: ['Chọn bài khác', '选择其他课文', 'Pick another'], startCourse: ['Vào giáo trình', '开始学习', 'Start the course'], fLessons: ['bài học', '课', 'lessons'], fPass: ['bài đọc & shadowing', '篇课文与跟读', 'passages'], fTr: ['đề dịch viết', '篇笔译练习', 'translation tasks'], lessonsN: ['bài', '课', 'lessons'], passN: ['bài đọc', '篇', 'passages'],
   pathE: ['Lộ trình', '学习路线', 'Path'], pathT: ['Đi từng bước, từ âm đầu tiên đến cao cấp', '一步一步，从第一个音到高级', 'Step by step'], pathP: ['Mỗi cấp có bài học, từ vựng, ngữ pháp và bài tập về nhà. Cấp cao có đoạn văn theo chủ đề để dịch và shadowing.', '每一级都有课文、词汇、语法和作业；高级有主题文章，可以笔译和跟读。', 'Lessons, words, grammar and homework at every level.'],
   featE: ['Học gì ở Cầu · 桥', '在 Cầu · 桥 学什么', 'What you get'], featT: ['Mọi kỹ năng trong một nơi', '所有技能，一个地方', 'Every skill in one place'],
   f1: ['Giáo trình theo cấp, mỗi bài có từ vựng, mẫu câu, ngữ pháp so sánh Việt–Trung và bài tập về nhà nhiều dạng.', '按级别的课程，每课有词汇、句型、中越对比语法和多种作业。', 'Graded lessons with homework.'], f2: ['Thẻ nhớ lặp lại ngắt quãng, nghe – chọn – điền – sắp xếp câu, ôn đúng từ sắp quên.', '间隔重复卡片，听、选、填、排序，复习快忘的词。', 'Spaced review.'],
@@ -592,10 +592,27 @@ const writerOpts = (extra = {}) => ({ width: 300, height: 300, padding: 18, show
 const tabL = k => t(L[k + 'Tab'] ? k + 'Tab' : k);
 const ROUTES = ['home', 'lessons', 'truyen', 'class', 'sounds', 'words', 'practice', 'translate', 'exam', 'talk', 'shadow', 'sing', 'progress'];
 if (document.documentElement.dataset.owner) ROUTES.push('mybooks');
+/* thanh menu: màn hình rộng hiện đủ; hẹp thì giữ vài tab đầu (và tab đang mở), còn lại vào nút ☰ */
+function fitNav() {
+  const nw = document.getElementById('snav'), btn = document.getElementById('navBtn'); if (!nw || !btn) return;
+  const as = [...nw.querySelectorAll('a')]; as.forEach(a => a.hidden = false); btn.hidden = true;
+  if (nw.scrollWidth <= nw.clientWidth + 1) return;
+  btn.hidden = false;
+  const KEEP = 5; /* thu gọn: chỉ giữ vài tab mẫu đầu + tab đang mở */
+  as.forEach((a, i) => { if (i >= KEEP && !a.hasAttribute('aria-current')) a.hidden = true; });
+  for (let i = as.length - 1; i >= 0 && nw.scrollWidth > nw.clientWidth + 1; i--) if (!as[i].hasAttribute('aria-current')) as[i].hidden = true;
+}
 function paintNav() {
   const r = route();
-  $('#snav').innerHTML = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''} title="${t(k)}">${k === 'truyen' ? tabL(k) : t(k)}</a>`).join('') + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
-  { const nw = $('#snav'); const fit = () => nw.classList.toggle('ovf', nw.scrollWidth > nw.clientWidth + 2); fit(); if (!window.__navFit) { window.__navFit = 1; addEventListener('resize', () => { const n = document.getElementById('snav'); n && n.classList.toggle('ovf', n.scrollWidth > n.clientWidth + 2); }); } nw.querySelector('[aria-current=page]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  const navLinks = ROUTES.map(k => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''} title="${t(k)}">${k === 'truyen' ? tabL(k) : t(k)}</a>`).join('');
+  $('#snav').innerHTML = navLinks + `<button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navDrop" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>${t('allTabs')}</span></button>` + `<span class="xp"><span><b id="xpN">${S.xp}</b> XP</span><span><b>${S.streak}</b> ${t('streak')}</span></span>`;
+  { let drop = $('#navDrop'); if (!drop) { drop = document.createElement('div'); drop.id = 'navDrop'; drop.className = 'navdrop'; drop.hidden = true; $('#snav').parentNode.append(drop); }
+    drop.hidden = true; drop.innerHTML = `<div class="navin"><div class="navgrid">${navLinks}</div></div>`;
+    const btn = $('#navBtn'); const close = () => { drop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    btn.onclick = e => { e.stopPropagation(); const open = drop.hidden; drop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    $$('a', drop).forEach(a => a.addEventListener('click', close));
+    if (!window.__navFit) { window.__navFit = 1; addEventListener('resize', fitNav); document.addEventListener('click', e => { const d = $('#navDrop'); if (d && !d.hidden && !d.contains(e.target)) { d.hidden = true; $('#navBtn')?.setAttribute('aria-expanded', 'false'); } }); document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = $('#navDrop'); if (d && !d.hidden) { d.hidden = true; $('#navBtn')?.focus(); } } }); }
+    fitNav(); }
   $$('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
   $('#uiLang').value = S.ui; $('#enToggle').checked = S.en;
   document.documentElement.lang = { vi: 'vi', zh: 'zh-CN', en: 'en' }[S.ui];
