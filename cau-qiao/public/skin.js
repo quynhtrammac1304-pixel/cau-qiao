@@ -1,7 +1,7 @@
 /* Giao diện. Mặc định: "Son vàng". Thư viện theme (Vườn hoa pastel, Cổ điển) chỉ dành cho chủ web:
    mở bằng đường link riêng ?owner=<mã>, trình duyệt sẽ nhớ. ?owner=off để khóa lại. */
 (() => {
-  const OWNER_HASH = 'beac61381e722cc94ae7fa1e4ba39c4dfa24280fd3eedfdf9f2dffffc6b372b5';
+  const OWNER_HASH = 'b2c0090a44fcbb94be6ea8f4afb269d91580c5ee04e856d5aada50a5620b8cd3';
   const SKINS = [
     { id: 'sonvang', name: 'Son vàng', note: 'Mặc định · đỏ son, vàng, navy', sw: ['#B8171F', '#F9BD04', '#032D65', '#FDFDFF'] },
     { id: 'pastel', name: 'Vườn hoa pastel', note: 'Giao diện cũ · hồng, bạc hà, oải hương', sw: ['#f4a7b9', '#a8d8c8', '#c9b8e8', '#fff7f3'] },
